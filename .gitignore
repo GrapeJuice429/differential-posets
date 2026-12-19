@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.review/
+.minima/
+lean/.lake/
+sources/*.aux
+sources/*.log
+sources/*.out
+sources/critical.pdf
+sources/rank-gaps.pdf
+sources/realization.pdf
