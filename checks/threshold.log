@@ -1,0 +1,4 @@
+matching U2 Counter({1: 43, 2: 1}) UD3 Counter({0: 172, 1: 42, 2: 2}) critical Counter({24: 136, 1: 42, 384: 27, 3072: 6, 2: 2, 192: 2, 0: 1}) critical 2-rank 173
+seven U2 Counter({1: 43, 2: 1}) UD3 Counter({0: 172, 1: 43, 4: 1}) critical Counter({24: 136, 1: 43, 384: 28, 3072: 6, 4: 1, 96: 1, 0: 1}) critical 2-rank 172
+cycle U2 Counter({1: 44}) UD3 Counter({0: 172, 1: 44}) critical Counter({24: 136, 1: 44, 384: 29, 3072: 6, 0: 1}) critical 2-rank 171
+PASS. All full integer Smith forms agree with the stated results.

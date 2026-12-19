@@ -1,0 +1,10 @@
+Chen-r8          (1, 8, 44, 216)   T=(2,)   G=(2, 2)
+Seven-r8         (1, 8, 44, 216)   T=(2,)   G=(4,)
+Cycle-r8         (1, 8, 44, 216)   T=()   G=()
+ternary          (1, 24, 324, 3624)   T=(3,)   G=(3, 3)
+C4xC2            (1, 64, 2144, 53760)   T=(2, 4)   G=(2, 2, 4, 4)
+C4               (1, 64, 2144, 53760)   T=(4,)   G=(4, 4)
+C2xC2            (1, 64, 2144, 53760)   T=(2, 2)   G=(2, 2, 2, 2)
+C2               (1, 64, 2144, 53760)   T=(2,)   G=(2, 2)
+trivial          (1, 64, 2144, 53760)   T=()   G=()
+PASS. Entries are nonunit finite Smith factors. Empty tuples indicate trivial torsion.
