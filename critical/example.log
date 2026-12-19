@@ -1,0 +1,9 @@
+Representation dimension = 120
+Full matrix size = 11
+Unit entries = 3
+Free rank of the full cokernel = 1
+Critical group = C_120^5 + C_240 + C_109440
+Layers 1 to 1 size 2 nonunit entries [240, 109440]
+Layers 2 to 2 size 3 nonunit entries [120, 120, 120]
+Layers 3 to 4 size 1 nonunit entries [120]
+Critical group rank modulo 2 = 7

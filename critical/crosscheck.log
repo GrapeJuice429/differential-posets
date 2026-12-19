@@ -1,0 +1,24 @@
+Verified r = 1 n = 1 words = 2 sums = 12
+Verified r = 1 n = 2 words = 8 sums = 12
+Verified r = 1 n = 3 words = 28 sums = 12
+Verified r = 1 n = 4 words = 98 sums = 12
+Verified r = 1 n = 5 words = 350 sums = 12
+Verified r = 1 n = 6 words = 1274 sums = 12
+Verified r = 2 n = 1 words = 2 sums = 12
+Verified r = 2 n = 2 words = 8 sums = 12
+Verified r = 2 n = 3 words = 28 sums = 12
+Verified r = 2 n = 4 words = 98 sums = 12
+Verified r = 3 n = 1 words = 2 sums = 12
+Verified r = 3 n = 2 words = 8 sums = 12
+Verified r = 3 n = 3 words = 28 sums = 12
+Verified r = 4 n = 1 words = 2 sums = 12
+Verified r = 4 n = 2 words = 8 sums = 12
+Verified r = 4 n = 3 words = 28 sums = 12
+Verified weights [1, 1, 2] through rank 3
+Verified weights [1, 1, 1, 3] through rank 3
+Verified weights [1, 1, 1, 1, 2] through rank 2
+Verified weights [1, 2] through rank 4
+Verified weights [2, 3] through rank 3
+Verified order 32, rank two, weights [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2]
+Verified order 32, rank two, weights [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 4]
+PASS. 1972 individual words, 193 sums, 282 weighted cases, 2447 full Smith comparisons, 12235 modular checks.
