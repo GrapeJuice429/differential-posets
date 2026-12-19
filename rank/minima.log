@@ -1,0 +1,24 @@
+r=1 n= 1 candidates=   0 last prefixes=    0 no first deficit
+r=1 n= 2 candidates=   0 last prefixes=    0 no first deficit
+r=1 n= 3 candidates=   0 last prefixes=    0 no first deficit
+r=1 n= 4 candidates=   0 last prefixes=    0 no first deficit
+r=1 n= 5 candidates=   0 last prefixes=    0 no first deficit
+r=1 n= 6 candidates=   0 last prefixes=    0 no first deficit
+r=1 n= 7 candidates=   0 last prefixes=    0 no first deficit
+r=1 n= 8 candidates=   0 last prefixes=    0 no first deficit
+r=1 n= 9 candidates=   0 last prefixes=    0 no first deficit
+r=1 n=10 candidates=   1 last prefixes=   12 no first deficit
+r=1 n=11 candidates=   0 last prefixes=    0 no first deficit
+r=1 n=12 candidates=   3 last prefixes=   21 no first deficit
+r=1 n=13 candidates=   0 last prefixes=    0 no first deficit
+r=1 n=14 candidates=   8 last prefixes=    1 no first deficit
+r=1 n=15 candidates=  15 last prefixes=    3 no first deficit
+r=1 n=16 candidates= 186 last prefixes=    6 no first deficit
+r=1 n=17 candidates= 350 last prefixes=    1 no first deficit
+r=2 n= 1 candidates=   0 last prefixes=    0 no first deficit
+r=2 n= 2 candidates=   0 last prefixes=    0 no first deficit
+r=2 n= 3 candidates=   0 last prefixes=    0 no first deficit
+r=2 n= 4 candidates=   1 last prefixes=    1 no first deficit
+r=2 n= 5 candidates=   0 last prefixes=    0 no first deficit
+r=2 n= 6 candidates=   1 last prefixes=   10 no first deficit
+r=2 n= 7 candidates=   1 last prefixes= 1108 no first deficit

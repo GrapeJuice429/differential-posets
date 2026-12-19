@@ -1,0 +1,5 @@
+Q [1, 1, 2, 3, 5, 7, 11, 16, 23, 33, 47, 80, 112]
+R [1, 1, 2, 3, 5, 7, 11, 16, 24, 34, 58, 82]
+Spliced poset through rank 24 [1, 1, 2, 3, 5, 7, 11, 16, 23, 33, 47, 80, 112, 192, 304, 496, 800, 1184, 1792, 2672, 3856, 5616, 7984, 13600, 19104]
+Second differences at 12 and 24 [-1, -112]
+All marked identities and all differential identities checked.
