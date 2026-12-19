@@ -1,0 +1,1311 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.96in,bottom=0.94in,left=1.06in,right=1.06in,headheight=14pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,graphicx,xcolor,fancyhdr,enumitem}
+\usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\definecolor{deep}{HTML}{005D62}
+\definecolor{quiet}{HTML}{4A5B6B}
+\definecolor{ink}{HTML}{14253A}
+\hypersetup{pdftitle={A realization theorem for torsion in differential posets},pdfsubject={Smith forms, finite pairings and the rank-two up map},pdfauthor={Research draft}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt plus 0.7pt}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Torsion in differential posets}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}Research draft \enspace / \enspace 19 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Id}{\mathrm{I}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\dd}{\Delta}
+\newcommand{\du}{^{\vee}}
+\newcommand{\QZ}{\Q/\Z}
+\newcommand{\pd}[2]{\langle #1,#2\rangle}
+\newcommand{\tighttitle}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newtheoremstyle{main}{7pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{0.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{claim}{Claim}
+\renewcommand{\proofname}{Proof}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\sffamily\small\color{deep}\textbf{DIFFERENTIAL POSETS}\hfill Research draft \enspace / \enspace 19 December 2026\par}
+\vspace{8pt}
+{\color{ink}\noindent\fontsize{23}{26}\selectfont\bfseries A realization theorem for torsion\\[2pt] in differential posets\par}
+\vspace{9pt}
+\noindent\textbf{Abstract.}
+Let $C$ be the up map from rank two to rank three of an ordinary differential poset.
+As the differential parameter varies, the torsion of $\cok C$ ranges over all finite
+abelian groups. The torsion of $\cok(CC^\tr)$ ranges over exactly the finite abelian
+groups of square order. More precisely, we realize every perfect symmetric
+$\QZ$-valued pairing with a specified self-annihilating subgroup. Any finite list of
+targets can share the same ranks and the same first two up maps. A permutation of
+the incidences at one rank-one point selects the target. The least parameter
+allowing nonzero torsion in $\cok C$ is $8$. The least allowing odd torsion is
+$12$. We classify all pairs through $r=12$ and determine the parameters for each
+pair with $T$ of order two.
+
+\section{The problem}
+An ordinary $r$-differential poset $P$ is graded with a least element, finite ranks $P_n$, and
+unweighted cover relations. A vertex with $d$ lower covers has $d+r$ upper covers,
+and distinct vertices have equally many common lower and common upper covers.
+Here $r$ is a positive integer. The up map $U_n$ sends each rank-$n$ vertex to the
+sum of its upper covers. Put $D_{n+1}=U_n^\tr$ and $p_n=|P_n|$. In the vertex bases,
+the two conditions are equivalent to
+\[
+ U_n^\tr U_n-U_{n-1}U_{n-1}^\tr=r\Id_{p_n},
+ \qquad U_{-1}=0.                                                    \tag{1}
+\]
+In particular every $U_n$ is injective over $\Q$.
+
+Miller and Reiner \cite[Conjectures 1.1 and 2.4]{MR} proposed a polynomial Smith
+form for the up-down operator and freeness of every up-map cokernel.
+Agarwal and Gaetz \cite[Conjecture 2.18 and Theorem 4.5]{AG} used this framework
+to compute critical groups. The known positive results for powers of Young's
+lattice \cite{Shah} coexist with counterexamples for general differential posets.
+Chen \cite{Chen} disproved both universal conjectures and realized cyclic torsion
+of every order, as well as elementary abelian torsion at $2$ and $3$.
+We address the realization questions of \cite[\S8.2]{Chen}.
+
+Write $C_j=\Z/j\Z$ for a cyclic group. Set $C=U_2$, $m=p_2$, $M=p_3$, and put
+\[
+ T=\Tor\cok C,\qquad G=\Tor\cok(CC^\tr),\qquad H=\cok C^\tr .
+\]
+Thus $H$ is finite, and $H$ and $T$ have the same invariant factors. In the natural
+pairing on $G$ recalled below, $H$ is a distinguished subgroup.
+\begin{theorem}[Realization]\label{thm:main}
+The triples $(G,b,H)$ so obtained are exactly the finite abelian groups $G$ with
+a perfect symmetric bilinear pairing $b:G\times G\to\QZ$ and a subgroup
+$H=H^\perp$. The identification preserves the pairing and the specified subgroup.
+\end{theorem}
+
+\begin{theorem}[Simultaneous realization]\label{thm:list}
+For any finite list of such triples, there is a positive integer $L$ such that every
+sufficiently large multiple $r$ of $L$ works for the entire list. The posets may
+be identical through rank two, have the same rank sizes at every rank, and differ
+at rank three only by permuting the vertices within one star in its local blocks.
+\end{theorem}
+
+Here the star at a rank-one point is the set of rank-two vertices covering it.
+The permutation is made at that point only. The opposite ends of the permuted
+edges keep their assignments. In particular $C^\tr C$ is fixed by (1) across the list.
+
+\begin{corollary}\label{cor:square}
+The possible groups $T$ are all finite abelian groups. The possible groups $G$ are
+exactly the finite abelian groups whose orders are perfect squares.
+\end{corollary}
+\begin{proof}
+For arbitrary finite abelian $H$ set $H\du=\Hom(H,\QZ)$. The group
+$H\oplus H\du$ with the pairing
+$((h,f),(k,g))\mapsto f(k)+g(h)$ has the required subgroup $H\oplus0$.
+Conversely, perfection and $H=H^\perp$ give $G/H\simeq H\du$, hence $|G|=|H|^2$.
+
+For sufficiency of square order, decompose into cyclic prime-power summands.
+On $C_{p^{2a}}$ use the pairing with generator norm $1/p^{2a}$ and take the
+subgroup of order $p^a$. For each prime, the number of odd exponents is even.
+Pair two such summands, with generators $u,v$ of orders $p^{2a+1},p^{2b+1}$.
+Give them orthogonal norms $1/p^{2a+1}$ and $-1/p^{2b+1}$. The subgroup
+\[
+ \langle p^{a+1}u,\ p^{b+1}v,\ p^a u+p^b v\rangle
+\]
+is isotropic of order $p^{a+b+1}$, so it is its own orthogonal complement.
+Take the orthogonal sum and apply Theorem~\ref{thm:main}.
+\end{proof}
+
+\noindent\textbf{Proof outline.}
+Section~\ref{sec:basic} gives a direct construction for arbitrary $T$.
+It uses only finite groups and perfect matchings. Section~\ref{sec:forms} describes
+the extra data for $G$. Sections~\ref{sec:special} and \ref{sec:assembly} prescribe
+that data by changing the sizes of a few lower-cover sets. The only asymptotic
+input is a dense graph decomposition theorem. Sections~\ref{sec:conseq} and
+\ref{sec:min} give applications and the sharp parameter bound. Sections~\ref{sec:two}--\ref{sec:twelve} treat binary torsion and the case $r=12$.
+
+\section{The block construction}\label{sec:basic}
+\subsection{Ranks zero through three}
+Use one bottom vertex and $r$ points above it. Initially take the rank-two vertices
+to be all edges of $K_r$ and two private vertices at each point. An edge covers its
+ends and a private vertex covers just its own point. Each star $L_i$ has $r+1$
+members, and every pair of points has a unique common upper cover.
+
+We will also allow one modification on disjoint triples of points. Replace the
+three edges of each triangle by one vertex covering its three points, and add
+one private vertex at each of the three points. This preserves the two properties
+just stated. Distinct stars intersect in exactly one vertex.
+
+\begin{lemma}[Local block test, following Chen \cite{Chen}]\label{lem:block}
+In each star partition the unordered pairs of its members into complete graphs,
+called blocks. Give each block a new rank-three vertex covering exactly its
+members. Suppose every rank-two vertex with $d$ lower covers occurs at most
+$r+d$ times. Add distinct singleton upper covers to bring each total to $r+d$. This prefix
+extends to an infinite ordinary $r$-differential poset.
+\end{lemma}
+\begin{proof}
+Two distinct rank-two vertices belong together to at most one star. They have
+a common lower cover exactly when they occur in a common block, and then both
+counts are one. The singleton additions ensure (1) on the diagonal. From rank
+three on, take $U_n$ to be the vertical stack of $U_{n-1}^\tr$ and $r$ copies of
+$\Id_{p_n}$. This is the reflection construction \cite[\S4.1]{MR}. It preserves (1),
+gives finite ranks and has no zero rows. In particular
+$p_{n+1}=p_{n-1}+rp_n$ for $n\ge3$.
+\end{proof}
+
+The quotient $H$ has one generator for each rank-two vertex and one relation
+$\sum_{v\in B}v=0$ for every rank-three block $B$, including the singletons.
+We call the vertices assigned to receive singleton covers \emph{outside} vertices.
+All of these vanish in $H$. The remaining vertices will be called active.
+Write $\rho=1+r/2$ for the local number of occurrences sought at each end of
+an active edge, with $r$ even throughout the construction.
+
+\subsection{One star presenting a finite group}\label{sec:core}
+Let $A$ be a finite abelian group of order $h\ge3$ whose subgroup $A[2]$ of
+elements killed by two has even dimension over $\F_2$, possibly zero.
+The sum of the nonzero elements of $A$ is zero. Indeed, opposite pairs cancel,
+and the nonzero elements of $A[2]$ partition into triples summing to zero by
+taking the lines of a vector space over $\F_4$. Denote their number of elements
+by $I=|A[2]|-1$.
+
+First take $V=\F_3^j$, $t=|V|\ge h+1$ and $r=h(t-1)$. At each point of the
+present type, called a core point, use the following local assignment.
+There is one active edge for every pair $(a,x)$ with $a\in A\setminus\{0\}$ and
+$x\in V$. The remaining
+\[
+ o=r+1-(h-1)t=t-h+1
+\]
+vertices of the star are outside. In particular $2\le o\le t-1$.
+Use the following three kinds of block on the active vertices.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each $x$ take all $(a,x)$ together in a single block.
+\item For $x\ne y$ take the pairs $\{(a,x),(-a,y)\}$.
+\item Take every unordered triple with distinct indices summing to zero in $V$
+and with labels summing to zero in $A$. Repeated labels are allowed.
+\end{enumerate}
+Each pair occurs once. For unequal indices $x,y$ and labels $a,b$ that are not
+opposites, the third vertex is $(-a-b,-x-y)$, with a nonzero label and an index
+distinct from $x,y$. Every active vertex belongs to
+\[
+ 1+(t-1)+\frac{(h-2)(t-1)}2=1+\frac r2=\rho
+\]
+blocks. The last summand counts the remaining partners two at a time.
+
+To include the outside vertices, give each a distinct nonzero shift $d\in V$.
+Order each pair $a,-a$ with $a\ne-a$ once and for all, and likewise order each
+of the zero-sum triples $a,b,c$ partitioning the nonzero involutions. Append
+the outside vertex of shift $d$ to the following blocks for all $x\in V$.
+\[
+ \{(a,x),(-a,x+d)\},\qquad
+ \{(a,x),(b,x+d),(c,x-d)\}.
+\]
+These blocks cover each active vertex exactly once for the given shift.
+Distinct shifts use distinct blocks. Add the set of all outside vertices as one
+block. The new blocks still partition pairs, and each outside vertex has
+\[
+ 1+t\left(\frac{h-1-I}{2}+\frac I3\right) < \rho                              \tag{2}
+\]
+occurrences. Twice the difference is $t(1+I/3)-h>0$.
+
+\begin{lemma}\label{lem:local}
+After killing the outside vertices, the presentation at this star is exactly $A$.
+The class of $(a,x)$ is $a$ independently of $x$.
+\end{lemma}
+\begin{proof}
+Two copies of $a$ have a common opposite at a third index. The pair relations
+therefore give a class $g_a$ independent of the index and $g_{-a}=-g_a$,
+including when $a=-a$. For $a,b,a+b$ nonzero, the triple relations give
+$g_a+g_b=g_{a+b}$. With $g_0=0$ this is additivity for all $a,b$. Conversely
+the labels sum to zero on every block, including blocks of type (i). The two
+resulting maps of the presented group and $A$ are inverse.
+\end{proof}
+
+\subsection{Gluing the stars and prescribing a quotient}\label{sec:glue}
+Take an even number $n$ of core points. For the moment $n=r$. The complete
+graph on these points has a factorization into perfect matchings. Identify the
+points with $\{\infty\}\cup\Z/(n-1)$ and put
+\[
+ F_j=\{\{\infty,j\}\}\,\cup\,
+ \bigl\{\{j-i,j+i\}:1\le i\le(n-2)/2\bigr\}.
+\]
+Each finite pair has a unique midpoint. Further, $F_j\cup F_{j+1}$ is a
+Hamilton cycle. Translating to $j=0$, its successive points are
+$\infty,0,2,-2,4,-4,\ldots,n-2,-(n-2),\infty$ modulo $n-1$.
+
+Assign each nonzero label $a$ a separate batch of $t$ consecutive factors, using
+that $(h-1)t\le r-1$. At both ends of an edge in its batch use the label $a$.
+Reserve two consecutive factors per label, never altering them. Assign the $t$
+indices for each label bijectively at each point. Use the remaining edges and
+private vertices as outside vertices, and complete the degrees by
+Lemma~\ref{lem:block}. Equation (2) ensures that every outside vertex is killed.
+By the reserved cycles, the copies of every $g_a$ at all core points agree.
+
+\begin{center}
+ \includegraphics[width=0.86\linewidth]{switch.pdf}
+\end{center}
+\noindent\small\textbf{Figure 1.} Each line denotes one rank-two edge. The letters
+near its ends are local labels. Only the assignments at $u$ change. A shared edge
+now identifies $g_a$ with $g_b$.\normalsize\par
+
+Let $J\le A$. For each generator $c$ of $J$ choose $a,b\ne0$ with $b-a=c$.
+This is possible since $h\ge3$. At one fixed core point interchange the slots
+of two edges carrying $a,b$, with no change at their other ends. Use fresh edges
+outside the reserved factors for each swap. There are enough since $J$ admits
+at most $\lfloor\log_2 h\rfloor\le t-2$ generators, by adjoining generators one
+at a time and at least doubling the subgroup each time. The reserved cycles
+still identify the classes globally. The new relations kill $J$, and assigning
+each vertex its projected label in $A/J$ satisfies every relation. Thus
+\[
+                    \cok D_3 \simeq A/J .                                 \tag{3}
+\]
+The permutations affect only the local blocks in that one star. Every active
+slot has the same number of occurrences, so the singleton completions are unchanged.
+
+\begin{proposition}\label{prop:explicit}
+Every nontrivial finite abelian group $H$ occurs as $\Tor\cok U_2$ with
+$r<12|H|^2$. The construction is explicit.
+\end{proposition}
+\begin{proof}
+Use $A=H$ if $\dim_{\F_2}H[2]$ is even and $A=H\oplus C_2$ otherwise, with
+$J$ the kernel of projection onto $H$. Then $h\le2|H|$, $h\ge3$.
+Take $t$ to be the first power of three strictly greater than $h$. Since $t\le3h$,
+$r=h(t-1)<3h^2$. Now use (3) and transposition of the integer Smith form.
+The trivial group is also realized, for example by taking $J=A$.
+\end{proof}
+
+\subsection{Flexibility in the choice of the parameter}\label{sec:sts}
+For simultaneous realization it will help to take $t=1+r/h$ arbitrarily large
+with $t\equiv1\pmod 6$. We use the following consequence of Barber, Kühn, Lo
+and Osthus \cite[Theorem 1.2]{BKLO}. For fixed $d\ge3$, a sufficiently large
+simple graph on $v$ vertices with minimum degree $v-O_d(1)$ has an edge
+decomposition into copies of $K_d$ provided all degrees are divisible by $d-1$
+and its edge count is divisible by $\binom d2$. Indeed the cited theorem requires
+only a fixed minimum-degree proportion strictly below one.
+
+Use indices in $\Z/t$ and retain types (i) and (ii). For each unordered
+multiset of three nonzero labels with zero sum, replace type (iii) as follows.
+\begin{itemize}
+\item For three distinct labels fix an order $a,b,c$. Use
+$\{(a,x),(b,y),(c,(x+y)/2)\}$ for every $x\ne y$.
+\item For $a,a,c$ with $a\ne c$ use the same rule with the repeated label
+in the first two positions, once for each unordered pair of distinct indices.
+\item For $a,a,a$ decompose the complete graph on its $t$ indices into
+triangles. Kirkman's theorem, recalled in \cite[\S1]{BKLO}, applies whenever
+$t\equiv1$ or $3\pmod6$.
+\end{itemize}
+In the first two cases the midpoint is distinct from both indices and the
+equation recovers the missing index uniquely. Hence the pair and degree counts
+are unchanged. For the involution triples use the chosen order and append the
+outside vertex of shift $d$ to the blocks with indices $x,x+d,x+d/2$. These again give
+disjoint parallel classes as the shift varies. Lemma~\ref{lem:local} and (3)
+still apply.
+
+\begin{corollary}\label{cor:bound}
+Every nontrivial finite abelian group $H$ occurs as $T$ with $r\le4|H|^2$.
+\end{corollary}
+\begin{proof}
+Use $A$ from Proposition~\ref{prop:explicit}. The construction above needs
+only odd $t>h$, except that the last case requires a triangle decomposition
+if $3\mid h$. If $h$ is even take $t=h+1$, giving $r=h^2\le4|H|^2$.
+If $h$ is odd then $h=|H|\ge3$. Take $t=h+2$ when $3\nmid h$, and $t=h+4$
+otherwise. This gives $r\le h(h+3)$. In either parity $t\equiv1\pmod6$ whenever
+$3\mid h$. The same gluing and swaps apply.
+\end{proof}
+
+\section{What determines the paired group?}\label{sec:forms}
+\subsection{The lattice and its distinguished subgroup}
+Equip $\Q^m$ with the ordinary dot product. Put
+\[
+ L=C^\tr\Z^M,\qquad R=L^\#=\{x\in\Q^m:Cx\in\Z^M\},
+\]
+where the superscript $\#$ denotes the integral dual. Since $C$ has full column
+rank, $L\subseteq\Z^m\subseteq R$ are full lattices. As in Chen
+\cite[Lemma 3.1 and Proposition 3.2]{Chen},
+\[
+ H=\Z^m/L,\qquad T\simeq R/\Z^m,\qquad G\simeq R/L .                       \tag{4}
+\]
+Indeed, $\im_\Q C=\im_\Q CC^\tr$ and its intersection with $\Z^M$ is $CR$.
+Taking quotients by $C\Z^m$ and $CL$ gives the two torsion groups.
+The dot product modulo $\Z$ is well defined and perfect on $R/L$ since
+$R^\#=L$. The orthogonal complement of $\Z^m/L$ is itself, since
+$(\Z^m)^\#=\Z^m$. This is the necessary part of Theorem~\ref{thm:main}.
+
+\subsection{Encoding a target}
+Fix a target $(G,b,H)$ as in Theorem~\ref{thm:main}. Choose generators
+$e_i$ for a decomposition $H=\bigoplus_{i=1}^\ell C_{d_i}$, with $d_i>1$.
+The restriction of the pairing identifies $G/H$ with $H\du$. In fact the
+kernel of the restriction map is $H^\perp=H$, and every character of $H$
+extends to $G$ since $\QZ$ is divisible. Choose lifts $y_i$ of the dual
+generators. Then there is a symmetric integral matrix $B$ with
+\[
+ b(e_i,y_j)=\frac{\delta_{ij}}{d_i},\qquad
+ b(y_i,y_j)=\frac{B_{ij}}{d_i d_j}\quad\text{in }\QZ.                       \tag{5}
+\]
+The second assertion follows from $d_i y_i,d_j y_j\in H$ and isotropy.
+Pairing against the $y_j$ gives a presentation
+\[
+ d_i e_i=0,\qquad d_i y_i=\sum_j B_{ij} e_j .                               \tag{6}
+\]
+These relations suffice because the presented group surjects onto $G$ and
+has at most $\prod_i d_i^2=|G|$ elements by reduction of coefficients.
+
+Suppose now that the block presentation identifies $\cok C^\tr$ with $H$,
+and the class of rank-two vertex $v$ is $a_v\in H$. Pick any integral lift
+$w_v\in\Z^\ell$ of its coordinates. The vectors
+\[
+ x_i=\big((w_v)_i/d_i\big)_{v\in P_2}
+\]
+belong to $R$ because the labels sum to zero on every block. They lift the
+dual generators in (4), and their numerator matrix in (5) is
+\[
+                         \sum_{v\in P_2} w_v w_v^\tr.                      \tag{7}
+\]
+Thus it suffices to match $B$ modulo $N^2$, where $N=\exp H$ (set $N=1$
+for $H=0$). This matches every entry modulo $d_i d_j$. Equations (5)--(6)
+then give the required isometry, including the given identification of $H$.
+
+\subsection{Why allow rank-two vertices with three lower covers?}
+With only private vertices and edges there is a parity obstruction.
+Private vertices are zero in $H$ since they have singleton upper covers, as
+proved in Section~\ref{sec:min}. The sum in $H$ of the labels at each star
+vanishes. Indeed the row of $C^\tr C=r\Id+U_1 U_1^\tr$ at a private vertex
+is zero in the presentation and is precisely that star sum plus $r$ times
+the private generator. Summing over points thus gives $2\sum_v a_v=0$.
+When $4\mid d_i$ the sum of the $i$th coordinates is even, so the same holds
+for the corresponding diagonal of (7). The next section introduces triple
+vertices to allow odd values.
+
+\section{Two local constructions for the numerator matrix}\label{sec:special}
+Fix an integer $d\ge8$ divisible by $N$. This common block size can exceed
+the orders of all labels. Set
+\[
+ r=2du,\qquad x=(d-1)u/3,\qquad q_0=3x+1,\qquad q=3x+2 .
+\]
+Take $u$ sufficiently large and divisible by both $6d$ and $N^2$.
+In particular $2d(d-1)\mid x$. The symbols $+$ and $-$ denote disjoint
+classes assigned the labels $a,-a$ for a chosen $a\in H$, even if $a=-a$.
+All ordinary active vertices at a special point will be edges to core points.
+We must give each of those edges $\rho=1+r/2$ occurrences here.
+
+\subsection{A pair of ordinary special points}
+At each of two points take $q_0$ active vertices of each sign. Use all
+opposite-sign pairs as blocks. On each sign class decompose the complete graph
+into $K_d$'s. This is possible by Section~\ref{sec:sts}, since
+$q_0-1=(d-1)u$ and $d\mid u$. There are $2u-1$ outside vertices.
+Assign one to each of $2u-1$ distinct perfect matchings of the complete
+bipartite graph on the sign classes. Such matchings can be taken as cyclic
+shifts. Append that outside vertex to every pair in its matching, and add
+the outside set as one block. Every active vertex occurs $q_0+u=\rho$ times,
+and each outside vertex occurs $q_0+1<\rho$ times. All block sums are zero.
+This is a variant of Chen's cyclic construction \cite[\S4]{Chen}.
+
+\subsection{Six exceptional points}
+Group six points into two disjoint triples and make the triangle replacement
+of Section~\ref{sec:basic} on each. In each of the six stars take sign classes
+$X,Y$ of size $q$ each. The vertex shared by the three points of its triple
+is a distinguished positive vertex $E\in X$. It needs $1+r/3$ occurrences in
+each of the three stars. The remaining $q-1$ positives and $q$ negatives are
+ordinary active edges. The outside set has size $2u-3$.
+
+\smallskip
+\noindent\textbf{Blocks through $E$.}
+Take $x+1$ blocks each formed by $E$, one other positive and two negatives,
+using fresh nondistinguished members each time. Join $E$ to each of the
+remaining $x$ negatives by a pair. Partition the remaining $2x$ positives
+into groups of $d-1$, and take each group together with $E$ as a block.
+All pairs involving $E$ are now covered exactly once. Its number of blocks is
+\[
+ (x+1)+x+\frac{2x}{d-1}=1+\frac r3 .
+\]
+
+\noindent\textbf{Completing the active pairs.}
+Partition the same $2x$ positives into blocks of size $2d$, each meeting
+every earlier group of $d-1$ in at most one point. To do this, write the
+earlier groups as rows and split each column into parts of size $2d$.
+There are $2u/3$ rows, a multiple of $2d$. Also partition the $x$ negatives
+outside the four-element blocks into blocks of size $2d$. Use every uncovered
+opposite-sign pair as its own block.
+
+The remaining pairs of each sign can be decomposed into $K_d$'s.
+For clarity, the positive graph on $X\setminus\{E\}$ is $K_{3x+1}$ with
+$2x/(d-1)$ edge-disjoint copies of $K_{d-1}$ and $x/d$ copies of $K_{2d}$
+removed. The two removed families are edge-disjoint from one another.
+The negative graph is $K_{3x+2}$ with $x+1$ disjoint edges and $x/(2d)$
+disjoint copies of $K_{2d}$ removed on disjoint vertex sets. Their degrees and
+edge counts are
+\[
+\begin{array}{c|c|c}
+ &\text{degrees}&\text{number of edges}\\ \hline
+ +&3x,\ 3x-3(d-1)& x(9x+9-6d)/2\\
+ -&3x,\ 3x-2(d-1)& x(9x+8-2d)/2 .
+\end{array}
+\]
+The degrees are multiples of $d-1$, the edge counts are multiples of
+$\binom d2$, and the missing degrees are bounded in terms of $d$. The dense
+decomposition theorem applies.
+
+A nondistinguished vertex in a four-element block has $q-2$ opposite pairs,
+one such block and $(q-2)/(d-1)$ pure $d$-blocks. Each other nondistinguished
+active vertex has $q$ opposite pairs, one $2d$-block and $(q-2d)/(d-1)$
+pure $d$-blocks, including any block through $E$. In either case the total
+is $\rho$. The sign labels sum to zero on every active block.
+
+\smallskip
+\noindent\textbf{Inserting the outside vertices.}
+Index $X,Y$ modulo $q$ with $E=X_0$. Label the four-element blocks
+$\{E,X_i,Y_{2i-2},Y_{2i-1}\}$ for $1\le i\le x+1$.
+Use cyclic matchings $X_j\longleftrightarrow Y_{j+a}$ with
+$2x+2\le a\le3x$. They are disjoint and use only individual opposite
+pairs. Indeed $E$ avoids $Y_0,\ldots,Y_{2x+1}$, and the forbidden shifts
+at $X_i$ are $i-2,i-1$ modulo $q$. Since $d\ge8$, we have $x-1\ge2u-3$.
+Choose a distinct matching for each outside vertex, append it to every
+pair of that matching, and add the set of all outside vertices as one block.
+Each outside vertex now occurs $q+1<\rho$ times. This completes all pair counts.
+
+\section{Assembly and simultaneous realization}\label{sec:assembly}
+\subsection{Selecting the required contributions}
+Use the integral vectors $w=e_i$ and $w=e_i+e_j$ for $i<j$, now writing $e_i$
+also for a standard coordinate vector. Their outer products span the symmetric
+matrices over $\Z/N^2$, since subtracting the two individual diagonal terms
+from $(e_i+e_j)(e_i+e_j)^\tr$ produces the off-diagonal pair.
+For the corresponding labels $a$ choose the integral representatives $w$ and
+$-w$ for $a$ and $-a$. If $a=-a$ use just $w$. These sign classes do not
+overlap for different listed vectors. Use fixed arbitrary lifts elsewhere, with
+zero lifting zero.
+
+Count an active edge in (7) with weight $1/2$ at each end, and count every
+triple vertex just once in total. Outside vertices contribute nothing.
+The contributions from a pair of ordinary special points and a group of six
+exceptional points, respectively, are
+\begin{align*}
+ 2q_0 ww^\tr&\equiv 2ww^\tr\pmod{N^2},\\
+ \left(\frac{6(2q-1)}2+2\right)ww^\tr
+   &=(6q-1)ww^\tr\equiv 11ww^\tr\pmod{N^2}.
+\end{align*}
+Both counts are integers before reduction. Since $11-5\cdot2=1$, nonnegative
+combinations of $2$ and $11$ give every residue modulo $N^2$. Choose a fixed
+finite number of each type for each required vector to give $B$ modulo $N^2$.
+The total number $s$ of special points is even and independent of $r$.
+
+\subsection{Supplying the edges}
+Take $A=H\oplus E'$ with $|E'|$ divisible by $N^2$ and $A[2]$ of positive
+even dimension. For example one may start with $E'=C_{N^2}$ and add binary
+factors to achieve the dimension condition. Put $h=|A|$ and take $r$ any
+sufficiently large multiple of
+\[
+                   \operatorname{lcm}(6h,\ 12d^2,\ 2dN^2).
+\]
+Then $t=1+r/h\equiv1\pmod6$, and $u=r/(2d)$ has all required divisibilities.
+At the $n=r-s$ core points use Section~\ref{sec:sts}. Assign the batches of
+factors on $K_n$ as in Section~\ref{sec:glue}. This works because
+$n-1-(h-1)t=t-h-s-1\ge0$ for large $r$. Reserve two consecutive factors for
+each label as before.
+
+Handle the special points in pairs of equal type and label. For each pair use
+two fresh unreserved factors, one with label $(a,0)$ and the other with
+$(-a,0)$. When $a=-a$ choose distinct factors from that one batch.
+Orient the cycles in their union consistently. For ordinary points select
+$q_0$ edges of each factor. For exceptional points select $q-1$ of the first and
+$q$ of the second. These numbers are less than $n/2$ for large $r$, since
+$q=(d-1)r/(2d)+2$ and $s$ is fixed.
+Make each selected core edge outside at both ends. In its place assign its label
+to the edge from its tail to the first special point and to the edge from its head
+to the second. Each core point is a tail and a head at most once in this step,
+so there is no repetition. This preserves all core counts and supplies the
+required signs. All other edges involving special points are outside.
+Only a bounded number of factors per label is needed for these changes.
+
+Use swaps at a single core point on fresh unaltered factors to kill $E'$ as in
+(3). The reserved cycles force the copy of $A$ at every core point to agree.
+The class of each ordinary active edge is then fixed by its core end.
+Each exceptional $E$ has its class forced to be $a$ by one of its opposite
+pairs, since any appended outside vertex vanishes. Conversely the projected
+labels satisfy every block relation. Thus the presented group is exactly $H$.
+All outside vertices receive singleton covers because each local count is
+less than $\rho$ and their lower degrees are one or two. Every active edge
+occurs $2\rho=r+2$ times, and each triple vertex occurs $3+r$ times.
+Lemma~\ref{lem:block} applies.
+
+For each nonzero projected label, core points contribute $nt|E'|/2$ copies
+of its outer product, zero modulo $N^2$ as $n$ is even. Hence (7) has the
+prescribed residue. This proves Theorem~\ref{thm:main}.
+
+\subsection{Changing one star}
+For a finite list of targets take their orthogonal direct sum, with $H$ the direct
+sum of the marked subgroups and $B$ block diagonal. Do the construction once.
+To select a target, use additional swaps at the same core point to kill the
+other direct summands of $H$. All swapped edges come from untouched factors
+outside the reserve. The shared edge equations now impose precisely the extra
+quotient relations, since the projected labels still satisfy every block.
+In (7) take the original integral column of labels at each vertex and project
+it to the selected coordinates. These are valid lifts even at swapped edges.
+Thus the required principal block of $B$ is preserved. The all-trivial list can
+also be obtained by reflection alone.
+
+The active slots have identical replication within the changed star. Only
+their assignment to its blocks changes. Thus $p_3$ agrees throughout the list,
+and reflection gives the same rank sizes thereafter. This proves
+Theorem~\ref{thm:list}.
+
+\section{Consequences and finite checks}\label{sec:conseq}
+\subsection{All elementary cases}
+For $H=C_p^k$ and $0\le s\le k$ take the orthogonal sum of $s$ cyclic groups
+$C_{p^2}$ with generator norm $1/p^2$ and $k-s$ hyperbolic pairs $C_p\oplus C_p$.
+Use the order-$p$ subgroup of each cyclic group and the first coordinate of
+each pair. This gives
+\[
+             T\simeq C_p^k,\qquad
+             G\simeq C_{p^2}^{\,s}\oplus C_p^{\,2k-2s}.
+\]
+By Chen \cite[Proposition 3.3]{Chen}, the dot product on $\ker(C\bmod p)$
+has rank $s$. Thus all the pairs $(k,s)$ in that question occur.
+
+\subsection{The critical matrix}
+For any such poset define the analogue
+$K=\Tor\cok(3r\Id_M-CC^\tr)$ of the critical group in
+\cite[Theorem 4.5]{AG}. No group representation is required here. The matrix
+$U_1^\tr U_1=r\Id_r+\mathbf{1}\mathbf{1}^\tr$ has top eigenvalue $2r$ of
+multiplicity one. By (1), $C^\tr C$ has top eigenvalue $3r$ of multiplicity one,
+so the free part of the cokernel of the critical matrix has rank one. For $p\mid r$ prime,
+reduction modulo $p$ therefore gives
+\[
+             \dim_{\F_p} K/pK=M-m-1+\dim_{\F_p}G/pG .                      \tag{8}
+\]
+Indeed $CC^\tr$ has rational rank $m$, and the two matrices agree up to sign
+modulo $p$. The preceding $k+1$ choices of $s$ may share all rank sizes and all
+the Smith forms of individual up maps, yet give $k+1$ distinct values in (8).
+Every up map after $C$ contains an identity block by reflection, and $r$ may
+be taken divisible by $p$. The construction concerns general
+differential posets. It does not alter the results for the powers of Young's lattice
+or supply a new counterexample in the wreath-product setting of
+\cite[Conjecture 5.7]{AG}.
+
+\subsection{A reproducible finite family}
+Take $A=C_4\oplus C_2$, $t=9$, $r=64$, with no special points. The script
+\texttt{verify.py} constructs all lower-cover sets and checks (1) through rank two.
+Here $J$ is generated by the differences of slots swapped at one point.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Generators of $J$ & $T$ & $G$\\
+\midrule
+None & $C_4\oplus C_2$ & $C_4^2\oplus C_2^2$\\
+$(0,1)$ & $C_4$ & $C_4^2$\\
+$(2,0)$ & $C_2^2$ & $C_2^4$\\
+$(1,0)$ & $C_2$ & $C_2^2$\\
+$(1,0),(0,1)$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All five prefixes have sizes $(1,64,2144,53760)$. The computation uses only
+the block rows to determine both groups. Singleton rows and a spanning forest of
+two-term relations give a surjection $P:\Z^m\to\Z^b$ with $\ker P\subset L$.
+Each old generator goes to zero or a signed new generator. Retaining all residual
+relations gives a basis matrix $S$ with $PL=S^\tr\Z^b$. Hence
+$R=\Z^m+P^\tr S^{-1}\Z^b$, and a presentation of $G$ by columns is
+\[
+             \begin{pmatrix} S^\tr&-PP^\tr\\0&S\end{pmatrix}.
+\]
+Indeed the first generators are integral lifts of the new basis and the second
+are the columns of $P^\tr S^{-1}$. The displayed relations hold and their index
+is $|\det S|^2=|G|$. These finite checks exercise the explicit construction.
+The general special-point result rests on the proof above.
+
+\section{The least parameter for nontrivial torsion}\label{sec:min}
+\begin{proposition}
+An ordinary differential poset with $\Tor\cok U_2\ne0$ must have $r\ge8$.
+This bound is attained.
+\end{proposition}
+\begin{proof}
+Allow arbitrary lower-cover sets at rank two, called lines in this proof.
+Each pair of points lies on one line. Each point is on at least two private
+lines, since the other $r-1$ points can account for at most $r-1$ of its $r+1$
+lines. A private line has a singleton upper cover, since it has at most $r$
+neighbors with which to share its $r+1$ upper covers \cite[Lemma 3.4]{Chen}.
+
+Over any modulus, $Cc=0$ forces the private coordinates to be zero.
+Reading $(U_1U_1^\tr+r\Id)c=0$ on those coordinates gives $U_1^\tr c=0$
+and then $rc=0$. Thus $rT=0$ by Smith form \cite[Theorem 3.5]{Chen}. If $T\ne0$, choose a nonzero
+$c\in\ker(C\bmod p)$ for a prime $p\mid r$. Call the lines with nonzero
+coefficient active, and let $s_i$ count them at point $i$. An active line $e$ of
+size $k\ge2$ must meet a second active line in each of its $r+k$ upper covers.
+No pair can occur twice. At any $i\in e$ the other active lines use distinct
+points outside $e$. Hence
+\[
+ r+k\le\sum_{i\in e}(s_i-1)\le k(r-k),
+ \qquad r\ge \frac{k(k+1)}{k-1}\ge6 .                                     \tag{9}
+\]
+For $r=6$ the only possibilities are $k=2,3$, with equality throughout.
+A triple would force three other active pairs at each of its points. This gives
+$s_i=4$, whereas each pair forces $s_i=5$. Thus all active lines are pairs.
+Every block touching an active line has exactly two active lines. Three lines
+at a point have pairwise opposite coefficients, forcing $p=2$. Five nonzero
+coefficients at that point cannot sum to zero.
+
+For $r=7$ we have $p=7$ and $k\le4$. If there were no active pair then $s_i\le3$
+and (9) would imply $7+k\le2k$, impossible. An active pair has endpoint counts
+summing to at least $11$, each at most six. At some point $i$ there are therefore
+six active lines, necessarily pairs. Each has nine upper covers and at most ten
+active neighbors. Thus at most one of these covers contains more than two active
+lines, and then it contains exactly three. At least three of the five neighbors
+at $i$ have coefficient opposite to that of the chosen pair. Applying the same
+argument to an opposite pair gives three coefficients $c_0$ and three $-c_0$.
+For any line the two same-sign neighbors must occur together with it in the
+one exceptional block. Their sum $\pm3c_0$ is nonzero in $\F_7$, a contradiction.
+
+Chen's example \cite[\S2.3]{Chen}, given again in the perfect-matching
+case of Proposition~\ref{prop:eight}, attains $r=8$.
+\end{proof}
+
+\begin{proposition}[Classification at the threshold]\label{prop:eight}
+At $r=8$ the possible pairs $(T,G)$ are exactly
+\[
+ (0,0),\qquad (C_2,C_2^2),\qquad (C_2,C_4).
+\]
+All three occur with rank sizes $(1,8,44,216)$, using the same block
+template at every point. In the two nontrivial cases the induced pairings are,
+respectively, hyperbolic and cyclic with generator norm $1/4$.
+\end{proposition}
+\begin{proof}
+By the preceding argument only the prime two is possible.
+For $0\ne c\in\ker(C\bmod 2)$ use the notation of (9). Every $s_i$ is
+even, by $U_1^\tr c=0$, and at most six. Call a point full if $s_i=6$.
+For an active pair $ij$ we have $10\le(s_i-1)+(s_j-1)\le10$.
+Both ends are full. Equality in the first inequality of (9) shows that each
+upper cover of the pair contains exactly two active lines.
+
+At a point that is not full there are no active pairs, so each active line
+uses at least two of the other seven points. Thus $s_i\le2$ there.
+There must be a full point by (9). At a full point the six active lines
+are either six pairs, or five pairs and a triple. The triple must contain
+another full point, since otherwise (9) gives $11\le5+1+1$. Hence at
+least seven points are full. If $c,c'$ and $c+c'$ were all nonzero, some
+point would be full for all three. Two six-element subsets of the at most
+seven nonprivate lines there have symmetric difference of size at most
+two, a contradiction. Thus $\dim\ker(C\bmod2)\le1$.
+
+If $T$ had an element of order four, Smith form would give a vector in
+$\ker(C\bmod4)$ reducing to a nonzero $c$ as above. Its private entries
+vanish and the entries at each point sum to zero modulo four by the same
+private-row argument. The active entries are $1$ or $-1$. Fix a full point
+$i$ and an active pair $e=ij$ there. Each other active line at $i$ with
+the same sign as $e$ must share with $e$ an upper cover containing a
+nonprivate inactive line of value two. These covers are distinct, and
+no such inactive line can occur twice with $e$. Both $i$ and $j$ are full,
+so each is on at most one nonprivate inactive line. Hence $e$ has at most
+two same-sign companions at $i$. This holds for each active pair there,
+and at most one active line is not a pair. The six signs must split three
+and three. Their sum is zero, so the possible nonprivate inactive line at
+$i$ has value zero. This leaves at most one line at $j$ to account for
+the two same-sign companions, a contradiction. Thus $T=0$ or $C_2$,
+and (4) gives the asserted possibilities.
+
+We can also determine the pairing. Every active line contains a full point
+by (9), so all active lines are pairs or triples. With seven full points
+each active triple contains the eighth point. Otherwise a full point of that
+triple would need an active pair to the eighth point. Thus every active line
+contains exactly two full points and there are $42/2=21$ active lines.
+If all eight points are full, an active triple would meet fifteen active pairs.
+These would require fifteen different upper covers of the triple, which has
+only eleven. Hence there are $48/2=24$ active pairs in this case.
+
+View $c$ as its zero-one integral lift. The index-two sublattice
+$L=\{z\in\Z^m:z\cdot c\equiv0\pmod2\}$ has dual $R=\Z^m+\Z c/2$.
+The norm of $c/2$ in $R/L$ is $21/4$ or $24/4$ modulo $\Z$. In the first
+case this gives a generator of order four with norm $1/4$. In the second case
+$c/2$ has order two and norm zero, and pairs to $1/2$ with the nonzero
+element of $H$. This is the hyperbolic pairing.
+
+For realization, label the eight points cyclically and take all edges and two
+private vertices per point. At $i$ choose one neighbor $f(i)$ to omit.
+Use Chen's six-vertex template \cite[\S2.3]{Chen} on the other six incident
+edges. Factor their complete graph into five perfect matchings. Append the
+omitted edge and the two private vertices to three different matchings,
+one vertex per matching, and take these three outside vertices as one
+further block. Add one singleton for the omitted edge at this end and five
+for each private vertex. Each edge contributes five occurrences per end,
+including any singletons, and each private vertex has nine. There are
+$16+11=27$ blocks per point. Lemma~\ref{lem:block} applies.
+
+The six unomitted slots at each point represent a common class killed by
+two, by the pair relations. If $f$ is a directed eight-cycle, every point
+has one unomitted slot killed at its opposite end, so $H=0$. If $f$ pairs
+the points in a perfect matching, the unomitted edges form a connected
+graph with $24$ edges. If seven points all omit the eighth and the eighth
+omits one of them, the surviving edges form $K_7$, with $21$ edges. In
+these last two cases $H=C_2$, as the indicator $v$ of the surviving edges
+lies in $\ker(C\bmod2)$ and the connected graph identifies all surviving
+generators. The two counts above give $C_2^2$ and $C_4$, respectively.
+\end{proof}
+
+The three choices can therefore keep even the earliest rank sizes fixed.
+For the directed cycle, perfect matching and seven-point clique, respectively,
+(8) gives critical-group $2$-ranks $171,173,172$. The script \texttt{verify.py}
+checks the three up-map and up-down groups from the block relations.
+The optional \texttt{threshold.py} computes the full Smith forms independently.
+
+\subsection{Parameter nine}
+The occurrence of torsion need not persist on increasing $r$ by one.
+\begin{proposition}
+At $r=9$ one always has $T=G=0$.
+\end{proposition}
+\begin{proof}
+Suppose otherwise and keep the notation of (9). Necessarily $p=3$.
+Write $a_i,b_i$ for the numbers of positive and negative active lines (coefficients $+1$ and $-1$) at
+point $i$, so $s_i=a_i+b_i\le8$. Put $M_0=\#\{\text{active lines}\}$ and
+$I=\sum_i s_i$. For an active line $e$ of size $k_e$, let $N_e$ count its
+active neighbors and $O_e$ those of opposite sign. Each of its $9+k_e$
+upper covers uses either an opposite neighbor or at least two active
+neighbors. No neighbor is used twice. Summing $N_e+O_e\ge2(9+k_e)$ gives
+\[
+ 18M_0+2I\le\sum_i\big(s_i(s_i-1)+2a_i b_i\big)
+ \le\sum_i(3s_i^2/2-s_i).
+\]
+Hence $\sum_i s_i(8-s_i)\le6(I-2M_0)$. At each point the active lines use
+distinct other points, so $8-s_i\ge\sum_{e\ni i}(k_e-2)$. Consequently
+\[
+ \sum_e(k_e-2)\sum_{i\in e}s_i\le6\sum_e(k_e-2).
+\]
+By (9) each inner sum is at least $9+2k_e>6$. Thus all active lines are
+pairs, and all inequalities above are equalities. Each used point has
+$s_i=8$ and $a_i=b_i=4$. The active graph is therefore $K_9$.
+
+Each edge has fourteen active neighbors, eight of opposite sign. Equality
+forces eight covers each with one opposite neighbor and three covers each
+with two same-sign neighbors. Thus the contacts between incident positive
+edges are partitioned into triples of pairwise incident positive edges.
+
+Fix a point $i$. Of the four positive edges there, at most one triple
+centered at $i$ can occur because two such triples share a contact.
+If none occurs, every two neighbors of $i$ in the positive graph must be
+joined by a positive edge, since a triple of pairwise incident edges is a
+star or a triangle. This gives a $K_5$ component, impossible for a
+four-regular graph on nine vertices. Hence exactly one centered triple
+occurs. Write $ij$ for the fourth positive edge. Each of its three contacts
+at $i$ belongs to a triangle, so the same three triangles account for all
+its contacts at $j$. Thus $ij$ is also the fourth edge at $j$. These choices
+give a perfect matching on nine points, a contradiction.
+\end{proof}
+
+\subsection{Parameters ten and eleven}
+\begin{proposition}\label{prop:ten}
+For $r=10$ the possible pairs $(T,G)$ are $(0,0)$ and $(C_2,C_2^2)$.
+The nontrivial pairing is hyperbolic. For $r=11$ one always has $T=G=0$.
+\end{proposition}
+\begin{proof}
+First suppose there is odd torsion. Then $p=5$ at $r=10$ and $p=11$ at
+$r=11$. Keep the notation of (9). Put $W=\sum_e(k_e-2)$ over active
+lines. Let $O_i$ count ordered pairs of active lines at point $i$ with
+opposite coefficients. Group the coefficients into classes $\{a,-a\}$.
+For combined multiplicities $m_a$ in these classes one has
+$O_i\le\sum_a m_a^2/2\le s_i^2/2$, counting each class once.
+
+As at $r=9$, each cover of $e$ uses an opposite neighbor or at least
+two active neighbors. Summing over active lines gives
+$2\sum_e(r+k_e)\le\sum_i(s_i(s_i-1)+O_i)$. Using
+$\sum_i s_i=\sum_e k_e$ and counting the other points used at $i$ gives
+\begin{align}
+ \sum_i L_i&\le rW,\qquad L_i=s_i(r+3-s_i)-O_i, \tag{10}\\
+ \sum_i s_i(r-1-s_i)&\ge\sum_e(k_e-2)\sum_{i\in e}s_i\ge(r+6)W. \tag{11}
+\end{align}
+The last inequality uses (9) on lines of size at least three.
+
+\smallskip\noindent\textbf{Odd torsion at ten.}
+For $s_i\le8$ we have $L_i\ge s_i(9-s_i)$. At $s_i=9$ with two or more
+classes, $O_i\le(8^2+1)/2<36$. With just one class, the zero sum at
+$i$ forces multiplicities seven and two, giving $O_i=28$. Thus $L_i>0$
+at $s_i=9$. Equations (10)--(11) force $10W\ge16W$, hence $W=0$, yet
+every used point has $L_i>0$. This is impossible.
+
+\smallskip\noindent\textbf{Odd torsion at eleven.}
+For $s_i\le8$ we have $L_i\ge s_i(10-s_i)$. For $s_i=9$ a single class is
+impossible by the zero sum, so $O_i\le(8^2+1)/2$ and $L_i\ge9$.
+For $s_i=10$ with largest class of size at most eight,
+$O_i\le(8^2+2^2)/2=34$. If the largest class has size nine, a split of
+five and four would force the tenth label back into that class by the zero
+sum. Thus $O_i\le 2\cdot6\cdot3=36$. Hence $L_i\ge4$ at every such
+mixed point. The only exception is a point with $s_i=10$ and a single
+class, split five and five. Call this point pure. It has $L_i=-10$.
+
+Two pure points are impossible. Their common line $e$ is an active pair.
+All eighteen of its active neighbors carry coefficients equal or opposite
+to its own. Just ten are opposite. A cover without an opposite neighbor
+would need ten other equal neighbors, but just eight are available. Hence
+ten neighbors must serve thirteen covers, impossible.
+
+If there is no pure point, (10)--(11) force $11W\ge17W$ and then every
+$L_i=0$, again impossible. If there is one pure point, all ten others
+have $s_i\ge5$ by (9) on their pair with it. Each contributes at least
+three to $L_i-\frac{11}{17}s_i(10-s_i)$. For $5\le s_i\le9$ this expression
+is at least $\frac6{17}s_i(10-s_i)$, and at $s_i=10$ it is at least four.
+The pure point contributes $-10$. This positive total contradicts (10)--(11).
+
+\smallskip\noindent\textbf{Binary torsion at ten.}
+All $s_i$ are even and at most eight. Call a point full if $s_i=8$ and
+rich if $s_i\ge6$. Every active pair has one full endpoint and the other
+rich, by (9). There must be an active pair. Otherwise $s_i\le4$ since
+every active line at $i$ uses at least two of the other nine points. By
+(9) each active line would then have size at least five, giving $s_i\le2$
+everywhere, impossible.
+
+Each full point lies on eight active pairs, or seven active pairs and a
+triple. Hence at least eight points are rich. A point of valence six has
+at least three active pairs by counting the other nine points, so at
+least three points are full. This is also true if every rich point is full.
+In fact at least nine points are rich. With only eight, each full point
+would lie on a triple with both nonrich points, contradicting uniqueness
+of the line through them.
+
+If $c,c'$ and $c+c'$ were all nonzero, their three support counts at each
+point would sum to at most eighteen, twice the maximum number of nonprivate
+lines there. Thus wherever one count is eight another is below six. The
+three vectors have at most three nonrich incidences in total, so at most
+three points can be full for any vector, each for at most two vectors.
+This gives at most six full incidences, contradicting the lower bound of
+nine. The binary kernel thus has dimension at most one.
+
+Since $10$ annihilates $T$ and its odd part vanishes, $T=0$ or $C_2$.
+The congruence $8\mid10w$ of Section~\ref{sec:two} makes the latter pairing
+hyperbolic, since $4\mid w$. Reflection and the binary construction there
+realize both possibilities.
+\end{proof}
+
+\subsection{The first odd torsion}
+\begin{proposition}[Least parameter for odd torsion]
+The least parameter at which $T$ can have nonzero odd torsion is $12$.
+At this parameter $(T,G)=(C_3,C_3^2)$ occurs with rank sizes $(1,12,90,580)$.
+\end{proposition}
+\begin{proof}
+The earlier exclusions prove necessity. For the example take all edges on
+$\Z/12$ and two private lines per point. At $i$ use the offset $a$ for
+the edge $\{i,i+a\}$. Put
+\[
+ P=\{1,2,3,4,5,8,10\},\qquad M=\{6,7,9,11\},\qquad Q=\{1,5,6,9\}.
+\]
+Use $Q$ as one block, take all cross pairs from $P\times M$ except those
+inside $Q$, and add the five blocks
+\[
+ (6,7,11),\quad(1,2,8),\quad(3,5,8),\quad(4,5,10),\quad(1,3,4).
+\]
+Append one private line to all blocks of the first row below and the
+other to all blocks of the second row.
+\[
+ \begin{array}{ccccc}
+ (1,2,8)&(3,6)&(4,7)&(10,9)&(5,11)\\
+ (3,5,8)&(2,6)&(1,7)&(4,9)&(10,11)
+ \end{array}
+\]
+Each row partitions the offsets. Add the pair of private lines and seven
+singletons per private line. Finally take one block of three edges for
+every distinct triangle on a translate of one of the point sets
+\[
+ (0,4,8),\quad (0,1,10),\quad (0,2,4),\quad (0,2,5).
+\]
+
+At each point the local blocks leave precisely the offset pairs
+\[
+ (1,10),(2,3),(2,4),(2,5),(2,10),(3,10),(4,8),(7,9),(8,10),(9,11).
+\]
+These are exactly the pairs in the triangle blocks through that point.
+For offsets $1$ through $6$ the local occurrence counts at the two ends
+and the triangle counts are respectively
+\[
+ (5,5,6,6,5,7),\quad (8,5,6,6,8,7),\quad (1,4,2,2,1,0).
+\]
+Thus every edge occurs fourteen times and every private line thirteen.
+The $45$ local blocks per point and $40$ triangle blocks give the claimed sizes.
+
+After the private generators vanish the connected cross pairs make all
+$P$-slots equal to a class $a_i$ and all $M$-slots equal to $-a_i$.
+The triples give $3a_i=0$ and consecutive points give $a_{i+1}=-a_i$.
+Conversely, setting $a_i=(-1)^i$ in $\F_3$ is consistent at the two ends of
+each edge, and the edges of each listed triangle have identical labels.
+This gives $H=C_3$. The corresponding integral witness $v$ has squared norm
+$66$. Here $L=\{z\in\Z^{90}:z\cdot v\equiv0\pmod3\}$, since it is
+contained in this lattice and has the same index. Thus $v\in L$, and
+$v/3$ gives an element of order three in $R/L$ outside $H$. Hence $G=C_3^2$.
+The script \texttt{ternary.py} verifies the counts and the invariant factors.
+\end{proof}
+
+\section{Torsion of order two at a fixed parameter}\label{sec:two}
+\begin{proposition}[Exact parameters for binary torsion]
+The pair $(T,G)=(C_2,C_2^2)$ occurs exactly for even $r\ge8$.
+The pair $(C_2,C_4)$ occurs exactly for positive multiples of eight.
+In particular, some $2$-torsion in $T$ is possible exactly for even $r\ge8$.
+\end{proposition}
+\begin{proof}
+The parameter bound and the private-row argument give $r\ge8$ and $2\mid r$.
+Let $v$ be a binary kernel vector, lifted to zeros and ones, and put
+$w=v^\tr v$. Write $h=Cv$ and $s=U_1^\tr v$. These have even entries.
+The differential identity and the upper-cover counts give
+\[
+ h^\tr h-s^\tr s=rw,\qquad \sum_B h_B-\sum_i s_i=rw .
+\]
+Every even integer satisfies $x^2\equiv2x\pmod8$, so $8\mid rw$.
+When $T=C_2$ and $v$ is the nonzero kernel vector, $G=C_4$ exactly for odd
+$w$, by the order of $v/2$ in (4).
+
+For the constructions start with all edges and two private vertices per point.
+Mark the edges of a connected graph on some or all of the points active.
+At a point with $s$ active edges, $s$ even, take all pairs of active edges
+as blocks. Append each of the $r+1-s$ outside vertices to a different perfect
+matching of these pairs, one vertex per matching, and take the outside set
+as one block. At points with no active edges take the entire star as one
+block. We also allow a modification in which four specified active edges are
+put together in a four-element block in place of their six pairs.
+In the unmodified case we can take $s-1$ disjoint parallel classes by a
+one-factorization. A parallel class is a family of disjoint blocks covering all the active slots once. In the modified case we need $s-5$ such classes, where
+$s\ge8$. Label the four slots $0,1,2,3$ in the factorization of
+Section~\ref{sec:glue} on $s$ vertices. The six removed pairs occur in
+five factors, since their sums range from one to five modulo $s-1$.
+The factor for sum three contains both $\{0,3\}$ and $\{1,2\}$, so it
+remains a parallel class with those two pairs replaced by the four-block.
+Together with the $s-6$ untouched factors this suffices.
+
+Every active slot occurs $s-1$ times, or $s-3$ if in the four-block.
+Every outside slot occurs at most $1+s/2$ times, strictly below $1+r/2$
+in the cases below. Thus singletons kill all outside slots. The pair
+relations on each active star have a connected nonbipartite graph, even
+after deleting the six pairs, so the active classes coincide and are killed
+by two. Connectivity and the binary indicator give $H=C_2$ once the edge
+degrees have been checked.
+
+If $4\mid r$, put $s=r/2+2$ and use an $s$-regular connected graph on all
+$r$ points, for instance the circulant of lengths $1,\ldots,s/2$.
+No modification is needed since $r+1-s=s-3$. Each active edge occurs
+$2(s-1)=r+2$ times and $w=rs/2$ is even. If $8\mid r$, using $K_{s+1}$
+instead gives odd $w=s(s+1)/2$. Use a full star off the clique.
+Chen \cite[Theorem 1.1(ii),(iv)]{Chen} already gives the split group for
+$4\mid r$, $r\ge8$, and the cyclic group for $r\equiv8\bmod16$, $r\ge24$.
+
+Suppose $r=4t+2$, $t\ge3$. Split the points into sets $A,B,L$ of sizes
+$t+1,t+1,2t$. Use all edges from $L$ to $A\cup B$ and a $4$-regular
+bipartite graph between $A$ and $B$ obtained from four cyclic matchings.
+At each point of $A$ put its four edges to $B$ in a four-block.
+There are $2t+2$ active slots at each point of $L$ and $2t+4$ at the
+other points. Hence the required numbers of parallel classes are $s-1$
+and $s-5$ respectively. Every active edge has one end with $2t+1$
+occurrences and the other with $2t+3$, giving $r+2$. Here $w=4(t+1)^2$.
+
+It remains to treat $r=10$. Here orient the active edges from $i$ to $i+1,\ldots,i+4$ modulo ten.
+At each point put its four outgoing edges in the four-block. With $s=8$ the three required parallel classes are available. Each edge
+gets five occurrences at its tail and seven at its head, and $w=40$.
+\end{proof}
+
+\begin{corollary}
+Whenever $8\mid r$ and $r\ge16$, all four isometry classes of marked
+pairings with $H=C_2$ occur with the same rank sizes at every rank.
+\end{corollary}
+\begin{proof}
+In (5) a single dual lift $y$ has norm $j/4$ for some $j$ modulo four.
+Changing $y$ by the marked generator leaves its norm unchanged in $\QZ$.
+This residue determines the isometry class by (5)--(6). In the binary
+construction it is $w$ modulo four.
+
+Put $s=r/2+2$. On $n=s+1,s+2,s+3,s+4$ points use the connected circulant
+with jumps $1,\ldots,s/2$ in both directions. Its $w=ns/2$ edges are active.
+These four weights cover all residues since $s/2$ is odd. At each of the
+remaining points use the same template with $s$ designated slots, filled by
+edges to $s$ of the first $n$ points. Such an edge has an outside slot at its
+other end and hence a singleton cover. All classes in the remaining stars
+are therefore zero.
+
+Each star has the same block sizes before singleton completion. To complete
+an edge, add $\rho-(1+s/2)$ singletons for each of its outside ends.
+A private vertex needs $r-s/2$ singletons. This preserves the total number
+of blocks and gives precisely the selected binary kernel. Reflection keeps
+the ranks identical thereafter.
+\end{proof}
+
+The script \texttt{binary.py} checks examples at every even parameter from
+$8$ through $34$. At $r=16$ the four weights are $55,60,65,70$ and the
+common rank sizes begin $(1,16,152,1328)$.
+
+\section{Classification at parameter twelve}\label{sec:twelve}
+\begin{proposition}[Classification at twelve]
+At $r=12$ the possible pairs $(T,G)$ are exactly
+\[
+ (0,0),\qquad (C_2,C_2^2),\qquad (C_3,C_3^2).
+\]
+\end{proposition}
+\begin{proof}
+Throughout this proof the parameter is twelve. We may label lines by
+elements of an abelian group of exponent dividing twelve, with each block
+sum zero. Private labels vanish and the labels at each point sum to zero,
+by the private-row argument. For any such labeling use $t_i$ for the
+number of nonzero labels at $i$. Call these lines active. For every
+active line $e$ of size $k_e$,
+\[
+ \sum_{i\in e}t_i\ge12+2k_e,\qquad
+ h_i:=11-t_i\ge\sum_{e\ni i}(k_e-2).
+ \tag{12}
+\]
+All sums over lines below involve only the indicated active lines.
+These statements apply to any homomorphic image of the labels as well,
+counting just the lines whose new labels are nonzero. Their sizes are unchanged.
+In particular an active pair has endpoint valences totaling at least
+sixteen, each at least five, or at least six for scalar binary labels.
+Any nonzero scalar binary labeling has an active pair. Otherwise all valences
+would be even and at most four, so (12) would force every active line to
+have size at least six, reducing all valences to at most two.
+Consequently some binary valence is at least eight and then at least five
+active pairs are incident there.
+
+\smallskip\noindent\textbf{Ternary dimension.}
+Let $O_i$ denote the number of ordered pairs of distinct incident active
+lines with opposite labels. Each upper cover of a line uses either
+an opposite neighbor or at least two neighbors. Thus
+\[
+  \sum_i \big[t_i(15-t_i)-O_i\big]\le12\sum_e(k_e-2),\qquad
+  \sum_i t_i h_i\ge18\sum_e(k_e-2).
+\]
+The second inequality follows from (12). Hence
+\[
+  \sum_i J_i\le0,\qquad J_i=t_i(23-t_i)-3O_i.                         \tag{13}
+\]
+For labels in $\F_3$ or $\F_3^2$, $O_i\le t_i^2/2$. If $1\le t_i\le9$
+then $J_i\ge6$, using $O_i\le40$ at nine.
+Thus any nonzero ternary labeling has a point of valence at least ten
+and at most one point of valence zero.
+
+Suppose now that two independent ternary vectors give labels in $\F_3^2$.
+Say a used point is pure if its labels lie in a one-dimensional subspace.
+At a nonpure point with $t_i\ge10$ no direction has multiplicity
+$m>t_i-5$. Indeed a functional vanishing on that direction would have
+between one and four active lines at $i$, all nonpairs by (12), although
+$t_i\ge10$ permits at most one nonpair. One active line is impossible by
+the zero sum. Thus $O_i\le\sum m^2/2\le t_i(t_i-5)/2$, giving $J_i\ge6$
+at every nonpure point.
+
+An independent pair of vectors gives a nonzero labeling under each nonzero
+functional. Hence no two pure points have the same direction. Pure points
+with $t_i\ge10$ can therefore only meet each other on inactive lines.
+At a pure point the zero sum yields $J_i\ge-20$ at ten, and $J_i\ge-36$
+at eleven. There are at most two such points, and if two, both have
+valence ten. At least one exists by (13). It has at least nine active pair
+neighbors, all nonpure. Their total contribution is at least $54$, a
+contradiction to (13).
+
+\smallskip\noindent\textbf{Binary dimension.}
+Suppose two independent binary vectors label lines in $\F_2^2$.
+At point $i$ let $m_i(a)$ count the lines of nonzero label $a$ and put
+$w_i(a)=t_i+m_i(a)$. For an active pair $ij$ of label $a$, the same
+opposite-neighbor count gives
+\[
+                     w_i(a)+w_j(a)\ge32 .                              \tag{14}
+\]
+In equality, every upper cover of that pair has either just one other
+active line of the same label, or two other active lines with the other
+two nonzero labels.
+
+A point with only one nonzero label is pure. There $t_i$ is even and
+at most ten. At a mixed point, the functional killing $a$ has valence
+$s_i=t_i-m_i(a)>0$. If $s_i\ge6$, then $w_i(a)=2t_i-s_i\le16$.
+Otherwise $s_i\in\{2,4\}$ and all these lines are nonpairs, giving
+$t_i+s_i\le11$ and again $w_i(a)\le16$.
+Equality at a mixed point requires either $t_i=11$ and $m_i(a)=5$,
+or $t_i=9$ and $m_i(a)=7$. In the latter case the remaining two
+lines are nonpairs. At any mixed point of valence eleven all lines are
+pairs. The three multiplicities thus have the same parity, each at most
+five. They are $(5,5,1)$ or $(5,3,3)$ up to order.
+
+Call a pure point of valence ten large. Large points of different labels
+cannot share an active line, so if two labels occur among large points
+there is just one of each. By (14), every pair incident to a mixed point
+of valence eleven in a label of multiplicity below five must meet a
+large point of that label. Thus $(5,3,3)$ is impossible.
+Suppose $(5,5,1)$ occurs, with the single label $a$. A large point
+of label $a$ exists. Of the remaining labels $b,c$ choose $c$ with no
+large point. At most one large point has label $b$.
+
+Consider the five pairs of label $b$ at our mixed point.
+Their other ends must have $w(b)\ge16$.
+Fix a large point of label $a$. It has at least nine $a$-pair neighbors.
+Of the five opposite ends, at most two can be pure of label $b$ or mixed
+of valence nine with seven $b$-lines. Indeed neither kind can be an
+$a$-pair neighbor of that large point.
+
+Consequently one $b$-pair joins two mixed points of valence eleven, each
+with five $b$-lines. The single label at the second end must also be $a$,
+since no large point has label $c$. Equality holds in (14). The five
+$c$-contacts at the first end would need five distinct $a$-contacts
+in the upper covers of this pair, whereas both ends together offer just
+two. This excludes all mixed points of valence eleven.
+
+Consider any pair whose label has no large point.
+By (14) both ends of such a pair
+have $w=16$. Each end is pure of valence eight or mixed of valence
+nine with seven lines of that label. Each has at least five active
+pairs, all of that label. Hence any such label occurring on a pair
+requires a class of at least six points, disjoint from the classes
+of other such labels.
+
+If a large point of label $a$ exists and no other large label exists,
+the functional killing $a$ has an active pair, requiring such a class,
+yet at most two points are not $a$-pair neighbors of the large point
+apart from itself. If two large labels $a,b$ exist, the two large
+points are joined by an inactive line, so every other point is a
+pair neighbor of both. No pair can carry the third label. Each such
+common neighbor is mixed, and its pair labels $a,b$ force all three
+projected valences to be at least six. Thus $t_i\ge9$, so it has at
+least seven pairs. At least five go to other mixed points, forcing
+$w_i=16$ in their label by (14). This is impossible at a mixed point
+below eleven having two different pair labels.
+Finally, if no large point exists then at least two labels occur
+on pairs, by projecting away any one label. Two classes of six would
+require all their points pure of valence eight, since the mixed points
+in question have seven pair neighbors. The pure points could only have
+active lines within their own class of six, also impossible.
+
+\smallskip\noindent\textbf{No element of order four.}
+Suppose a labeling modulo four has nonzero binary reduction. At each
+point write $a,b,d$ for the counts of $1,-1,2$ and $s=a+b$, $t=s+d$.
+Fix an odd line. Weight its opposite odd neighbors by three, its other
+odd neighbors by one and its neighbors labeled two by two. Each upper
+cover costs at least three, since without an opposite neighbor one needs
+either another odd line and a line labeled two, or at least three other
+odd lines. Summing over odd lines gives
+\[
+ \sum_i \big[2s_i h_i+(a_i-b_i)^2\big]\le18\sum_{e\text{ odd}}(k_e-2).
+\]
+Indeed the available cost at each point is
+$s(s-1)+4ab+2sd$ and the required total is $\sum_{e\text{ odd}}3(12+k_e)$.
+By (12) on the binary projection, $\sum_i s_i h_i$ is at least the right
+side. Thus every point with $s_i>0$ has $t_i=11$ and $a_i=b_i$. Then
+$d_i$ is odd, contrary to the zero sum modulo four.
+
+\smallskip\noindent\textbf{No mixed order.}
+Suppose there are nonzero binary and ternary vectors. Label jointly in
+$\F_2\oplus\F_3$. At each point let $A,B,C$ count lines having only the
+binary coordinate nonzero, only the ternary coordinate nonzero, and both
+nonzero, respectively. Split $C=C_++C_-$ by the ternary sign. Write
+$s=A+C$, $t=A+B+C$ and $\delta=C_+-C_-$. Call lines of type $C$ mixed.
+For a mixed line weight opposite mixed neighbors by three, all other
+binary-active neighbors by one and type $B$ neighbors by two.
+Again every upper cover costs at least three. At a point the available
+cost summed over mixed lines is $C(s-1)+4C_+C_-+2BC$, yielding
+\[
+ \sum_i \big[2C_i h_i+A_i C_i+\delta_i^2\big]
+       \le18\sum_{e\text{ mixed}}(k_e-2).                               \tag{15}
+\]
+
+For each mixed line of size $k\ge3$, allocate to it at each incident point
+the quantity
+\[
+ 2C_i(k-2)+A_i+\delta_i^2/C_i
+  =s_i+(2k-5)C_i+\delta_i^2/C_i.
+\]
+By (12) the sum of these allocations does not exceed the left side of (15).
+The last two terms total at least $2k-4$ at each point. If $C_i=1$
+this is equality. Otherwise they total at least $2(2k-5)$, an extra
+$2k-6$ or more.
+Hence the allocation is at least $12+2k+k(2k-4)$ by (12) on the binary
+projection. Subtracting $18(k-2)$ gives $2(k-4)(k-6)$.
+Thus the allocation strictly exceeds the right side contribution except
+possibly for $k=4,5,6$ with $C_i=1$ at every point.
+In those cases $A_i,B_i$ are positive by the two zero sums and
+$t_i\le13-k\le9$. If all those pure lines were pairs, (12) would give
+$A_i+1\ge6$ and $B_i+1\ge5$, impossible. Hence $h_i\ge k-1$, and at
+each such point two further units can be allocated, since the mixed line
+there is unique. This yields strict excess also in these cases.
+
+Therefore all mixed lines are pairs. By (15) each of their endpoints
+has $t_i=11,A_i=0,C_+=C_-$, and every upper cover of a mixed pair
+has cost exactly three. A type $B$ line meeting a mixed line of
+positive sign must then have positive sign, since the remaining active
+line has the same mixed label. Similarly it must have negative sign
+if it meets a negative mixed line. Both signs are present at the point,
+so $B_i=0$, contrary to $t_i=11$. Thus there are no mixed lines.
+
+The ternary projection now has a point of valence at least ten by (13).
+If it has eleven then all twelve points have ternary valence at least
+five by (12), so no binary valence can reach eight. If ten is the
+maximum, this point has at least nine ternary pair neighbors of valence
+at least six. Thus at least ten points have binary valence at most five
+and cannot occur in binary active pairs. Both cases contradict the
+binary observation at the start.
+
+The private-row argument gives $12T=0$. Therefore $T=0,C_2$ or $C_3$.
+For $T=C_p$ and a nonzero kernel vector $v$ lifted integrally, both
+$Cv$ and $U_1^\tr v$ are divisible by $p$. Hence $p^2\mid12v^\tr v$ \cite[Theorem 3.5]{Chen}.
+For $p=3$ this gives $3\mid v^\tr v$, and for $p=2$ the stronger
+congruence $8\mid12v^\tr v$ gives even norm. In both cases $G=C_p^2$.
+The examples in Sections~\ref{sec:min} and~\ref{sec:two} and ordinary reflection
+give all possibilities.
+\end{proof}
+
+\begin{corollary}[Marked pairings at twelve]
+At $r=12$ both marked pairings with $(T,G)=(C_2,C_2^2)$ occur.
+The pairing with $(T,G)=(C_3,C_3^2)$ is necessarily hyperbolic.
+\end{corollary}
+\begin{proof}
+For the ternary assertion, a lift $y$ of a dual generator has
+$3y=0$ and pairs to $1/3$ with the marked generator $x$.
+Changing $y$ to $y+jx$ adds $2j/3$ to its norm, so we can make it zero.
+For the binary assertion the two possible norms are $0,1/2$.
+The regular construction with $s=8$ has weight $48$ and gives norm zero.
+
+For norm $1/2$, take all edges and two private lines per point as before.
+Split the points into six high and six low. Activate all edges between
+the parts, a six-cycle among the low points, and all edges except a
+perfect matching among the high points. Thus there are $36+6+12=54$
+active edges. Associate three selected low points bijectively with the
+three matched pairs of high points. Mark the four active edges from each
+selected low point to the high points outside its associated pair.
+Each high point is incident to two marked edges.
+
+Use the binary construction, replacing the six pairs on any specified
+set of four active slots by one four-block. At a high point make two
+such replacements, one on its four active high edges and one on its
+four unmarked low edges. To obtain the three needed parallel classes,
+add one remaining slot to each four-set and take three disjoint perfect
+matchings between the resulting five-sets. At a selected low point make
+one replacement on its four marked slots. Take four perfect matchings
+between these slots and the other four active slots, then a fifth
+parallel class consisting of the four-block and two pairs on the other
+four slots. At each unselected low point use five ordinary perfect
+matchings on its eight active slots. As before, append one outside line
+to each parallel class, take the outside lines as one block, and fill
+the deficits by singletons.
+
+The marked edges have $9+5$ occurrences, all other active edges $7+7$.
+Outside slots occur at most six times locally, so the singleton rows kill
+them. The remaining pair relations at each star form a connected
+nonbipartite graph. Hence the common nonzero class has order two, witnessed
+by the active indicator. Its dual lift has norm $54/4=1/2$ modulo $\Z$.
+The rank sizes begin $(1,12,90,600)$, as verified in \texttt{twelve\_binary.py}.
+\end{proof}
+
+\smallskip
+\noindent\textbf{Scope.} The parameter varies in the realization theorems.
+Determining the minimum parameter for each group, or the full list for general
+fixed parameters above twelve, is a separate problem. This AI-assisted research draft has not
+undergone external peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{AG} A. Agarwal and C. Gaetz,
+\href{https://doi.org/10.5802/alco.70}{Differential posets and restriction in
+critical groups}, \emph{Algebraic Combinatorics} \textbf{2} (2019), 1311--1327.
+\bibitem{BKLO} B. Barber, D. Kühn, A. Lo and D. Osthus,
+\href{https://arxiv.org/abs/1410.5750}{Edge-decompositions of graphs with high
+minimum degree}, \emph{Advances in Mathematics} \textbf{288} (2016), 337--385.
+\bibitem{Chen} S. Chen, \href{https://doi.org/10.5281/zenodo.23573381}{Torsion
+realization in differential posets and the Miller--Reiner conjectures},
+Zenodo preprint, October 2026. DOI 10.5281/zenodo.23573381.
+\bibitem{MR} A. Miller and V. Reiner,
+\href{https://doi.org/10.1007/s11083-009-9114-z}{Differential posets and Smith
+normal forms}, \emph{Order} \textbf{26} (2009), 197--228.
+\bibitem{Shah} S. W. A. Shah,
+\href{https://doi.org/10.5802/alco.393}{Smith normal form of matrices associated
+with differential posets}, \emph{Algebraic Combinatorics} \textbf{7} (2024), 1887--1899.
+\end{thebibliography}
+\end{document}

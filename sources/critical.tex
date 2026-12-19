@@ -1,0 +1,665 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.96in,bottom=0.94in,left=1.06in,right=1.06in,headheight=14pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,graphicx,xcolor,fancyhdr,enumitem}
+\usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\definecolor{deep}{HTML}{005D62}
+\definecolor{quiet}{HTML}{4A5B6B}
+\definecolor{ink}{HTML}{14253A}
+\hypersetup{pdftitle={Critical groups of balanced words},pdfsubject={Integral critical groups in towers of finite groups},pdfauthor={Research draft}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt plus 0.7pt}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Critical groups of balanced words}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}Research draft \enspace / \enspace 19 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Id}{\mathrm{I}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\dd}{\Delta}
+\newcommand{\du}{^{\vee}}
+\newcommand{\QZ}{\Q/\Z}
+\newcommand{\pd}[2]{\langle #1,#2\rangle}
+\newcommand{\tighttitle}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newtheoremstyle{main}{7pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{0.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{claim}{Claim}
+\renewcommand{\proofname}{Proof}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ff}[2]{#1^{\underline{#2}}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ZZ}{\mathbb Z[x]}
+\newcommand{\Abs}[1]{\left|#1\right|}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\sffamily\small\color{deep}\textbf{CRITICAL GROUPS}\hfill Research draft \enspace / \enspace 19 December 2026\par}
+\vspace{8pt}
+{\color{ink}\noindent\fontsize{23}{26}\selectfont\bfseries Critical groups of balanced words\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For the tower $H\wr\Sn_n$ with any finite group $H$, we give all invariant
+factors of the critical group of a nonnegative sum of balanced induction
+and restriction words. For fixed words and rank the answer depends only on
+the order and the number of conjugacy classes of $H$. For a single word of
+length $2k$, it requires at most $n+1$ distinct integer matrices of size at
+most $k$. The formula answers the structural question in Agarwal and Gaetz
+\cite[\S4.2]{AG} and corrects the boundary of their Proposition 5.5(a).
+It also recovers the correction to their Conjecture 5.7 from \cite{Note}.
+
+\section{The formula}
+Let $G_n=H\wr\Sn_n$, with $G_0=1$. Put $r=|H|$ and let $c$ be the number
+of conjugacy classes of $H$. The rank sizes and gaps are
+\[
+ p_i=[z^i]\prod_{j\ge1}(1-z^j)^{-c},\qquad g_i=p_i-p_{i-1},
+ \qquad p_i=0\quad(i<0).
+\]
+Write $U,D$ for induction and restriction between consecutive ranks. A
+balanced word uses the same number of each letter and acts from right to left.
+Fix $n\ge1$ and take a nonempty sum $f$ of nonempty balanced words with
+positive integral multiplicities. Assume each stays at nonnegative ranks when
+started at $n$. Terms going below rank zero vanish. An empty word adds only a trivial summand, so we discard both kinds of terms.
+Put $V=f(U,D)\one_{G_n}$, $R=R(G_n)$ and $R_0=\ker(\dim:R\to\Z)$.
+We use $K(V)=R_0/((\dim V)\one_{G_n}-V)R$, the torsion of the full cokernel.
+The multiplier acts on all of $R$ as in \cite[Definition 5.12]{BKR} and
+\cite[Example 2.7]{AG}. Restricting the domain to $R_0$ can change the quotient.
+
+To obtain a polynomial $F_w(x)$, read $w$ from right to left starting at
+height zero. At $U$ increase height by one. At $D$ multiply by $x+rh$,
+where $h$ is the current height, then decrease height by one. Start the
+product at one. Add the word polynomials with their multiplicities to give
+$F(x)$. Set $A=rn$, $h(x)=F(x)-F(A)$, $b=\max_{0\le i\le n}g_i$ and
+\[
+ P_a(x)=\prod_{\substack{0\le j\le n\\g_{n-j}\ge a}}(x-rj)
+ \qquad(1\le a\le b).
+\]
+Write $[P,Q]$ for the additive group of $\ZZ/(P,Q)$.
+
+\begin{theorem}\label{thm:critical}
+The representation $V$ is faithful, of dimension $F(A)$. Its critical
+group is
+\[
+ \boxed{\displaystyle
+ K(V)\ \simeq\
+ \left[\frac{P_1}{x-A},\frac{h}{x-A}\right]\ \oplus\
+               \bigoplus_{a=2}^{b}[P_a,h].}                              \tag{1}
+\]
+The full cokernel has one additional free generator.
+\end{theorem}
+For abelian $H$ this is the setting of \cite{AG} with $c=r$.
+For general $H$ it includes branching with multiplicities. By the tower
+classification recalled in Section~\ref{sec:towers}, these examples cover
+all infinite $r$-dual towers of finite groups.
+
+\newpage
+\section{Cyclic decompositions at each prime}\label{sec:local}
+Here is the algebraic step. It uses the lifting setup of Shah
+\cite[\S4.2]{Shah} over a local ring. Working one prime at a time suffices
+to determine every integer Smith form after evaluating a polynomial.
+
+\begin{lemma}\label{lem:lift}
+Let $R=\Z_{(\ell)}$ for a prime $\ell$. Let $M,N$ be free $R$-modules of
+finite rank, with $U:M\to N$ split injective, $D:N\to M$ surjective and
+$DU$ injective. Let $x$ act by $DU$ on $M$ and $UD$ on $N$. Suppose
+$M=\bigoplus_{i=1}^k R[x]/(a_i)$ with nonconstant monic $a_1\mid\cdots\mid a_k$.
+Put $g=\operatorname{rank}N-\operatorname{rank}M$.
+Then the cyclic polynomials for $N$ are obtained by multiplying the last
+$\min(g,k)$ of the $a_i$ by $x$, and adding $g-k$ copies of $x$ at the
+beginning if $g>k$.
+\end{lemma}
+\begin{proof}
+Let $v_i$ be the cyclic generators of $M$. The free module $E=N/UM$ has
+rank $g$, and there is a right exact sequence
+\[
+          \ker D\longrightarrow E\overset{D}{\longrightarrow}
+                 M/xM=\bigoplus_i R/(a_i(0))\longrightarrow0 .
+\]
+Indeed $Dw=xv$ implies $w-Uv\in\ker D$. Reduce the sequence modulo $\ell$.
+If $e$ constants $a_i(0)$ are nonunits, then $e\le g$, and these are the
+last $e$ constants by divisibility. Choose $w_i$ with $Dw_i=v_i$ for
+these indices. Their images in $E/\ell E$ lift a basis of the last term.
+Complete them to a basis of $E/\ell E$ by $g-e$ images of elements
+$z_j\in\ker D$. This is possible by right exactness. A square matrix with
+invertible reduction has unit determinant in $R$, so these classes also
+give a basis of $E$.
+
+For each additional summand to be multiplied by $x$, use a fresh $z_j$
+and set $w_i=U(x^{-1}v_i)+z_j$. Here $x$ is invertible on this summand
+since $a_i(0)$ is a unit. Again $Dw_i=v_i$ and $w_i$ has the chosen class
+in $E$. For every paired index the vectors
+\[
+                w_i,\ Uv_i,\ Uxv_i,\ldots,Ux^{\deg a_i-1}v_i
+\]
+are the successive $x$-powers of $w_i$. They satisfy $x a_i(x)w_i=0$.
+For each unpaired index take the image under $U$ of the old cyclic basis,
+with polynomial $a_i$. Every unused $z_j$ gives a summand killed by $x$.
+Together these vectors form a basis, since they consist of a basis of $UM$
+and lifts of a basis of $E$. This gives exactly the stated polynomials.
+\end{proof}
+
+Consider finite free modules in each rank, with rank one at the bottom,
+$D=0$ there, $DU-UD=r\Id$ for $r>0$, and the split maps above.
+To pass from $UD$ to $DU$ shift the roots by $r$. This shows inductively
+that $DU$ is injective at every step, as all its roots are positive.
+Applying Lemma~\ref{lem:lift}, the polynomials
+for $UD$ on rank $n$ are then the $P_a$ above, in reverse order. Indeed
+the old roots increase by $r$ and a root zero is added to the largest
+$g_n$ polynomials, padding with ones as needed. The initial polynomial
+in rank zero is $x$.
+
+This also forces $g_m\ge g_{m-j}$ for $1\le j\le m$ whenever $rj>1$.
+Indeed at a prime dividing $rj$, all $g_{m-j}$ old factors containing
+$x-rj$ have nonunit constant term. The proof of the lemma gives
+$g_{m-j}\le e\le g_m$. Here the $g_i$ refer to the rank gaps of the
+given system.
+
+\newpage
+\section{From the tower to the critical group}
+Write $d_1,\ldots,d_c$ for the dimensions of the irreducible representations
+of $H$, with $d_1=1$. Okada's branching rule
+\cite[Theorem 4.1]{Okada} gives $c$-tuples of Young diagrams and
+\[
+ U=\sum_i d_i U_i,\qquad D=\sum_i d_i D_i,\qquad
+ DU-UD=\sum_i d_i^2\Id=r\Id,                                                \tag{2}
+\]
+where $U_i$ adds one box in component $i$ and $D_i=U_i^\tr$.
+The rank sizes are the $p_i$ of Section~1. The one-component up map is
+injective over every field. In lexicographic order the greatest successor
+of each partition adds to its first row, with coefficient one, and these
+successors preserve strict order. In a nonzero vector, consider the terms
+of highest first-component size. Only $U_1$ can carry them to the next
+such size, and it acts injectively. Thus $U$ has full column rank modulo
+every prime. Its integer cokernel is free and $D$ is onto. Also $DU$ is
+positive definite over the reals.
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Put $W=UD$. The relation (2) gives
+$U^iD^i=\prod_{j=0}^{i-1}(W-rj\Id)$ by induction.
+Commuting $D$ past $U$ expresses each word of length $2k$ as
+$\sum_{i=0}^k c_iU^iD^i$ with $c_i\ge0$ and $c_k=1$.
+The resulting polynomial in $W$ equals the height product in Section~1.
+Indeed the same identity holds for multiplication by $z$ and
+$r\,d/dz$ on monomials $z^m$. This gives the height product at $x=rm$
+for infinitely many $m$.
+
+By the tensor identity, $U^iD^i$ acts on the representation ring by
+multiplication by $\Ind_{G_{n-i}}^{G_n}\one$ for $i\le n$, and acts by
+zero for $i>n$. Thus $F(W)$ is multiplication by $V$, extending
+\cite[Proposition 4.3]{AG}. Evaluation at the identity gives $F(A)$
+since $[G_n:G_{n-1}]=rn$. The normal expansion has a positive coefficient
+for some $1\le i\le n$. In fact a word reaching minimum height $-s<0$
+has lowest nonzero index $s$, by its values at $0,r,\ldots,rs$.
+If it stays at or above zero, its product is strictly larger at $r$ than
+at zero, giving $c_1>0$. Hence $F(rj)<F(rn)$ for $0\le j<n$, using the
+falling products. The top eigenvalue occurs once since $g_0=1$, as in
+Stanley's spectral formula \cite[Proposition 4.7]{AG}.
+Over complex class functions multiplication is diagonal on the classes,
+so only the identity has trace $\dim V$. This proves faithfulness.
+
+Apply Lemma~\ref{lem:lift} at each prime to compute $\cok h(W)$.
+Finitely generated abelian groups are determined by their localizations,
+so the full cokernel is $\bigoplus_a[P_a,h]$. Only $P_1$ contains $x-A$.
+Evaluation at $A$ splits its quotient onto $\Z$ by constant polynomials
+as additive groups. Multiplication by $x-A$ identifies its kernel with
+$[P_1/(x-A),h/(x-A)]$ by cancellation in $\ZZ$. All the remaining
+summands are finite, proving (1).
+\end{proof}
+
+As a check, taking orders in (1) recovers \cite[Theorem 4.9(a)]{AG}.
+\[
+ |K(V)|=\frac{1}{r^n n!}\prod_{j=0}^{n-1}(F(A)-F(rj))^{g_{n-j}} .
+\]
+Indeed removing $x-A$ from $h$ in the first summand divides out
+$\prod_{j<n,\,g_{n-j}>0}(A-rj)$. The only possible missing factor is
+$1$ when $H=1$ and $j=n-1$.
+
+\newpage
+\section{Reading the invariant factors}
+For monic $P$ of degree $m$, form the $m$-by-$m$ integer matrix whose
+column $j+1$ lists the coefficients of $x^jQ\bmod P$, in ascending degree,
+for $0\le j<m$. Its cokernel is $[P,Q]$. A constant modulus one gives
+the trivial group. If both polynomials are monic one may interchange them
+to use the smaller degree. These are familiar companion-matrix operations
+\cite[Theorem A]{NW1}, \cite[Theorem 3.11]{NW2}. All the matrices for (1)
+are nonsingular. Their absolute determinants are the products of the absolute
+values of $Q$ at the roots of $P$, counted with multiplicity.
+
+Only the different positive values of $g_{n-j}$ can end a run of equal
+$P_a$. Thus at most $n+1$ distinct matrices are needed. Their sizes are
+at most $n$ after removal of the common root. If $f$ is a single word of
+length $2k$ the sizes are also at most $k$, with at most $k-1$ in the
+first summand. Compute the Smith factors of each, retaining the indicated
+multiplicities. Combine the lists by replacing any incomparable pair $u,v$
+by $\gcd(u,v),\operatorname{lcm}(u,v)$ until they form a divisibility chain.
+This preserves the direct sum and terminates since the sum of the squares
+of the orders increases strictly at fixed product.
+
+\subsection{A closed formula for quadratic words}
+If $h=(x-A)(x-B)$ with distinct integers $A,B$, the first summand in (1)
+is cyclic of order $|(P_1/(x-A))(B)|$. For each $a\ge2$, put $P=P_a$.
+In the basis $1,x-A$ of $\ZZ/(h)$ multiplication by $P$ has matrix
+\[
+ \begin{pmatrix}
+ P(A)&0\\
+ (P(A)-P(B))/(A-B)&P(B)
+ \end{pmatrix}.
+\]
+Thus the two orders are the gcd of the entries and the absolute determinant
+divided by that gcd. This covers $w=(UD)^2$ with $B=-A$ and
+$w=U^2D^2$ with $B=r-A$. For instance, at $r=1,n=7$ the first word gives
+\[
+ C_{12}\oplus C_{336}\oplus C_{11760}\oplus C_{70560}\oplus C_{4656960},
+ \qquad C_m=\Z/m\Z .
+\]
+This recovers the nine unit entries of \cite[Example 5.4]{AG}.
+
+\subsection{The number of unit entries}
+For a prime $\ell$ and $u\in\F_\ell$ let $e_u$ be the multiplicity of $u$
+as a root of $h$ modulo $\ell$, using infinity for the zero polynomial.
+List the numbers $g_{n-j}$ with $rj\equiv u\pmod\ell$, $0\le j\le n$, in
+decreasing order $m_{u,1}\ge m_{u,2}\ge\cdots$, padding by zeros. Put
+\[
+                 L_\ell=\sum_{u\in\F_\ell}\sum_{i=1}^{e_u}m_{u,i}.
+\]
+\begin{proposition}\label{prop:units}
+The dimension of $K(V)/\ell K(V)$ is $L_\ell-1$. The number of unit
+Smith entries of the full critical matrix is $p_n-\max_\ell L_\ell$.
+\end{proposition}
+
+\newpage
+\begin{proof}
+Over $\F_\ell$, each unshortened summand $[P_a,h]$ contributes
+$\deg\gcd(\overline P_a,\overline h)$ to the nullity. The contribution at
+$u$ is $\min(e_u,\#\{i:m_{u,i}\ge a\})$. Summing over $a$ gives exactly
+the stated sum of the largest multiplicities. The free factor contributes
+one. In a Smith divisibility chain, a prime dividing the first nonunit
+divides every later term, including the zero. This gives the maximum rule.
+\end{proof}
+This is the direct-sum form of the modular calculation in
+\cite[Theorem 3.15]{NW2}. The maximum is taken \emph{after} summation at
+a common prime. Only primes dividing $|K(V)|$ can give $L_\ell>1$.
+
+\section{Repairing the unit bound for symmetric groups}\label{sec:repair}
+For one word $w$ of length $2k$, $1\le k\le n$, write $\nu(w)$ for
+the unit count. Since $h$ is monic of degree $k$, $L_\ell$ is at most
+the sum of the $k$ largest gaps among $g_0,\ldots,g_n$. For $c\ge2$ the
+gaps are nondecreasing. They count colored partitions with no part one
+of the first color, and one may add a part one of the second color.
+If $\ell\mid r$, all $rj$ coincide modulo $\ell$ and $h(x)\equiv x^k$.
+Thus $\nu(w)=p_{n-k}$ for every nontrivial $H$, extending
+\cite[Theorem 5.1]{AG}.
+
+For $H=1$ the gaps count partitions without parts one. We have
+$g_0=1$, $g_1=0$, $g_2=1$ and $g_i$ is nondecreasing for $i\ge1$ by
+increasing the largest part. Hence $\nu(w)\ge p_{n-k}$ when $k<n$.
+The boundary differs from \cite[Proposition 5.5(a)]{AG}.
+
+\begin{proposition}\label{prop:boundary}
+Let $H=1$, $n=k\ge2$. Write $w=\sum_{i=0}^n c_i U^iD^i$ by normal ordering,
+so $c_n=1$. The first Smith entry is
+\[
+        s_1=\gcd(c_1,\ldots,c_{n-2},c_{n-1}+1).                            \tag{3}
+\]
+Thus $\nu(w)=0$ exactly when $s_1>1$. This occurs at every $n\ge2$ for
+$w=U^{n-1}D^{n-1}UD$.
+\end{proposition}
+\begin{proof}
+For each prime power $\ell^a$, the matrix vanishes modulo $\ell^a$ exactly
+when $P_1\mid h$ over $\Z/\ell^a\Z$, by reducing the local cyclic bases
+and using $P_j\mid P_1$. The missing root is $n-1$ since $g_1=0$.
+Both polynomials are monic of degree $n$ and, writing
+$\ff{x}{j}=x(x-1)\cdots(x-j+1)$, we have
+\[
+       P_1=(x-n)\ff{x}{n-1}=\ff{x}{n}-\ff{x}{n-1}.
+\]
+The falling powers are a basis over any ring. Since both polynomials vanish
+at $n$, equality modulo $\ell^a$ means that $\ell^a$ divides all the entries
+of the gcd in (3). This determines the gcd of the matrix entries.
+Equivalently, use the unitriangular hook argument of \cite[p.~4]{Note}.
+For the given word the two terms are $U^nD^n+(n-1)U^{n-1}D^{n-1}$.
+On rank $n$ these operators without their coefficients coincide because
+$UD$ is the identity in rank one. Hence the word acts by $nU^nD^n$.
+\end{proof}
+At $n=2$ the word is $UDUD$. The full matrix is $4\Id-2J_2$, where
+$J_2$ is all ones. Its Smith diagonal is $(2,0)$, giving zero units
+against the claimed lower bound $p_0=1$. At $n=k=1$ the group is trivial,
+the critical matrix is zero and $\nu(w)=0$.
+
+Part (b) of the printed proposition assumes a common divisor greater than
+one including $c_k=1$, so its hypothesis never holds. A useful variant
+for $k<n$ is
+\[
+ \gcd(c_1,\ldots,c_{k-1},F(n)-c_0)>1\quad\Longrightarrow\quad
+ \nu(w)=p_{n-k}.
+\]
+At a common prime the critical matrix reduces to $-U^kD^k$, of rank
+$p_{n-k}$ by the split maps. The lower bound gives equality. At $k=n$
+this fails for $D^2U^2$ in rank two, with $(c_0,c_1,c_2)=(2,4,1)$,
+$F(2)=12$ and $\nu=0$ by (3). This lower matrix, of Smith type $(5,0)$,
+already appears in \cite{Prob,Note}.
+
+\newpage
+\section{The induced permutation representation}\label{sec:supplied}
+Agarwal and Gaetz report a proof for $r=1$ in \cite[Remark 5.8]{AG}.
+The $S_4$ counterexample to their Conjecture 5.7 and a proposed repair
+using the lower unit count appeared in \cite{Prob}. The earlier note
+\cite{Note} proves the correction and classifies all exceptions for abelian
+$H$. We give its argument and extend it to arbitrary $H$.
+
+On rank $n$ let $w=U^kD^k$, $1\le k\le n$,
+$d=r^k n!/(n-k)!>1$, and $m=n-k$. Put $P=p_n$, $Q=p_m$ and
+$X=U^k:\Z^Q\to\Z^P$. Let $u$ be the number of unit entries of the Smith
+form of $N=d\Id-X^\tr X$ and $e_1\mid\cdots\mid e_t$ its finite entries
+greater than one. Then
+\[
+ K(V)\simeq C_d^{\,P-2Q+u}\oplus\bigoplus_{i=1}^t C_{de_i},\qquad
+ u=p_{n-2k}-\epsilon .                                                      \tag{4}
+\]
+Here $\epsilon=1$ exactly if $r=1$, $n=2k$ and either $k$ is odd or $k=2$.
+In all other cases $\epsilon=0$.
+
+\begin{proof}
+Write $M=d\Id-XX^\tr$ and $L=\cok M$. The map $X$ is split injective,
+and $X^\tr$ is onto. The identity $MX=XN$ induces an injection
+$\cok N\to L$. Indeed, if $Xy=Mz$ then $dz\in\im X$, so $z=Xv$ and
+$y=Nv$. Its image is $dL$ since $XX^\tr=d\Id$ on the quotient and
+$X^\tr$ is onto. Also $L/dL\simeq C_d^{P-Q}$.
+
+Modulo any prime dividing $d$, $M$ has rank $Q$. For the lower bound on the unit
+count at all primes, use
+Section~\ref{sec:repair} when $r>1$ or $k<n$, and (3) when $r=1,k=n$.
+Thus $M$ has exactly $Q$ units. For the remaining $P-Q$ entries $s_i$,
+including one zero, $\prod_i\gcd(d,s_i)=|L/dL|=d^{P-Q}$. Hence each
+$s_i$ is divisible by $d$. Dividing
+them by $d$ gives the Smith factors for $dL$ with any needed initial units.
+There are $t=Q-u-1$ nontrivial finite factors after division. This proves
+the first formula.
+
+Now $N$ comes from $D^kU^k$ on rank $m$. At $m=0$ it is the zero matrix
+of size one, with $u=0$. Take $m\ge1$. If $r>1$, a prime dividing $r$
+reduces this word to $U^kD^k$ and kills $d$. If $r=1$ and $k\ge2$, use
+a prime dividing $k$, since
+$(x+1)\cdots(x+k)\equiv x(x-1)\cdots(x-k+1)$ at that prime by
+shifting all factors by $-k$, and $k!\mid d$.
+This gives $u\le p_{m-k}$, with equality for $m<k$ and, by
+Section~\ref{sec:repair}, for $m>k$ or $r>1$. For $r=k=1$ the lower matrix
+is $m\Id-UD$. If $m>1$ a prime dividing $m$ gives rank $p_{m-1}$,
+and the interior bound gives the reverse inequality. For $m=1$ the
+lower matrix is zero.
+
+At $m=k\ge2$, $r=1$, normal ordering gives
+$c_i=\binom{k}{i}^2(k-i)!$ by choosing and pairing the contractions.
+Thus $c_{k-1}+1=k^2+1$. For odd $k$ all the entries in (3) are even.
+At $k=2$ the sole entry is five. At even $k\ge4$, $k^2+1$ is coprime to
+$c_{k-2}=k^2(k-1)^2/2$, since a common odd prime would force $k\equiv1$
+and $k^2\equiv-1$. This proves the second formula.
+\end{proof}
+
+In the abelian case, replacing $u$ by $p_{n-2k}$ as in
+\cite[Conjecture 5.7]{AG} would insert one extra $C_d$ precisely when
+$\epsilon=1$. The two orders would then differ by the factor $d$.
+The same argument gives (4) for nonabelian $H$ with the $c$-colored
+partition numbers of Section~1.
+
+\newpage
+\section{Examples and computational checks}
+\subsection{The supplied example}
+Take $H=1$, $n=6$ and $w=U^3D^3$, so $d=120$.
+The polynomial $F=x(x-1)(x-2)$ has $h=F-120$. The gaps in increasing
+rank are $1,0,1,1,2,2,4$. Formula (1) gives the following small
+presentations, after exchanging the two monic polynomials when helpful.
+\begin{center}
+\begin{tabular}{@{}clcl@{}}
+\toprule
+$a$& Roots of $P_a$ & Matrix size & Nonunit Smith factors\\
+\midrule
+$1$ & $0,1,2,3,4,6$ & $2$ & $240,\ 109440$\\
+$2$ & $0,1,2$ & $3$ & $120,\ 120,\ 120$\\
+$3,4$ & $0$ & $1$ & $120$ each\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $K(V)=C_{120}^5\oplus C_{240}\oplus C_{109440}$.
+At rank three $D^3U^3$ gives $C_2\oplus C_{912}$ and $u=0$, also
+recovering the upper group via (4). The discrepancy in the printed
+conjecture is a single extra $C_{120}$.
+
+\subsection{Two nonabelian groups with different branching}
+Consider the dihedral group of order $32$ and the group
+$C_8\rtimes(\Z/8)^\times$ with its natural action. Their irreducible
+degree lists are
+\[
+  (1^4,2^7)\qquad\text{and}\qquad (1^8,2^2,4^1),
+\]
+where exponents denote repetitions. To see this, decompose with respect to
+the normal cyclic subgroup. For each orbit of characters, extend a character
+trivially across its stabilizer in the acting group, twist by each character
+of that stabilizer and induce. The resulting representations are irreducible
+since their distinct weight spaces are one-dimensional and transitively
+permuted. They are distinguished by the orbit and the stabilizer character,
+and the degree squares sum to the group order. For inversion on the dual of
+$C_{16}$ the orbits have sizes $1,1,2^7$. For the units acting on the dual
+of $C_8$ they have sizes $1,1,2,4$.
+
+Both groups have $(r,c)=(32,11)$, so Theorem~\ref{thm:critical} identifies
+their critical groups for every $f,n$. For example at $n=2$, $f=(UD)^2$,
+both give
+\[
+           C_{32}^9\oplus C_{2048}\oplus C_{4096}^{55}
+                  \oplus C_{12288}\oplus C_{393216}^9 .
+\]
+
+\subsection{Reproducibility}
+The standard-library program \texttt{critical.py} evaluates (1) with integer
+arithmetic. These commands give the two examples in order.
+\begin{verbatim}
+   python3 critical.py 1 6 UUUDDD
+   python3 critical.py 32 2 UDUD --colors 11
+\end{verbatim}
+The separate \texttt{crosscheck.py} builds the branching matrices by adding
+boxes. Direct integer Smith forms using FLINT agreed in $2\,447$ cases,
+including sums and weighted examples. Modular nullities also agreed in
+$12\,235$ checks at five primes. These tests check implementation and
+examples. The general statements rest on the proofs.
+
+\newpage
+\section{Polynomial Smith forms for weighted products}
+Here we separate the local ingredient needed for (1) from a stronger
+integral assertion. Let $d_1,\ldots,d_c$ be arbitrary positive integers.
+On $Y^c$ weight every addition or deletion in color $i$ by $d_i$ as in (2).
+Write $r=\sum d_i^2$ and $b_0=\gcd(d_1,\ldots,d_c)$. This family is
+pertinent to Miller and Reiner's question on dual graded graphs
+\cite[Question 7.2]{MR}.
+
+\begin{proposition}\label{prop:weighted}
+At every rank, the integer Smith form of every $Q(UD)$ with $Q\in\ZZ$
+depends on the weights only via $c,r,b_0$.
+The polynomial matrices $t\Id-UD$ have Smith form over $\Z[t]$ at
+all ranks exactly when $b_0=1$ and either $c\ne2$ or $d_1=d_2=1$.
+In particular the polynomial property holds for every finite-group wreath
+tower.
+\end{proposition}
+\begin{proof}
+First suppose $b_0=1$. For any prime there is a nonzero weight modulo
+that prime. The argument at the start of Section~3 with that color gives
+split injectivity over $\Z$. Thus Lemma~\ref{lem:lift} applies prime by
+prime, with $p_i$ determined by $c$ alone. For general $b_0$ divide the
+weights by $b_0$ and replace $Q(x)$ by $Q(b_0^2 x)$. This proves the
+integer assertion, including singular specializations.
+
+If $b_0>1$ and $c\ge2$, the rank-one matrix $W=dd^\tr$ has entries
+divisible by $b_0^2$. Over $\Q[t]$, the Smith form of $t\Id-W$ has one
+unit, $c-2$ copies of $t$ and $t(t-r)$, by the eigenvalue multiplicities.
+Any Smith form over $\Z[t]$ must have these same monic entries up to sign,
+since the determinant is monic. Specializing at zero would give a unit
+entry, impossible. For $c=1$ and $b_0>1$ apply the same argument in rank
+two to $W=b_0^2 J_2$.
+
+For $c=2$ a polynomial Smith form in rank one would make $\Z^2$ cyclic
+under $W$. Indeed the polynomial factors are $1,t(t-r)$. Thus there
+would be a vector $v$ such that $v,Wv$ form an integral basis. This forces
+$|\det(v,d)\,(d^\tr v)|=1$, so
+$\|d\|^2\|v\|^2=\det(v,d)^2+(d^\tr v)^2=2$. Positivity forces both
+weights to be one. The unweighted cases are known \cite[Corollary 6.2]{Shah}
+and also follow from Section~5 of \emph{Rank differences in differential posets}
+since the up maps split.
+
+Let $c\ge3$, $b_0=1$. Then $g_{i+1}>g_i$ for $i\ge0$. Adding a part one
+of color two misses the partition of $i+1$ into ones of color three.
+Induct from rank zero. The $g_i$ cyclic polynomials for $DU$ at rank $i$
+have roots in $r\Z_{>0}$ and hence nonunit constants. In Lemma~\ref{lem:lift}
+over $\Z$, $E$ has rank $g_{i+1}>g_i$. For this basis choice see
+\href{https://doi.org/10.4064/cm-80-1-31-38}{Diaconis--Graham}. We include a direct proof.
+Lift the standard generator of the
+largest remaining summand of $M/xM$, of order $d$, with other components zero.
+Its coordinates together with $d$ have gcd one. Adding multiples of $d$
+to the coordinates preserves the image. Make the first nonzero and adjust
+the second by the Chinese remainder theorem to avoid all primes dividing
+the first but not $d$. This makes the lift primitive. Complete it to a basis
+and subtract multiples to clear that summand on the other vectors. Repeat
+on their span, which still surjects onto the remaining summands. There are
+always at least two coordinates. Choose representatives with $Dw_i=v_i$
+or $Dz_j=0$ by adding elements of $UM$. The strings in Lemma~\ref{lem:lift}
+now give an integral cyclic basis. Eliminating successive vectors in each
+string gives the polynomial Smith form.
+
+For a group one weight is one. A group with just two conjugacy classes
+has order two since its order minus one divides its order.
+\end{proof}
+
+\newpage
+\section{Why these towers suffice}\label{sec:towers}
+Gaetz \cite[Conjecture 1.6 in the preprint]{Gaetz} asked for the classification
+of $r$-dual towers, proving it for one and primes. Uyar \cite{Uyar} gives a
+Lean proof for all parameters. We give a short verification using the same
+graph of minimal supports, with a class-function argument for the action
+within each block. We make no priority claim for this classification.
+
+\begin{proposition}[Tower classification]
+Suppose $1=G_0\subseteq G_1\subseteq\cdots$ is an infinite tower of finite
+groups with $\Res\Ind-\Ind\Res=r\Id$ on complex representation rings,
+with $r>0$. The tower is isomorphic, with its inclusions, to the standard
+tower $G_1\wr\Sn_n$, and $|G_1|=r$.
+\end{proposition}
+\begin{proof}
+Let $\chi_n$ count fixed points in the coset action on
+$\Omega_n=G_n/G_{n-1}$, with $\chi_0=0$. Applying the identity to the
+trivial representation gives
+\[
+     \chi_n|_{G_{n-1}}=r+\chi_{n-1},\qquad
+     |\Omega_n|=rn,\qquad |G_n|=r^n n!.
+\]
+Every element with a fixed point is conjugate into $G_{n-1}$. Induction
+therefore shows that each nonidentity element moves a positive multiple
+of $r$ points. In particular the action is faithful. For $r=1$ its order
+gives the full symmetric group. Each inclusion is a point stabilizer, with
+the next lower coset character equal to the natural action on the remaining
+points. Indeed a subgroup of $\Sn_m$ with this natural coset character
+has two orbits on $m$ points for $m\ge2$, by restriction and averaging.
+Its order $(m-1)!$ forces one orbit of size one, since
+$t!(m-t)!<(m-1)!$ for $2\le t\le m-2$. This gives the standard chain.
+
+Let $r\ge2$. No two distinct conjugacy classes at a lower rank fuse at a
+higher rank. Indeed $\|\Ind v\|^2=\|\Res v\|^2+r\|v\|^2$ gives injectivity.
+Its adjoint restriction is therefore onto over $\mathbb C$, and class
+functions separate classes. The elements moving exactly $r$ points are
+precisely the conjugates of nonidentity elements of $G_1$. For such
+an element $a\in G_1$, the fraction of its $G_m$-conjugacy class in
+$G_{m-1}$ is $\chi_m(a)/(rm)=(m-1)/m$ for $m\ge2$. By no fusion this
+intersection is one class. Thus $|a^{G_n}|=n|a^{G_1}|$, giving exactly
+$n(r-1)$ elements of support size $r$.
+
+Join two points of $\Omega_n$ whenever some such element moves both.
+By transitivity each point lies in $r-1$ supports counted with multiplicity,
+so the graph has degree at most $\delta=(r-1)^2$ and its components have
+a common size $b\ge r$. A connected component has at most $b\delta^{b-1}$
+automorphisms, by choosing images along a rooted spanning tree. Consequently
+\[
+              r^n n!\le (b\delta^{b-1})^{rn/b}(rn/b)!
+                            \le \exp(O_r(n))(rn/b)! .
+\]
+If $b\ge r+1$, then $rn/b\le rn/(r+1)$. The last $\lfloor n/(r+1)\rfloor$
+factors of $n!$ would already give
+$n!/(rn/b)!\ge (n/2)^{\lfloor n/(r+1)\rfloor}$, a contradiction for
+large $n$. Thus $b=r$ for all sufficiently large $n$.
+
+\newpage
+Fix such a rank. Each component $B$ is a block of $r$ points. The elements
+supported in $B$, including the identity, form a regular group $H_B$ of
+order $r$, since there are $r-1$ nonidentity elements and each is fixed-point
+free there. All nonidentity elements of $G_1$ lie on a common block,
+since otherwise a product in $G_1$ would move $2r$ points. Thus each
+$H_B$ is conjugate to $G_1$.
+
+If $g$ stabilizes $B$ setwise, the permutations $hg$ for $h\in H_B$ have
+the same number of fixed points outside $B$. Their fixed counts inside
+$B$ are congruent modulo $r$ and have mean one by regularity. They cannot
+all equal one. For any $1\ne a\in H_B$, $gag^{-1}\in H_B$ is conjugate
+to $a$ inside $H_B$ by no fusion. Hence some $hg$ centralizes $a$, and
+a unique fixed point of $hg$ on $B$ would have to be fixed by $a$.
+Thus some $hg$ fixes $B$ pointwise, so $g$ acts there as an element of
+$H_B$. Transporting coordinates from a single block by group elements
+now embeds $G_n$ in $G_1\wr\Sn_n$. Equality follows by order.
+
+To descend, suppose $G_m$ already has the standard action with character
+$\chi_m$. Let $J=G_{m-1}$, $m\ge2$. The elements of $J$ moving just $r$
+points number $(m-1)(r-1)$ by character restriction. They belong to single
+block factors $H_i$. Thus
+$\sum_{i=1}^m(r-|J\cap H_i|)=r-1$. Any positive deficit is at least
+$r/2$, so exactly one intersection is trivial and all others are full.
+Consequently $J$ preserves that exceptional block. If an element of $J$
+acts nontrivially there it has no fixed point there. Multiplying it by
+translations on the other fixed blocks can eliminate every other fixed
+point, impossible since $\chi_m|_J\ge r$. Thus $J$ fixes this block
+pointwise and is the full standard subgroup by order. Subtracting the
+$r$ fixed points gives the standard character $\chi_{m-1}$, so the descent
+continues. Arbitrarily long standard finite segments give a compatible
+infinite chain of isomorphisms by the finitely branching tree lemma.
+\end{proof}
+
+Multiplicity-free branching forces $G_1$ abelian already at the first
+restriction. Conversely an abelian base gives multiplicity-free branching
+by (2). The calculator uses the standard branching formula directly.
+This AI-assisted manuscript has not undergone independent human peer review.
+
+\begin{thebibliography}{10}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{AG} A. Agarwal and C. Gaetz,
+\href{https://doi.org/10.5802/alco.70}{Differential posets and restriction in
+critical groups}, \emph{Algebraic Combinatorics} \textbf{2} (2019), 1311--1327.
+\bibitem{BKR} G. Benkart, C. Klivans and V. Reiner,
+\href{https://doi.org/10.1007/s00209-017-2034-5}{Chip firing on Dynkin diagrams and McKay quivers},
+\emph{Math. Z.} \textbf{290} (2018), 615--648.
+\bibitem{Gaetz} C. Gaetz, \href{https://arxiv.org/abs/1803.11168}{Dual graded graphs and Bratteli diagrams of towers of groups},
+\emph{Electronic Journal of Combinatorics} \textbf{26}(1) (2019), P1.25.
+\bibitem{MR} A. Miller and V. Reiner, \href{https://doi.org/10.1007/s11083-009-9114-z}{Differential posets and Smith normal forms},
+\emph{Order} \textbf{26} (2009), 197--228.
+\bibitem{NW1} V. Noferini and G. Williams, \href{https://arxiv.org/abs/1908.07331}{Matrices in companion rings, Smith forms,
+and the homology of 3-dimensional Brieskorn manifolds}, arXiv:1908.07331.
+\bibitem{NW2} V. Noferini and G. Williams, \href{https://arxiv.org/abs/2408.08662}{Smith forms of matrices in companion rings,
+with group theoretic and topological applications}, arXiv:2408.08662.
+\bibitem{Okada} S. Okada, Wreath products by the symmetric groups and product posets of Young's lattices,
+\emph{Journal of Combinatorial Theory A} \textbf{55} (1990), 14--32.
+\bibitem{Shah} S. W. A. Shah, \href{https://doi.org/10.5802/alco.393}{Smith normal form of matrices associated
+with differential posets}, \emph{Algebraic Combinatorics} \textbf{7} (2024), 1887--1899.
+\bibitem{Uyar} A. Uyar, \href{https://aliuyar.dev/math/gaetz-dual-towers-lean4/}{Gaetz's conjecture on $r$-dual towers of finite groups, proved in Lean 4},
+technical note and proof file, December 2026.
+\bibitem{Note} \emph{A correction to the Agarwal--Gaetz critical-group conjecture}, supplied manuscript, four pages.
+\bibitem{Prob} \href{https://probxiv.com/problems/differential-posets-and-restriction-in-critical-groups}{ProbXiv discussion of Agarwal--Gaetz, Conjecture 5.7}, August 2026.
+\end{thebibliography}
+\end{document}

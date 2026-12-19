@@ -1,0 +1,839 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.96in,bottom=0.94in,left=1.06in,right=1.06in,headheight=14pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,graphicx,xcolor,fancyhdr,enumitem}
+\usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\definecolor{deep}{HTML}{005D62}
+\definecolor{quiet}{HTML}{4A5B6B}
+\definecolor{ink}{HTML}{14253A}
+\hypersetup{pdftitle={Rank differences in differential posets},pdfsubject={Rank gaps, finite differences and two marked prefixes},pdfauthor={Research draft}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt plus 0.7pt}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Rank differences in differential posets}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}Research draft \enspace / \enspace 19 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Id}{\mathrm{I}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\dd}{\Delta}
+\newcommand{\du}{^{\vee}}
+\newcommand{\QZ}{\Q/\Z}
+\newcommand{\pd}[2]{\langle #1,#2\rangle}
+\newcommand{\tighttitle}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newtheoremstyle{main}{7pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{0.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{claim}{Claim}
+\renewcommand{\proofname}{Proof}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\sffamily\small\color{deep}\textbf{DIFFERENTIAL POSETS}\hfill Research draft \enspace / \enspace 19 December 2026\par}
+\vspace{8pt}
+{\color{ink}\noindent\fontsize{22}{26}\selectfont\bfseries Rank differences in differential posets\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For every ordinary $r$-differential poset, its rank sizes $p_n$ satisfy
+$\dd^k p_n\ge\lfloor n/2\rfloor$ for $n\ge0$ and $0\le k\le r$. In fact these differences
+grow at least as fast as $n^{-(k+1)/2}\exp(2\sqrt{rn})$ up to a positive constant.
+The proof factors the rank series into an explicit series and a series of squared
+norms. In the other direction, we construct one $1$-differential poset with
+$\dd^2 p_{12j+12}=-p_{12j}$ for every $j\ge0$. These results prove the
+rank-gap conjecture of Gaetz and Venkataramana and answer the two parts of
+Stanley and Zanello's Question 15. Lean verifies explicit lower bounds and infinite
+examples with exponential oscillation at all orders $k>r$ for $r=1,2$.
+
+\section{Rank sizes and their differences}
+An ordinary $r$-differential poset is graded with a least element, finite ranks $P_n$, and
+unweighted covers. A vertex with $d$ lower covers has $d+r$ upper covers,
+and two distinct vertices have equally many common lower and common upper
+covers. We take $r$ to be a positive integer. Put $p_n=|P_n|$, set $p_n=0$
+for $n<0$, and use the backward difference $\dd p_n=p_n-p_{n-1}$ throughout.
+
+Let $U$ send a vertex to the sum of the vertices covering it, and let
+$D=U^\tr$ in the orthonormal vertex basis. The axioms say precisely that
+\[
+                             DU-UD=r\Id.                                 \tag{1}
+\]
+These are the same operators used by Agarwal and Gaetz \cite[\S\S4--5]{AG}
+to study critical groups. In particular the rank gaps are spectral multiplicities
+for $UD$ \cite[Proposition 2.1]{MR}.
+
+\begin{theorem}\label{thm:positive}
+For every ordinary $r$-differential poset, $0\le k\le r$ and $n\ge0$,
+\[
+                 \dd^k p_n \ \ge\ \lfloor n/2\rfloor.
+\]
+For each integer $t\ge0$, one also has $\dd^k p_n\ge5^t$ whenever
+$rn\ge5(t+r)^2$. For fixed $r,k$ in this range and $n$ sufficiently large,
+$\dd^k p_n\gg_{r,k} n^{-(k+1)/2}\exp(2\sqrt{rn})$.
+\end{theorem}
+The constant $1/2$ in the implied bound $(n-1)/2$ is optimal. In Young's
+lattice $r=1$ and $p_3-p_2=3-2=1$. In general $\dd p_n\to\infty$, as conjectured in \cite[Conjecture 3.5]{GV}.
+Also $\dd^r p_n>0$ for every $n\ge2$, answering \cite[Question 15(i)]{SZ}
+affirmatively. For $r\ge2$ the gaps increase strictly from $\dd p_1$ onward.
+Since $\dd p_0=1\le r-1=\dd p_1$, this proves \cite[Conjecture 2.3]{MR} for
+all $r\ge2$. Sections~\ref{sec:lags}--\ref{sec:smith} treat $r=1$ and integral Smith forms.
+
+\begin{theorem}\label{thm:negative}
+There is an ordinary $1$-differential poset satisfying
+\[
+          \dd^2 p_{12j+12}=-p_{12j}\le-112^j\qquad(j\ge0).
+\]
+\end{theorem}
+This answers \cite[Question 15(ii)]{SZ} negatively already at order two.
+Section~\ref{sec:more} also gives a $2$-differential poset whose third
+differences are unbounded below, and a construction for all $r$ at sufficiently
+high orders.
+
+\newpage
+\section{A factorization of the rank series}\label{sec:fac}
+Work in the product of the real rank spaces. All infinite sums below are
+interpreted one rank or one coefficient at a time. Let $F_n$ be the sum of
+the vertices of $P_n$, and put $F=\sum_{n\ge0}F_n$. Counting upper covers gives Stanley’s identity \cite[Theorem 2.3]{Stanley}
+\[
+                             DF=(r\Id+U)F.
+\]
+Set $f(x)=\exp(x+x^2/(2r))=\sum_{j\ge0}a_jx^j$. The series $f$ is chosen so that
+$rf'(x)=(r+x)f(x)$.
+
+\begin{lemma}\label{lem:fac}
+There is a series $Q(z)=\sum_{m\ge0}q_mz^m$ with $q_0=1$ and $q_m\ge0$ such that
+\[
+ \boxed{\displaystyle\quad
+ P(z):=\sum_{n\ge0}p_n z^n
+  =Q(z)\,C_r(z),\qquad
+ C_r(z)=\frac{\exp(rz/(1-z))}{\sqrt{1-z^2}} .\quad}                       \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Put $K=f(U)^{-1}F$ and let $K_m$ be its component in rank $m$. Identity (1)
+gives $Dg(U)=g(U)D+rg'(U)$ for any formal series $g$. Applying this to
+$g=1/f$ gives $DK=0$, hence $DK_m=0$ for all $m$. Recovering $F=f(U)K$
+yields
+\[
+                   F_n=\sum_{j=0}^n a_jU^j K_{n-j}.                      \tag{3}
+\]
+For $Dv=0$, one has $DU^jv=rjU^{j-1}v$ when $j\ge1$. The summands in (3) belong to orthogonal eigenspaces \cite[Proposition 4.6]{Stanley}. Indeed for $i<j$ move all $j$ up steps
+across the inner product, obtaining $D^j U^i K_{n-i}=0$. For $i=j$ the
+same computation gives $\|U^jK_{n-j}\|^2=r^j j!\,\|K_{n-j}\|^2$.
+Since $\|F_n\|^2=p_n$, we have
+\[
+    p_n=\sum_{j=0}^n c_j q_{n-j},\qquad
+    q_m=\|K_m\|^2,\qquad c_j=r^j j!a_j^2 .                                \tag{4}
+\]
+In particular $q_0=\|F_0\|^2=1$.
+
+The evaluation of $\sum c_j z^j$ is the specialization $(u,v)=(r,1)$ of
+Lugo’s path and cycle formula \cite[Theorem 4.1]{Lugo}.
+Give each fixed point of an involution weight
+$\sqrt r$. Its total weight on $j$ letters is
+$j![x^j]\exp(\sqrt r\,x+x^2/2)=j!r^{j/2}a_j$. Thus $c_j$ is the total
+weight of ordered pairs of involutions divided by $j!$.
+Draw their transpositions in two colors. A connected component is an
+alternating path or an alternating even cycle. On $m\ge2$ prescribed
+vertices there are $m!$ colored paths, counting the two choices of first color
+and identifying reversed descriptions. Each path has two missing incidences,
+hence weight $r$. An isolated vertex has the same weight. On even $m\ge4$
+vertices there are $(m-1)!$ colored cycles of weight one. The doubled edge
+at $m=2$ also contributes $(m-1)!=1$. Taking sets of labeled components gives
+\[
+ \sum_{j\ge0}c_jz^j=\exp\!\left(r\sum_{m\ge1}z^m+
+                   \sum_{\substack{m\ge2\\2\mid m}}\frac{z^m}{m}\right)
+                   =C_r(z).
+\]
+This proves (2).
+\end{proof}
+
+\newpage
+\section{Lower bounds from the explicit factor}
+Write $B_k(z)=(1-z)^k C_r(z)=\sum b_nz^n$. Its logarithm satisfies
+\[
+                  \log B_k(z)=
+ \sum_{j\ge1}\frac{rj-k+\mathbf 1_{2\mid j}}{j}z^j .                    \tag{5}
+\]
+For $0\le k\le r$ these coefficients are nonnegative. Thus $b_n\ge0$ and $b_0=1$.
+Since $q_0=1$, equation (2) gives $\dd^k p_n=[z^n]B_k(z)Q(z)\ge b_n$.
+
+\subsection{A sharp linear bound}
+Taking the logarithmic derivative of (5) gives
+\[
+                n b_n=\sum_{j=1}^n (rj-k+\mathbf 1_{2\mid j})b_{n-j}.       \tag{6}
+\]
+Put $S_j=\sum_{i<j} b_i$. Subtraction two steps apart yields
+\[
+ (j+2)(b_{j+2}-b_j)=2rS_j+(r-k)b_{j+1}+(2r-k-1)b_j\ge2S_j.
+\]
+Starting with $b_0=1$, $b_1\ge0$, this gives, componentwise,
+$(b_2,\ldots,b_6)\ge(1,2/3,3/2,22/15,43/18)$.
+Thus $S_5\ge25/6$, and $b_j\ge1/2$ for $j\ge2$ by monotonicity within
+each parity class. Hence $2S_j\ge j+2$ for $j\ge5$, so $b_{j+2}\ge b_j+1$
+there. The initial bounds now give $b_n>\lfloor n/2\rfloor-1$ for all $n$.
+Since $\dd^k p_n\ge b_n$ is an integer, $\dd^k p_n\ge\lfloor n/2\rfloor$.
+
+\subsection{The growth rate}
+The following estimate extends the rank-size bound of \cite[Theorem 13]{SZ}
+to the differences in Theorem~\ref{thm:positive}. Write
+$A_m=[z^m](1-z)^k\exp(rz/(1-z))$. For $m>k$ direct expansion gives
+\[
+             A_m=\sum_{j=k+1}^{m}\frac{r^j}{j!}
+                             \binom{m-k-1}{j-k-1}.                        \tag{7}
+\]
+Indeed the $j$th term before coefficient extraction is
+$r^jz^j(1-z)^{k-j}/j!$, of degree at most $k$ if $j\le k$.
+
+Let $s=\sqrt{rm}$ and keep the integers $|j-s|\le m^{1/4}$. In this interval
+$\prod_{i=k+1}^{j-1}(1-i/m)$ is bounded below by a positive constant, since
+$\sum_{i<j}i/m=O_r(1)$ and $j/m\to0$. Consequently each corresponding term
+of (7) is, up to a constant depending only on $r,k$, at least
+\[
+ m^{-k-1}\frac{(rm)^j j^{k+1}}{(j!)^2}
+ \ \gg_{r,k}\ m^{-k/2-1} e^{2s}.
+\]
+Here Stirling's bound gives the exponential factor
+$\exp(2j(1+\log(s/j)))$, and the exponent is $2s+O_r(1)$ by Taylor's
+formula about $j=s$. Summing the retained terms gives
+$A_m\gg_{r,k}m^{-k/2-3/4}e^{2\sqrt{rm}}$.
+
+Finally $b_n=\sum_{0\le2\ell\le n}4^{-\ell}\binom{2\ell}{\ell} A_{n-2\ell}$.
+The weights for $0\le\ell\le\sqrt n$ sum to $\gg n^{1/4}$ by Stirling's bound,
+and replacing $n$ by $n-2\ell$ in the exponential loses only a constant factor
+there. The only possible negative contributions have $n-2\ell\le k$ and total
+absolute value $O_{r,k}(n^{-1/2})$. This proves the asymptotic bound.
+Section~\ref{sec:growth} proves the explicit power bound.
+
+\newpage
+\section{Comparisons between rank gaps}\label{sec:lags}
+\subsection{The parameter-one case of the Miller--Reiner question}
+Write $g_n=\dd p_n$. At $r=1$ the conjecture in \cite[Conjecture 2.3]{MR}
+asks whether $g_{n+d}\ge g_n$ whenever $n\ge0$ and $d\ge2$.
+
+\begin{proposition}\label{prop:lags}
+For $r=1$ this inequality holds for every $d\ge2$ other than $3$.
+For the remaining comparison the coefficients of (2) satisfy
+\[
+ g_{n+3}-g_n\ \ge\ q_{n+3}+q_{n+1}-\tfrac13 q_n
+                          +\tfrac7{15}\sum_{i<n}q_i .                     \tag{8}
+\]
+\end{proposition}
+\begin{proof}
+Take $k=r=1$ and let $b_n=[z^n]B_1(z)$. Put $S_n=\sum_{i<n}b_i$.
+Subtracting the versions of (6) two steps apart gives
+\[
+           (n+2)(b_{n+2}-b_n)=2S_n \qquad(n\ge0).
+\]
+Indeed the multipliers in (6) are $0,2,2,4,4,\ldots$. Thus the $b_i$
+increase weakly within each parity class, so $S_n\le n(b_n+b_{n+1})$
+and $b_{n+2}\le3b_n+2b_{n+1}$.
+Set $h_n=b_{n+3}-b_n$. Using the recurrence twice gives
+\[
+ (n+5)(h_{n+2}-h_n)=5b_n+2b_{n+1}-b_{n+2}\ \ge\ 0 .
+\]
+Here $h_0=-1/3$, $h_1=3/2$ and $h_2=7/15$. In particular $h_i\ge7/15$
+for $i\ge1$. A shift by five is a shift by two followed by a shift by three
+starting at a positive index. Since two and five generate all the required
+shifts except three, $b_{n+d}\ge b_n$ for these shifts. The inequality passes
+to $g_n=\sum_{i=0}^n b_{n-i}q_i$ by positivity. For a shift by three the terms
+with $i>n$ contribute $q_{n+3}+q_{n+1}$, giving (8).
+\end{proof}
+
+There is also a modular constraint on any possible failure. Let $W=UD$ on
+rank $n+3$ and let $e$ count its nonzero Smith entries divisible by $3$.
+The nullities over $\Q$ of $W$ and $W-3\Id$ are $g_{n+3}$ and $g_n$ by
+\cite[Proposition 2.1]{MR}. The two matrices coincide modulo three, so
+$g_{n+3}+e\ge g_n$. A counterexample would require both $e>0$ and a negative
+right side in (8). We leave the comparison at distance three open.
+
+\subsection{A short bound from threads}
+A singleton is a vertex covering just one vertex, with the minimum counted as
+a singleton too. Let $\tau_m$ count the singletons in rank $m$ that cover
+singletons. Each extends upwards through singletons indefinitely by
+Miller and Reiner's result \cite[Proposition 3.1]{GV}. The bound $g_N\ge\tau_m$ of
+\cite[Theorem 3.3]{GV} holds already for $N\ge m+1$ if $r\ge2$, and for
+$N\ge m+2$ if $r=1$.
+
+Indeed, choose one such extension per starting vertex. The span $S$ of the
+chosen descendants in rank $N$ is isometric under $D$, and also under $D^2$
+in the second case, since distinct chains cannot meet. On $\im U$ one has
+$\|Dv\|^2\ge r\|v\|^2$ with equality only if $D^2v=0$. To see this put
+$v=Ux$ and expand the difference using (1), obtaining
+$r\|Dx\|^2+\|UDx\|^2$. Hence $S\cap\im U=0$. As $U$ is injective by (1),
+the codimension of $\im U$ is $g_N$.
+
+\newpage
+\section{Consequences for integral Smith forms}\label{sec:smith}
+Fix an ordinary $r$-differential poset. Consider these properties at all ranks.
+\begin{itemize}[leftmargin=2.4em]
+\item[\textup{(F)}] The integer cokernel of each up map is free abelian.
+\item[\textup{(S)}] The matrix $DU+t\Id$ on each rank has Smith normal form
+over $\Z[t]$.
+\item[\textup{(G)}] The gaps satisfy the comparisons of
+\cite[Conjecture 2.3]{MR}, including distance three for $r=1$.
+\end{itemize}
+These are, respectively, Conjectures 2.4, 1.1 and 2.3 in \cite{MR}.
+The universal forms of (F) and (S) have counterexamples \cite{Chen}.
+
+\subsection{An integral lifting lemma}
+We give the needed lift explicitly. This version of the argument in
+\cite[\S4]{Shah} also handles the case in which the last lift has just
+one free coordinate. The basis choice is a case of Nielsen equivalence
+for finite abelian groups, as in
+\href{https://doi.org/10.4064/cm-80-1-31-38}{Diaconis--Graham} and
+\href{https://doi.org/10.1017/S0004972711002279}{Oancea}.
+
+\begin{lemma}\label{lem:integral}
+Let $M,N$ be finite free abelian groups, $U:M\to N$ a split injection
+and $D:N\to M$ a surjection with $DU$ injective. Write $g=\operatorname{rank}N-
+\operatorname{rank}M$. Let $x$ act as $DU$ on $M$ and $UD$ on $N$.
+Suppose $M$ is a direct sum of cyclic modules $\Z[x]/(a_i)$ for nonconstant
+monic polynomials $a_1\mid\cdots\mid a_k$. Let $e$ count the $d_i=|a_i(0)|>1$.
+Then $g\ge e$. If $g>e$, or $g=e=0$, or $g=e>0$ and the smallest
+nonunit $d_i$ is $2$ or $3$, the cyclic polynomials on $N$ are obtained by
+multiplying the last $\min(g,k)$ polynomials by $x$ and prepending
+$\max(0,g-k)$ copies of $x$.
+\end{lemma}
+\begin{proof}
+The free abelian group $E=N/UM$ has rank $g$. There is a surjection
+\[
+ \pi:E\longrightarrow M/xM=\bigoplus_i\Z/d_i\Z,\qquad [w]\longmapsto[Dw].
+\]
+Every $d_i$ is positive by injectivity. When $e>0$, reducing at a prime
+dividing the smallest nonunit $d_i$ gives $g\ge e$.
+
+Choose a basis of $E$ mapping to the standard generators of the nontrivial
+summands and to zero elsewhere. To see this is possible, lift the generator
+of the largest remaining order $d$ with all other components zero. Adding
+$d$ times any vector of the current free abelian group preserves its image. Its
+coordinates together with $d$ have gcd one since its image has order $d$. With at least two coordinates,
+make the first nonzero and adjust the second by a multiple of $d$ to avoid
+every prime dividing the first but not $d$, using the Chinese remainder
+theorem. The resulting vector is primitive. With one coordinate left,
+$d=2$ or $3$, and a unit modulo $d$ has representative $\pm1$.
+Complete the vector to a basis. Subtract multiples of it from the other
+vectors to clear the last target coordinate. Their span maps onto the
+remaining factors. Repeat there.
+
+Let $v_i$ be the cyclic generators on $M$. Assign the chosen lifts to
+the nonunit indices, pairing any spare basis vectors with unit indices
+from the end until one list is exhausted. For each paired index take
+a representative $w_i$ with $Dw_i=v_i$. This is possible since changing
+a representative by $Um$ adds $xm$ to its image under $D$. Similarly
+take representatives killed by $D$ for unused basis vectors.
+The cyclic basis of $UM$ is the image of that of $M$. For each paired
+index, prepend $w_i$ to its string $Uv_i,Uxv_i,\ldots,Ux^{\deg a_i-1}v_i$.
+These are successive powers of $x$ on $w_i$, annihilated by $xa_i$.
+The unused lifts give singletons annihilated by $x$. The resulting strings
+form a basis since they extend the basis of $UM$ by lifts of a basis of $E$.
+\end{proof}
+
+\newpage
+\subsection{A criterion for ordinary differential posets}
+\begin{corollary}\label{cor:smith}
+For each ordinary differential poset, \textup{(F)} is equivalent to the
+conjunction of \textup{(S)} and \textup{(G)}. For $r\ge2$, \textup{(F)}
+is equivalent to \textup{(S)} alone.
+\end{corollary}
+\begin{proof}
+For (S) and (G) implying (F), see \cite[Proposition 2.5]{MR}.
+Suppose (F) holds. Every up map is a split injection, so its transpose
+is onto. On rank $N$ the operator $W=UD$ has rank $p_{N-1}$ over every
+field. For $1\le j\le N$ with $rj>1$, choose a prime dividing $rj$.
+Then $W-rj\Id$ reduces to $W$ at this prime. Since the nullity over $\Q$
+is $g_{N-j}$ by \cite[Proposition 2.1]{MR}, we get $g_N\ge g_{N-j}$.
+This is (G).
+
+We prove inductively that $W$ has an integral cyclic decomposition with
+one polynomial for each layer $1\le a\le\max_{i\le N}g_i$, namely
+\[
+           \prod_{\substack{0\le j\le N\\g_{N-j}\ge a}}(x-rj).
+\]
+Read the layers in descending order of $a$ for divisibility. Rank zero
+has polynomial $x$. To pass from rank $N-1$ to $N$, first shift the
+old roots up by $r$ to obtain $DU$, then apply Lemma~\ref{lem:integral}
+with $g=g_N$. The number of nonunit constants before the lift is
+\[
+       e=\max\bigl(\{g_{N-j}:1\le j\le N,\ rj>1\}\cup\{0\}\bigr).
+\]
+We check the equality case of the lemma.
+\begin{itemize}[leftmargin=1.55em]
+\item For $r\ge2$, Theorem~\ref{thm:positive} gives strict growth of
+the gaps from rank one on. The only tie is $r=2$, $N=1$, with constant
+of absolute value two.
+\item For $r=1$, $g_N>g_{N-2}$ whenever $N\ge3$ by the recurrence in
+Section~\ref{sec:lags} and $q_0=1$. If $g_N=e>0$, the case $N=2$ has
+modulus two. For $N\ge3$, (G) bounds every $g_i$ with $i\le N-4$ by
+$g_{N-2}<g_N$. Thus only $g_{N-3}$ can attain $e$ among the indices
+defining it. Layer $a=e$ contains root $3$ and possibly root $1$,
+so its constant has absolute value three.
+\end{itemize}
+The lift adds precisely the zero roots required. A cyclic string presents
+$t\Id-W$ with unit entries and its monic polynomial, by eliminating the
+successive basis vectors. The resulting divisibility chain gives (S)
+after translating $t$ and changing signs. For $r\ge2$, (G) holds
+unconditionally by Theorem~\ref{thm:positive}.
+\end{proof}
+In particular, the polynomial Smith hypothesis used for critical groups
+in \cite[Theorem 4.5]{AG} follows from the simpler condition (F).
+There is an exact product test. Write $\mathcal B(P)$ for the
+primes dividing any nonzero torsion order in an up-map cokernel of $P$.
+Then
+\[
+  \mathcal B(P\times Q)=\mathcal B(P)\cap\mathcal B(Q).
+\]
+Indeed a prime belongs to this set for a poset precisely when an up map
+has a nonzero kernel modulo that prime. If both factors have such vectors,
+their tensor product lies in the kernel of
+$U_P\otimes\Id+\Id\otimes U_Q$. Conversely, if the $P$ up maps are injective
+over this field, the component of highest $P$-rank of any nonzero vector
+has nonzero image in the next $P$-rank.
+
+The product parameter is at least two. Thus its polynomial Smith property
+is equivalent to disjointness of the two sets of primes. For example,
+the binary and ternary constructions in \cite[Theorem 1.1]{Chen} with
+positive torsion ranks give factors that both fail (S) while their product
+satisfies (S). This extends the sufficient condition of \cite[Theorem 6.1]{Shah}.
+
+\newpage
+\section{An extension that repeats a negative difference}\label{sec:extension}
+A prefix through rank $a$ consists of ranks $0$ through $a$, with (1) imposed
+through rank $a-1$. We use two $1$-differential prefixes $Q^\ast,R^\ast$
+whose rank spaces are denoted by $Q_i,R_i$. Their sizes $u_i,v_i$ are
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ u_i&1&1&2&3&5&7&11&16&23&33&47&80&112\\
+ v_i&1&1&2&3&5&7&11&16&24&34&58&82& \\
+\end{array}                                                               \tag{9}
+\]
+Each has a marked basis vector $e_i$ in every even rank, starting with the
+minimum. Within each prefix the marks obey
+\[
+                       De_i=Ue_{i-2}\qquad(i\ge2\text{ even}).             \tag{10}
+\]
+Sections~\ref{sec:data} and \ref{sec:check} give the finite data and check these requirements.
+
+\subsection{Attaching twelve ranks}
+Start with any $1$-differential prefix through rank $m$. Let $X,Y$ be its
+rank spaces in ranks $m,m-1$ and let $T:Y\to X$ be the last up map.
+At $m=0$ take $Y=0$ and $T=0$. The new rank space at $m+k$ is
+\[
+      H_k=(Q_k\otimes X)\oplus(R_{k-1}\otimes Y)\qquad(0\le k\le12)
+\]
+with $R_{-1}=0$ and $H_0=X$. Let $A_i,B_i$ be the auxiliary up maps from
+$Q_i,R_i$, respectively, with $B_{-1}=0$.
+
+For $0\le k<12$ give $L_k:H_k\to H_{k+1}$ diagonal blocks
+$A_k\otimes \Id_X$ and $B_{k-1}\otimes \Id_Y$.
+For even $k$ add the lower-left block below, and for odd $k$ add the
+upper-right block below. Keep the remaining block zero.
+\[
+ \begin{array}{ll}
+  k\text{ even}&e^R_k(e^Q_k)^\tr\otimes T^\tr,\\[2pt]
+  k\text{ odd}&e^Q_{k+1}(e^R_{k-1})^\tr\otimes T .
+ \end{array}                                                               \tag{11}
+\]
+These matrices have entries zero or one. The only rows lacking a predecessor
+from the diagonal blocks are those of $R_0\otimes Y$. The block with $T^\tr$
+supplies them, since each old vertex in $Y$ has an upper cover.
+
+\begin{lemma}\label{lem:attach}
+The extension is differential. Its rank sizes are $p_{m+k}=u_kp_m+v_{k-1}p_{m-1}$
+with $v_{-1}=0$.
+\end{lemma}
+\begin{proof}
+The size formula is immediate. We have $L_0^\tr L_0=\Id_X+TT^\tr$.
+For $1\le k<12$ consider $L_k^\tr L_k-L_{k-1}L_{k-1}^\tr$.
+The diagonal maps alone give the identity by the two prefix relations.
+On even steps the squares of the added blocks each contribute
+$e^Q_k(e^Q_k)^\tr\otimes TT^\tr$ in the first summand and cancel.
+On odd steps they each contribute $e^R_{k-1}(e^R_{k-1})^\tr\otimes T^\tr T$
+in the second summand and cancel. The upper-right difference is
+\[
+ \begin{cases}
+ e^Q_k(De^R_k-Ue^R_{k-2})^\tr\otimes T, & k\text{ even},\\
+ (De^Q_{k+1}-Ue^Q_{k-1})(e^R_{k-1})^\tr\otimes T,& k\text{ odd}.
+ \end{cases}
+\]
+It vanishes by (10), as does its transpose.
+\end{proof}
+
+\newpage
+\subsection{Iteration}\label{sec:iteration}
+\begin{proof}[Proof of Theorem~\ref{thm:negative}, given (9)--(10)]
+Taking second differences at the end of the extension gives
+\begin{align*}
+ \dd^2p_{m+12}
+    &=(112-2\cdot80+47)p_m+(82-2\cdot58+34)p_{m-1}\\
+    &=-p_m .
+\end{align*}
+Start with the minimum and repeat the twelve-rank extension indefinitely.
+Every rank is finite, every new vertex has a predecessor, and every
+differential identity holds once the next rank is installed.
+Furthermore $p_{m+12}=112p_m+82p_{m-1}\ge112p_m$. At $m=12j$ this proves
+the claimed estimate.
+\end{proof}
+
+Miller and Reiner \cite[\S3]{MR} report a computation by Miller and Byrnes
+exhibiting a drop from $11$ to $10$ in the gaps at ranks eight and nine. In the repeating
+construction the ranks ending at rank $12$ have sizes $47,80,112$.
+The gaps fall from $33$ to $32$. At rank $24$ the corresponding sizes are
+$7\,984,13\,600,19\,104$, and the gaps fall from $5\,616$ to $5\,504$.
+In fact every fixed difference of order $k\ge2$ is unbounded below in this
+one poset. If $\dd^k p_n$ had a constant lower bound, summing $k-2$ times
+would bound $\dd^2p_n$ below by $-O(1+n^{k-2})$, contradicting the estimate
+at multiples of twelve.
+
+\subsection{A shorter counterexample at order three}\label{sec:short}
+For a proof of the negative answer that requires no finite data, the following
+simpler construction suffices. We first describe two operations used in both
+constructions. In an ordinary reflection from rank $i-1$ to rank $i$, add one
+singleton $s(x)$ over each $x\in P_{i-1}$ and one vertex $y^\ast$ over the
+upper covers of each $y\in P_{i-2}$. This stacks an identity matrix and the
+transpose of the preceding up map, so $p_i=p_{i-1}+p_{i-2}$.
+
+When $y$ has exactly three upper covers $a,b,c$, replace the block
+$\{a,b,c\}$ and the three singleton blocks by their three pairs.
+Each point still occurs twice and each pair once. Thus (1) is unchanged and
+$p_i$ drops by one. This is Wagner's crown reflection
+\cite[Lemma 2.1]{Dai}. It works simultaneously on disjoint triples.
+\begin{center}
+ \includegraphics[width=0.83\linewidth]{crown.pdf}
+\end{center}
+Use ordinary reflection except when adding a square rank $n=j^2$, $j\ge4$.
+For each $a\in P_{n-5}$ put $y=s(a)$ in rank $n-4$. Then $y^\ast$ in
+rank $n-2$ covers exactly $s(y)$ and $a^\ast$. These pairs are disjoint
+as $a$ varies, so the triples of upper covers of the $y^\ast$ in rank $n-1$
+are also disjoint. Perform all their crown replacements at rank $n$.
+In a run of ordinary reflections one has $\dd p_i=p_{i-2}$, and hence
+$\dd^3p_n$ would be $p_{n-6}$ at an ordinary next step.
+The replacements instead give $\dd^3p_n=p_{n-6}-p_{n-5}<0$ at every such
+square by Theorem~\ref{thm:positive}.
+
+\newpage
+\section{Finite data for the two marked prefixes}\label{sec:data}
+Number the vertices of each rank from zero. The first vertex in every even
+rank is marked. A block is a list of the lower covers of one new vertex.
+Start from the minimum. Until rank $10$ for $Q^\ast$ and rank $9$ for $R^\ast$,
+use the following ordered blocks of size at least three. Unlisted ranks
+have none. The two prefixes agree through rank six.
+\begin{center}
+\begin{minipage}{0.97\linewidth}
+\small
+\begin{verbatim}
+Both
+ 6   (0,1,2)
+
+Q
+ 7   (0,3,7) (0,4,8) (1,2,5)
+ 8   (0,1,3,4) (2,5,7) (2,6,9)
+ 9   (0,3,11) (0,4,5) (0,6,7,8) (0,9,10) (1,2,14)
+     (1,3,4) (1,9,11) (2,10,12) (2,13,17)
+10   (0,1,2,3,9) (0,5,6) (1,5,12) (2,15,17) (2,18,27)
+     (3,6,10) (3,7,11) (4,5,13) (4,6,11) (4,7,10)
+     (4,8,21) (7,8,19) (8,20,24) (16,22,23)
+
+R
+ 7   (0,1,3) (0,4,8) (1,2,5)
+ 8   (0,1,3,4) (0,2,6) (2,3,5) (5,9,10)
+ 9   (0,1,5) (0,2,17) (0,4,11) (0,6,7,8) (1,2,10)
+     (1,4,12) (1,9,13) (2,3,9) (3,16,20)
+\end{verbatim}
+\end{minipage}
+\end{center}
+At each step append all pairs having a common immediate predecessor that
+have not yet appeared together in a block. Use lexicographic order on the
+increasing pairs. Then append singleton blocks in increasing vertex order,
+with repetitions, until each vertex with $d$ lower covers occurs $d+1$ times.
+
+Let $h$ be the last rank reached ($10$ or $9$). Reflect twice as in
+Section~\ref{sec:short}, ordering the reflected vertices first by their indices
+two ranks down and the singletons next by their indices one rank down.
+For the second reflection make the following change. In rank $h$ select
+the vertices with these lower-cover pairs.
+\begin{center}
+\begin{minipage}{0.97\linewidth}
+\small
+\begin{verbatim}
+Q    (0,12) (1,13) (2,16) (5,10) (6,28) (7,9) (8,11)
+     (14,29) (15,22) (17,26) (18,30) (19,20) (21,24)
+     (23,31) (25,32)
+
+R    (0,18) (2,19) (3,13) (4,5) (7,14)
+     (8,21) (9,10) (11,12) (15,22) (16,23)
+\end{verbatim}
+\end{minipage}
+\end{center}
+The selected vertices have disjoint triples of successors, since the pairs
+are disjoint. Make the crown replacements on these triples, keeping the
+surviving blocks in their order and appending the new pairs. The last sizes
+are $80+47-15=112$ and $58+34-10=82$. The first reflected block in the
+last rank of $Q^\ast$ survives, since vertex zero of rank ten has five
+predecessors. This retains the final mark.
+
+\newpage
+\section{Sharpness at parameter two and higher orders}\label{sec:more}
+\subsection{A second marked extension}
+Lemma~\ref{lem:attach} works with any common differential parameter $r$ in the
+two auxiliary prefixes and in the old prefix. It also works at any length $L$,
+using auxiliary lengths $L$ and $L-1$. The diagonal products then differ by
+$r\Id$ and $L_0^\tr L_0=r\Id_X+TT^\tr$. The cancellation in (11) is unchanged.
+
+\begin{proposition}\label{prop:two}
+An ordinary $2$-differential poset can satisfy
+\[
+              \dd^3p_{7j+7}=-3p_{7j}+2p_{7j-1}\le-201^j\qquad(j\ge0).
+\]
+\end{proposition}
+\begin{proof}
+Use length seven, with ranks
+\[
+        u=(1,2,5,10,21,40,101,201),\quad v=(1,2,5,10,21,52,105).
+\]
+As before, mark vertex zero in each even rank. Use the ordered completion
+of Section~\ref{sec:data}, filling to $d+2$ occurrences, through rank $h=5$
+for the first prefix and $h=4$ for the second. The only blocks of size
+at least three in those steps are as follows.
+\begin{center}
+\begin{minipage}{0.88\linewidth}
+\small
+\begin{verbatim}
+4   (0,1,2,3)
+5   (0,1,3) (0,2,13) (0,4,14) (0,5,6)
+    (0,7,8,16) (1,2,9) (3,9,10) (5,11,12)
+\end{verbatim}
+\end{minipage}
+\end{center}
+Reflect twice, taking two singleton covers per vertex after the reflected
+blocks, in vertex order. In the second step modify the blocks indexed by
+vertices of rank $h$ with $d=1$ or $2$, excluding the following indices.
+\[
+ \begin{array}{c|l}
+ h=4& 2,\ 3,\ 5,\ 8,\ 10,\ 11\\
+ h=5& 14,\ 19,\ 21,\ 28,\ 30,\ 36,\ 37,\ 38
+ \end{array}
+\]
+Each selected block has $d+2$ members. Isolate its last member $x$, a
+private singleton successor. Take the other $d+1$ members together in
+one block and pair each with $x$. Remove $d$ singleton blocks at $x$
+and one at every other member. All point and pair counts are preserved,
+and the rank size decreases by $d$.
+
+For $h=4$ the selection consists of eight vertices with $d=1$ and six with
+$d=2$, saving $20$. For $h=5$ the corresponding counts are seven and
+seventeen, saving $41$. In each list no rank-$(h-1)$ index occurs more
+than twice among the selected lower covers, so all singleton removals are
+possible. The first block of each even rank satisfies (10). The script
+\texttt{verify\_third.py} checks the counts. Lean verifies the matrix identities,
+marks and resulting rank sizes.
+
+Now $\dd^3u_7=-3$ and $\dd^3v_6=2$. Iterating the extension gives
+$\dd^3 p_{m+7}=-3p_m+2p_{m-1}\le-p_m$ at $m=7j$, since $U$ is injective.
+As $p_{m+7}\ge201p_m$, the conclusion follows.
+\end{proof}
+Together with Theorems~\ref{thm:positive} and \ref{thm:negative}, this gives
+the exact universal range for eventual positivity at $r=1$ and $r=2$.
+In both examples the polynomial summation argument of Section~\ref{sec:iteration} applies
+to all higher orders as well.
+
+\newpage
+\subsection{Failure at sufficiently high orders for every parameter}
+The following argument uses only reflection and an explicit block replacement.
+It gives a single example for each fixed $r\ge2$, without any search.
+\begin{proposition}\label{prop:high}
+Put $\alpha=(r+\sqrt{r^2+4})/2$. For every $r\ge2$ there is an ordinary
+$r$-differential poset in which $\dd^t p_n$ is negative at all sufficiently
+large squares $n$, for every fixed nonnegative integer $t$ satisfying
+\[
+                  (1-\alpha^{-1})^t
+                < \frac{r\lfloor r^2/4\rfloor}{\alpha^3}.                   \tag{12}
+\]
+\end{proposition}
+\begin{proof}
+Reflect at every step, inserting $r$ singleton covers for each vertex in
+addition to the reflected blocks, except when adding $n=j^2$ for $j\ge4$.
+At these steps start with the ordinary reflection and make the following
+replacements. For each $a\in P_{n-3}$ take all $r$ singleton successors $y$
+of $a$ supplied by the reflection at rank $n-2$. The block indexed by $y$
+in the new reflection has the form
+\[
+              \{a^\ast\}\ \cup\ \{s_1(y),\ldots,s_r(y)\},
+\]
+where $a^\ast$ is the reflected vertex in rank $n-1$. For a fixed $a$,
+these $r$ blocks share $a^\ast$ and have disjoint remaining members.
+Blocks for distinct $a$ are disjoint.
+
+Divide the $r$ private members of one such block into two groups of sizes
+$u=\lfloor r/2\rfloor$ and $v=\lceil r/2\rceil$. Replace the block by the two
+groups each enlarged by $a^\ast$, and by all $uv$ cross pairs between groups.
+Every old pair still occurs once. The shared member needs one singleton
+removed per replacement, exactly $r$ in total. Each private member needs
+$u$ or $v$ singleton removals, at most $r$. Thus the incidence identities hold.
+Per replacement we insert $2+uv$ blocks and remove $1+(1+2uv)$, a saving
+of $uv=\lfloor r^2/4\rfloor$. The total saving in rank $n$ is
+$r\lfloor r^2/4\rfloor p_{n-3}$.
+
+Let $\widehat p_n$ be the size we would obtain by ordinary reflection
+at the current square, keeping all earlier ranks as constructed. The intervening
+runs of $p_i=rp_{i-1}+p_{i-2}$ have lengths tending to infinity. For any
+positive starting pair the successive ratios tend uniformly to $\alpha$ after
+the first two steps, since $x\mapsto r+1/x$ maps $[r,\infty)$ into itself
+and has derivative of absolute value at most $1/r^2$ there. Hence for fixed $t$,
+using $\widehat p_n$ only in the final term,
+\[
+ \frac{\dd^t\widehat p_n}{p_{n-3}}
+   \longrightarrow \sum_{i=0}^{t}(-1)^i\binom ti \alpha^{3-i}
+     =\alpha^3(1-\alpha^{-1})^t .
+\]
+The actual final term reduces this ratio by $r\lfloor r^2/4\rfloor$.
+Condition (12) makes the resulting limit strictly negative.
+\end{proof}
+For instance, (12) covers every $t\ge5$ at $r=3$. As $r$ increases, the
+real threshold in (12) is $(\log4+o(1))r$. The optimal order for each
+parameter above two is a further question.
+
+\newpage
+\section{Quantitative bounds in both directions}\label{sec:growth}
+\subsection{A uniform estimate with explicit constants}
+Here is a second proof of growth faster than any polynomial, using only
+rational inequalities. For every $0\le k\le r$ and every integer $t\ge0$,
+\[
+          rn\ge5(t+r)^2\quad\Longrightarrow\quad \dd^k p_n\ge5^t.         \tag{13}
+\]
+It suffices to bound $b_n=[z^n]B_k(z)$. Subtracting the instances of (6)
+two steps apart and discarding nonnegative terms gives
+\[
+             (j+2)(b_{j+2}-b_j)\ge 2r\sum_{i<j} b_i .
+\]
+Suppose $b_j\ge a\ge0$ for $j\ge M$. Then for $d\ge0$,
+\[
+               2(M+d)(b_{M+d}-a)\ge r d(d-2)a .
+\]
+Indeed $d=0,1$ are immediate. For $d\mapsto d+2$ the left side increases
+by at least $4r\sum_{i<M+d}b_i\ge4rda$, the increase on the right.
+
+For $t=0$ we have $n\ge5$, hence $b_n\ge1$ by Section~3.1.
+Assume (13) for $b_n$ at $t$. Set $s=t+r$ and
+$M=\lfloor5s^2/r\rfloor+1$. Apply the last inequality with $a=5^t$.
+If $rn\ge5(s+1)^2$, then $d=n-M\ge0$ and $x=rd\ge10s+5-r\ge9s+5$.
+Since $s\ge r\ge1$,
+\[
+  x(x-2r-8)\ge(9s+5)(7s-3)\ge40s^2+8r\ge8rM.
+\]
+Thus $rd(d-2)\ge8n$, giving $b_n\ge5a$ and completing the induction.
+
+\subsection{Exponential oscillation above the threshold}
+For the repeated constructions at $r=1,2$, take $(L,R)=(12,112)$ and
+$(7,201)$, respectively. For every $k>r$ and every $1<q<R^{1/L}$,
+\[
+       \limsup_{n\to\infty}\frac{\dd^k p_n}{q^n}=+\infty,\qquad
+       \liminf_{n\to\infty}\frac{\dd^k p_n}{q^n}=-\infty.                  \tag{14}
+\]
+Indeed $p_{Lj}\ge R^j$ and $-\dd^{r+1} p_{Lj+L}\ge R^j$.
+For any sequence $f$, if $f_n/q^n$ is unbounded above, then so is
+$\dd f_n/q^n$. Otherwise summing an upper bound $Cq^n$ for $\dd f_n$
+would bound $f_n/q^n$ above. Apply this observation repeatedly to
+$p$ and to $-\dd^{r+1}p$.
+
+In fact the signs eventually repeat with period dividing $L$ and (14)
+holds for $1<q<\lambda^{1/L}$, where $\lambda$ is the larger eigenvalue
+of the corresponding matrix
+\[
+              \begin{pmatrix}112&82\\80&58\end{pmatrix},\qquad
+              \begin{pmatrix}201&105\\101&52\end{pmatrix}.
+\]
+These advance $(p_{Lj},p_{Lj-1})^\tr$ by one block. Each fixed position
+in a block is a fixed linear functional of this vector. Thus in each
+residue class every fixed difference eventually has the form
+$A\lambda^j+B\mu^j$, with $\mu$ the second eigenvalue. Both matrices have
+$-1<\mu<0$. When $A=0$ integrality forces eventual vanishing.
+Otherwise the sign stabilizes and the magnitude grows as $|A|\lambda^j$.
+By (14) both signs occur among the nonzero leading coefficients.
+
+\newpage
+\section{Verification and scope}\label{sec:check}
+\noindent\textbf{Checking the finite data.}
+For the construction in Section~\ref{sec:data}, let $S_i(x)$ be the set of
+predecessors of $x$ in rank $i-1$, and $T_i(x)$ its set of successors in
+rank $i+1$. The two checks for the vertices of each nonterminal rank are
+\[
+ \begin{split}
+  |T_i(x)\cap T_i(y)|&=|S_i(x)\cap S_i(y)|+\mathbf1_{x=y},\\
+                 S_{i+2}(0)&=T_i(0)\quad\text{for even $i$ with rank $i+2$ present}.
+ \end{split}
+\]
+Use empty predecessor sets at rank zero. The lists give (9) and both checks.
+Here are the counts of vertices with one, two or at least three predecessors.
+\begin{center}
+\small
+\begin{tabular}{@{}c rrr c rrr@{}}
+\toprule
+&\multicolumn{3}{c}{$Q^\ast$}&&\multicolumn{3}{c}{$R^\ast$}\\
+\cmidrule{2-4}\cmidrule{6-8}
+Rank & $1$ & $2$ & $\ge3$ && $1$ & $2$ & $\ge3$\\
+\midrule
+6 & 4 & 6 & 1 && 4 & 6 & 1 \\
+7 & 5 & 8 & 3 && 5 & 8 & 3 \\
+8 & 4 & 16 & 3 && 7 & 13 & 4 \\
+9 & 7 & 17 & 9 && 8 & 17 & 9 \\
+10 & 8 & 25 & 14 && 34 & 7 & 17 \\
+11 & 47 & 7 & 26 && 28 & 38 & 16 \\
+12 & 35 & 53 & 24 && --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{verify\_splice.py} rebuilds both prefixes, checks both equalities
+and verifies the incidence identities through two complete iterations.
+
+\smallskip\noindent\textbf{Formal verification.}
+The file \texttt{Ordinary.lean} proves both conversions between orders and
+incidence matrices. In namespace \texttt{Differential} the main results are
+\texttt{Ordinary.rank\_gap\_limit}, \texttt{Ordinary.difference\_bound},
+\texttt{Ordinary.positive\_rth} and \texttt{infinitely\_many\_drops}.
+The file \texttt{Lags.lean} gives Proposition~\ref{prop:lags} and the strict
+two-step bound. See \texttt{counterexample\_one} and \texttt{counterexample\_two}
+for the negative bounds, \texttt{Growth.lean} for (13) and
+\texttt{Oscillation.lean} for (14) with rational $q$.
+
+The sharper asymptotics, periodic signs, modular and thread bounds, Smith
+form applications and square-rank constructions are written arguments.
+This AI-assisted draft has not undergone human peer review.
+
+\begin{thebibliography}{10}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{AG} A. Agarwal and C. Gaetz,
+\href{https://doi.org/10.5802/alco.70}{Differential posets and restriction in
+critical groups}, \emph{Algebraic Combinatorics} \textbf{2} (2019), 1311--1327.
+\bibitem{Chen} S. Chen, \href{https://doi.org/10.5281/zenodo.23573381}{Torsion realization in differential posets
+and the Miller--Reiner conjectures}, Zenodo preprint, October 2026.
+\bibitem{Dai} X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang,
+\href{https://arxiv.org/abs/2607.24541}{A negative answer to Stanley's
+Problem 4 on differential posets}, arXiv:2607.24541 (2026).
+\bibitem{GV} C. Gaetz and P. Venkataramana,
+\href{https://doi.org/10.1007/s11083-019-09504-4}{Path counting and rank
+gaps in differential posets}, \emph{Order} \textbf{37} (2020), 279--286.
+\bibitem{Lugo} M. Lugo, \href{https://arxiv.org/abs/0911.3604}{The cycle structure of compositions of random involutions},
+arXiv:0911.3604 (2009).
+\bibitem{MR} A. Miller and V. Reiner,
+\href{https://doi.org/10.1007/s11083-009-9114-z}{Differential posets and
+Smith normal forms}, \emph{Order} \textbf{26} (2009), 197--228.
+\bibitem{Shah} S. W. A. Shah, \href{https://doi.org/10.5802/alco.393}{Smith normal form of matrices associated
+with differential posets}, \emph{Algebraic Combinatorics} \textbf{7} (2024), 1887--1899.
+\bibitem{Stanley} R. P. Stanley, \href{https://math.mit.edu/~rstan/pubs/pubfiles/77.pdf}{Differential posets},
+\emph{J. Amer. Math. Soc.} \textbf{1} (1988), 919--961.
+\bibitem{SZ} R. P. Stanley and F. Zanello,
+\href{https://doi.org/10.37236/2258}{On the rank function of a differential
+poset}, \emph{Electronic Journal of Combinatorics} \textbf{19}(2) (2012), P13.
+\end{thebibliography}
+\end{document}
