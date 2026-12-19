@@ -1,0 +1,194 @@
+Differential.Ordinary.gap_floor.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) (n : ℕ) : p n + (n + 1) / 2 ≤ p (n + 1)
+Differential.Ordinary.rank_gap_limit.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) (b n : ℕ) : 2 * b + 1 ≤ n → p n + b < p (n + 1)
+Differential.Ordinary.difference_bound.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) {k : ℕ} (hk : k ≤ r) (n : ℕ) :
+  ↑(n / 2) ≤ Differential.iterDiff k (fun i => ↑(p i)) n
+Differential.Ordinary.positive_rth.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) {n : ℕ} (hn : 2 ≤ n) : 0 < Differential.iterDiff r (fun i => ↑(p i)) n
+Differential.Ordinary.difference_power.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) {k n t : ℕ} (hk : k ≤ r) (hn : 5 * (t + r) ^ 2 ≤ r * n) :
+  5 ^ t ≤ Differential.iterDiff k (fun i => ↑(p i)) n
+Differential.counterexample_one :
+  ∃ p,
+    Differential.Realized 1 p ∧
+      ∀ (j : ℕ), 112 ^ j ≤ p (12 * j) ∧ Differential.iterDiff 2 (fun n => ↑(p n)) (12 * j + 12) = -↑(p (12 * j))
+Differential.infinitely_many_drops :
+  ∃ p, Differential.Realized 1 p ∧ ∀ (N : ℕ), ∃ n, N ≤ n ∧ 2 * p (n + 1) > p (n + 2) + p n
+Differential.counterexample_two :
+  ∃ p,
+    Differential.Realized 2 p ∧
+      ∀ (j : ℕ), 201 ^ j ≤ p (7 * j) ∧ Differential.iterDiff 3 (fun n => ↑(p n)) (7 * j + 7) ≤ -↑(p (7 * j))
+Differential.all_higher_orders_one :
+  ∃ p,
+    Differential.Realized 1 p ∧
+      ∀ (q : ℚ),
+        1 < q →
+          q ^ 12 < 112 →
+            ∀ (k : ℕ),
+              2 ≤ k →
+                ∀ (B : ℚ) (N : ℕ),
+                  (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
+                    ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
+Differential.all_higher_orders_two :
+  ∃ p,
+    Differential.Realized 2 p ∧
+      ∀ (q : ℚ),
+        1 < q →
+          q ^ 7 < 201 →
+            ∀ (k : ℕ),
+              3 ≤ k →
+                ∀ (B : ℚ) (N : ℕ),
+                  (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
+                    ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
+Differential.rank_floor_bound {r : ℕ} {p : ℕ → ℕ} (hr : 0 < r) (hp : p 0 = 1)
+  (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then ↑r else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then ↑r else 0)
+  {k : ℕ} (hk : k ≤ r) (n : ℕ) : ↑(n / 2) ≤ Differential.iterDiff k (fun i => ↑(p i)) n
+Differential.rank_bound {r : ℕ} {p : ℕ → ℕ} (hr : 0 < r) (hp : p 0 = 1) (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then ↑r else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then ↑r else 0)
+  {k n : ℕ} (hk : k ≤ r) (hn : 2 ≤ n) : (↑n - 1) / 4 ≤ Differential.iterDiff k (fun m => ↑(p m)) n
+Differential.rank_power_bound {r : ℕ} {p : ℕ → ℕ} (hr : 0 < r) (hp : p 0 = 1)
+  (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then ↑r else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then ↑r else 0)
+  {k n t : ℕ} (hk : k ≤ r) (hn : 5 * (t + r) ^ 2 ≤ r * n) : 5 ^ t ≤ Differential.iterDiff k (fun m => ↑(p m)) n
+Differential.positive_rank_diffs {r : ℕ} {p : ℕ → ℕ} (hr : 0 < r) (hp : p 0 = 1)
+  (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then ↑r else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then ↑r else 0)
+  {k n : ℕ} (hk : k ≤ r) (hn : 2 ≤ n) : 0 < Differential.iterDiff k (fun m => ↑(p m)) n
+Differential.rank_gaps_grow {r : ℕ} {p : ℕ → ℕ} (hr : 0 < r) (hp : p 0 = 1)
+  (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then ↑r else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then ↑r else 0)
+  (b n : ℕ) : 4 * b + 1 ≤ n → p n + b < p (n + 1)
+Differential.strict_gap_growth {r : ℕ} {p : ℕ → ℕ} (hr : 0 < r) (hp : p 0 = 1)
+  (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then ↑r else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then ↑r else 0)
+  (h2 : 2 ≤ r) (n : ℕ) : p (n + 1) + p (n + 1) < p (n + 2) + p n
+Differential.strict_gap_two {p : ℕ → ℕ} (hp : p 0 = 1) (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 1 else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 1 else 0)
+  (n : ℕ) : p (n + 1) + p (n + 2) < p (n + 3) + p n
+Differential.rank_lags {p : ℕ → ℕ} (hp : p 0 = 1) (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 1 else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 1 else 0)
+  {d : ℕ} (hd : 2 ≤ d) (hne : d ≠ 3) (n : ℕ) :
+  Differential.lag d (Differential.diff fun m => ↑(p m)) n ≤ Differential.diff (fun m => ↑(p m)) n
+Differential.rank_lag_three_estimate {p : ℕ → ℕ} (hp : p 0 = 1) (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 1 else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 1 else 0) :
+  ∃ q,
+    q 0 = 1 ∧
+      (∀ (n : ℕ), 0 ≤ q n) ∧
+        (fun m => ↑(p m)) = Differential.conv (Differential.kern 1) q ∧
+          ∀ (n : ℕ),
+            q (n + 3) + q (n + 1) - q n / 3 + 7 / 15 * ∑ i ∈ Finset.range n, q i ≤
+              Differential.diff (fun m => ↑(p m)) (n + 3) - Differential.diff (fun m => ↑(p m)) n
+Differential.negative_second_differences :
+  ∃ p A,
+    p 0 = 1 ∧
+      (∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1) ∧
+        (∀ (n : ℕ) (i : Fin (p (n + 1))), ∃ j, A n i j = 1) ∧
+          (∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 1 else 0) ∧
+            (∀ (n : ℕ) (i j : Fin (p (n + 1))),
+                ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 1 else 0) ∧
+              ∀ (j : ℕ), 112 ^ j ≤ p (12 * j) ∧ Differential.iterDiff 2 (fun n => ↑(p n)) (12 * j + 12) = -↑(p (12 * j))
+Differential.negative_third_differences :
+  ∃ p A,
+    p 0 = 1 ∧
+      (∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1) ∧
+        (∀ (n : ℕ) (i : Fin (p (n + 1))), ∃ j, A n i j = 1) ∧
+          (∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 2 else 0) ∧
+            (∀ (n : ℕ) (i j : Fin (p (n + 1))),
+                ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 2 else 0) ∧
+              ∀ (j : ℕ), 201 ^ j ≤ p (7 * j) ∧ Differential.iterDiff 3 (fun n => ↑(p n)) (7 * j + 7) ≤ -↑(p (7 * j))
+Differential.oscillation_1 :
+  ∃ p A,
+    p 0 = 1 ∧
+      (∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1) ∧
+        (∀ (n : ℕ) (i : Fin (p (n + 1))), ∃ j, A n i j = 1) ∧
+          (∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 1 else 0) ∧
+            (∀ (n : ℕ) (i j : Fin (p (n + 1))),
+                ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 1 else 0) ∧
+              ∀ (q : ℚ),
+                1 < q →
+                  q ^ 12 < 112 →
+                    ∀ (k : ℕ),
+                      2 ≤ k →
+                        ∀ (B : ℚ) (N : ℕ),
+                          (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
+                            ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
+Differential.oscillation_2 :
+  ∃ p A,
+    p 0 = 1 ∧
+      (∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1) ∧
+        (∀ (n : ℕ) (i : Fin (p (n + 1))), ∃ j, A n i j = 1) ∧
+          (∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 2 else 0) ∧
+            (∀ (n : ℕ) (i j : Fin (p (n + 1))),
+                ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 2 else 0) ∧
+              ∀ (q : ℚ),
+                1 < q →
+                  q ^ 7 < 201 →
+                    ∀ (k : ℕ),
+                      3 ≤ k →
+                        ∀ (B : ℚ) (N : ℕ),
+                          (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
+                            ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
+'Differential.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.rank_floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.rank_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.positive_rank_diffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.rank_gaps_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.strict_gap_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.strict_gap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.rank_lags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.rank_gap_lags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.rank_lag_three_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.negative_second_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.negative_third_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.oscillation_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.oscillation_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.Ordinary.gap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.Ordinary.rank_gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.Ordinary.difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.Ordinary.positive_rth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.Ordinary.difference_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.counterexample_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.infinitely_many_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.counterexample_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.all_higher_orders_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Differential.all_higher_orders_two' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+name = "rank_differences"
+version = "1.0.0"
+defaultTargets = ["RankDifferences"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "RankDifferences"
+roots = ["Defs", "System", "Positive", "Factorization", "Incidence", "Main", "Growth", "Integral", "Lags", "Masks", "MarkedQ", "MarkedR", "Splice", "Chain", "Block", "Negative", "MarkedQ2", "MarkedR2", "Block2", "Third", "Oscillation", "Ordinary", "RankDifferences"]
