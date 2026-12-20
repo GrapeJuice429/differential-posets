@@ -22,6 +22,28 @@ The isolated checks found only `propext`, `Classical.choice` and `Quot.sound`. T
 
 The mathematical review distinguished the prime-local lifting step in the critical-groups paper from the subsequent gap comparison. The latter uses splitting at the relevant primes. The revised manuscript states the integral hypothesis explicitly. [A formal counterexample](lean/CritOnePrime.lean) shows the need for care at a single prime. The critical-groups abstract also makes the nonempty word hypotheses explicit. In the torsion paper the cycle construction now specifies at least four core points, which the [reserved matchings](lean/BlocksTour.lean) guarantee. The formal torsion construction goes beyond a single arithmetic progression of unknown step by [proving the required graph cases](DESIGNS.md) with the paper's stated modulus. Independent test files also specialized the torsion construction to both signs of the order-four cyclic pairing, derived exact zero-or-one pair counts on a labeled graph and checked the modular dimension formula without natural subtraction. These were AI reviews of the proof terms and mathematical statements.
 
+### Reproduce the independent Lean review
+
+From the repository root, with the [pinned Lean toolchain and mathlib cache](README.md#check-the-formal-proofs) available, run
+
+```sh
+python3 review/check.py
+```
+
+This separate command uses Python 3.10 or later with assertions enabled. It builds the libraries, tests the public imports and runs three kernel replays. To compare directly with the [earlier manuscripts](https://github.com/GrapeJuice429/differential-posets/tree/bda2febe4a5754c2e054b00ae0cc057db1322ea3/sources), add `--git` in a checkout containing that commit. The default comparison uses [digests of the original numbered statements](review/baseline.sha256) and also works in an extracted archive. For an additional [numerical test](review/numerical.py), add `--numeric` in an environment with NumPy installed. This command runs separately from `verify.py --all`.
+
+The [driver](review/check.py) checks the 19 review files against the repository manifest and the 438 proof, configuration and manuscript inputs against their frozen digest before and after the run. The [independent replay program](review/KernelAudit.lean) checks compiled imports against a traversal of the source files. It imports only the external dependencies, replays the local declarations at trust level zero, checks the resulting types and values, and inspects the axioms they use. Both harnesses rely on the same Lean kernel and imported libraries. The [control test](review/Control.lean) requires the kernel to accept a proof of `True` and [reject](review/Control.log) the same term at type `False`.
+
+| Library | Selected theorem types | Independent replay |
+| --- | --- | --- |
+| Critical groups | [21 names](review/CriticalGroupsStatements.lean) and [types](review/CriticalGroupsStatements.log) | [3,714 declarations](review/CriticalGroups.log) |
+| Torsion realization | [46 names](review/TorsionRealizationStatements.lean) and [types](review/TorsionRealizationStatements.log) | [7,663 declarations](review/TorsionRealization.log) |
+| Both imports | The six shared modules contribute 213 declarations, including 167 theorems. | [11,164 distinct declarations, including 8,571 theorems](review/Combined.log) |
+
+All 22 numbered TeX statements match the previous versions byte for byte. Checking how their mathematical meaning corresponds to Lean's definitions required a separate reading. The [statement guide](FORMALIZATION.md) gives the correspondence. The independent scripts check 67 distinct theorem types against their printed signatures. They also require the selected names to be theorems in the corresponding replay.
+
+The reviewers wrote Lean tests for [critical groups](review/CritUse.lean), [the cyclic tour and marked pairings](review/TorsionUse.lean), [the exact modulus for two inequivalent marked pairings](review/ExactModulusCheck.lean) and [applications combining all three libraries](review/Connect.lean). The driver checks the axiom lists of these fourteen proofs. [Three more examples](review/ExternalExamples.lean) combine the critical formula with faithfulness and the split quotient, specialize simultaneous realization to finite lists and derive vanishing at 9 and 11 for arbitrary ordinary orders. The [NumPy run](review/numerical.log) checks 11,520 modular dimensions, both tour conventions at 4,095 centers, and 66 residual graphs.
+
 ## Numerical checks from the Lean review
 
 Run `.venv/bin/python verify.py --review` with [python-flint installed](README.md#reproduce-the-finite-calculations), or include them with `--all`. The counts are for one run. The different programs can exercise overlapping examples.

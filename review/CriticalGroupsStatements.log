@@ -1,0 +1,122 @@
+Critical.Standard.faithful {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  ∃ d ρ,
+    ↑d = Polynomial.eval (↑(Fintype.card H) * ↑n) (w.poly (Fintype.card H)) ∧
+      Function.Injective ⇑ρ ∧
+        ∀ (g : Critical.Wreath H n), Critical.Virtual.character (Critical.Standard.V H w) g = (↑(ρ g)).trace
+Critical.Standard.dimension_eq {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Critical.Virtual.dimension (Critical.Standard.V H w) =
+    Polynomial.eval (↑(Fintype.card H) * ↑n) (w.poly (Fintype.card H))
+Critical.Paper.eq1 (H : Type) [Group H] [Fintype H] {n : ℕ} (w : Critical.WordSum n) :
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have r := Fintype.card H;
+  have A := ↑r * ↑n;
+  have h := w.poly r - Polynomial.C (Polynomial.eval A (w.poly r));
+  Nonempty
+    ((Critical.Standard.V H w).K ≃ₗ[ℤ]
+      Critical.Block (Critical.Paper.paperP p r n 1 /ₘ (Polynomial.X - Polynomial.C A))
+          (h /ₘ (Polynomial.X - Polynomial.C A)) ×
+        ((i : Fin (Critical.maxGap p n - 1)) → Critical.Block (Critical.Paper.paperP p r n (↑i + 2)) h))
+Critical.Standard.full_cokernel {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Nonempty (Critical.Coker (Critical.Standard.V H w).laplacian ≃ₗ[ℤ] ℤ × (Critical.Standard.V H w).K)
+Critical.Standard.critical_is_torsion {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Nonempty
+    ((Critical.Standard.V H w).K ≃ₗ[ℤ] ↥(Submodule.torsion ℤ (Critical.Coker (Critical.Standard.V H w).laplacian)))
+Critical.Local.lift_at_prime (p : Ideal ℤ) [p.IsPrime] {A B : Type} [AddCommGroup A] [AddCommGroup B]
+  [Module (Localization.AtPrime p) A] [Module (Localization.AtPrime p) B] [Module.Free (Localization.AtPrime p) B]
+  [Module.Finite (Localization.AtPrime p) B] {U : A →ₗ[Localization.AtPrime p] B} {D : B →ₗ[Localization.AtPrime p] A}
+  {k : ℕ} {P : Fin k → Polynomial (Localization.AtPrime p)} (H : Critical.Local.Decomposes (D ∘ₗ U) P)
+  (hc : ∀ (i j : Fin k), i ≤ j → P j ∣ P i) (hu : ∃ L, L ∘ₗ U = LinearMap.id) (hd : Function.Surjective ⇑D) :
+  Critical.Local.Decomposes (U ∘ₗ D)
+    (Critical.Local.lifted (Module.finrank (Localization.AtPrime p) B - Module.finrank (Localization.AtPrime p) A) P)
+Critical.Paper.exact_nullity {n ℓ : ℕ} [Fact (Nat.Prime ℓ)] (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Critical.modDim (Critical.Standard.V H w).K ℓ + 1 =
+    Critical.residueSum (Critical.Young.ranks (Nat.card (ConjClasses H))) (Fintype.card H) n
+      (Critical.centered (Fintype.card H) n (w.poly (Fintype.card H))) ℓ
+Critical.Standard.unit_count {n b : ℕ} {s : Fin b → ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n)
+  (hs : Critical.Smith (Critical.Standard.V H w).laplacian s) :
+  Critical.unitCount s =
+    Critical.Young.ranks (Nat.card (ConjClasses H)) n -
+      sSup
+        {a |
+          ∃ p,
+            ∃ (x : Fact (Nat.Prime p)),
+              Critical.residueSum (Critical.Young.ranks (Nat.card (ConjClasses H))) (Fintype.card H) n
+                  (Critical.centered (Fintype.card H) n (w.poly (Fintype.card H))) p =
+                a}
+Critical.Paper.boundary_direct {n : ℕ} (hn : 2 ≤ n) (w : Critical.Walk n n) (hk : w.downs = n) :
+  ∃ b s,
+    ∃ (hb : 0 < b),
+      Critical.Smith (Critical.Standard.V Unit (Critical.WordSum.single w ⋯)).laplacian s ∧
+        s ⟨0, hb⟩ =
+          ((Finset.Ico 1 (n - 1)).gcd (Critical.Walk.coefficients 1 w)).gcd (Critical.Walk.coefficients 1 w (n - 1) + 1)
+Critical.DualTower.boundary {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {n b : ℕ} {s : Fin b → ℕ} (T : Critical.DualTower i 1) (hn : 2 ≤ n)
+  (p : Critical.Walk n n) (hp : 0 < p.downs) (hk : p.downs = n)
+  (hs : Critical.Smith (T.V (Critical.WordSum.single p hp)).laplacian s) :
+  ∃ c,
+    c n = 1 ∧
+      Critical.Walk.poly 1 p = ∑ j ∈ Finset.range (n + 1), Polynomial.C ↑(c j) * Critical.falling 1 j ∧
+        ∃ (hb : 0 < b), s ⟨0, hb⟩ = Critical.boundaryGcd n c ∧ (Critical.unitCount s = 0 ↔ 1 < Critical.boundaryGcd n c)
+Critical.System.mixed_first {n b : ℕ} {s : Fin b → ℕ} {M : ℕ → Type} [(n : ℕ) → AddCommGroup (M n)]
+  [∀ (n : ℕ), Module.Free ℤ (M n)] [∀ (n : ℕ), Module.Finite ℤ (M n)] (S : Critical.System M 1)
+  (h₀ : Critical.ranks M 0 = 1) (h₁ : Critical.gap (Critical.ranks M) 1 = 0) (hn : 2 ≤ n)
+  (hs : Critical.Smith (Critical.criticalMatrix (S.W n) 1 n (Critical.Walk.poly 1 (Critical.mixedWord ⋯))) s) :
+  s ⟨0, ⋯⟩ = n ∧ Critical.unitCount s = 0
+Critical.Paper.weighted {c : ℕ} (hc : 0 < c) (d e : Fin c → ℕ) (hd : ∀ (i : Fin c), 0 < d i)
+  (hr : ∑ i, d i ^ 2 = ∑ i, e i ^ 2) (hb : Finset.univ.gcd d = Finset.univ.gcd e) (Q : Polynomial ℤ) (n : ℕ) :
+  ∃ b s,
+    Critical.Smith ((Polynomial.aeval (Critical.Young.W d n)) Q) s ∧
+      Critical.Smith ((Polynomial.aeval (Critical.Young.W e n)) Q) s
+Critical.Young.polynomial_smith_iff {c : ℕ} (d : Fin c → ℕ) (hc : 0 < c) (hd : ∀ (j : Fin c), 0 < d j) :
+  (∀ (n : ℕ), Critical.PolynomialSmith (Critical.Young.W d n)) ↔
+    Critical.Young.content d = 1 ∧ (c ≠ 2 ∨ ∀ (j : Fin c), d j = 1)
+Critical.Standard.polynomial_smith (H : Type) [Group H] [Fintype H] (n : ℕ) : Critical.PolynomialSmith (⋯.system.W n)
+Critical.Paper.tower {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)] (i : (n : ℕ) → G n →* G (n + 1))
+  {r : ℕ} (hr : 0 < r) (h0 : Fintype.card (G 0) = 1) (hi : ∀ (n : ℕ), Function.Injective ⇑(i n))
+  (base : Critical.Virtual.res (i 0) ∘ₗ Critical.Virtual.ind (i 0) = ↑r • LinearMap.id)
+  (step :
+    ∀ (n : ℕ),
+      Critical.Virtual.res (i (n + 1)) ∘ₗ Critical.Virtual.ind (i (n + 1)) -
+          Critical.Virtual.ind (i n) ∘ₗ Critical.Virtual.res (i n) =
+        ↑r • LinearMap.id) :
+  Fintype.card (G 1) = r ∧ ∃ e, ∀ (n : ℕ) (x : G n), (e (n + 1)) ((i n) x) = (Critical.Gaetz.stdIncl (G 1) n) ((e n) x)
+Critical.Standard.invariant_factors (H : Type) [Group H] [Fintype H] {n : ℕ} (w : Critical.WordSum n) :
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have r := Fintype.card H;
+  have A := Critical.Reading.matrices p r n (w.poly r);
+  (Finset.image A Finset.univ).card ≤ n + 1 ∧
+    (∀ (i : Critical.Reading.Index p n), (A i).size ≤ n ∧ (A i).matrix.det ≠ 0) ∧
+      ∃ t,
+        Relation.ReflTransGen (fun a b => Critical.Combine.Step b a) (Critical.Reading.flatten A) t ∧
+          Critical.DivChain (t ∘ ⇑(Tuple.sort t)) ∧
+            Nonempty ((Critical.Standard.V H w).K ≃ₗ[ℤ] Critical.Invariants (t ∘ ⇑(Tuple.sort t)))
+Critical.Standard.single_sizes (H : Type) [Group H] [Fintype H] {n : ℕ} (w : Critical.Walk n n) (hw : 0 < w.downs) :
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have r := Fintype.card H;
+  have A := Critical.Reading.matrices p r n ((Critical.WordSum.single w hw).poly r);
+  (A none).size ≤ w.downs - 1 ∧ ∀ (i : Fin (Critical.maxGap p n - 1)), (A (some i)).size ≤ w.downs
+Critical.Paper.eq4 (H : Type) [Group H] [Fintype H] {n k : ℕ} (hk : 0 < k) (hn : k ≤ n)
+  (hd : 1 < Critical.inducedIndex (Fintype.card H) n k) :
+  have r := Fintype.card H;
+  have d := Critical.inducedIndex r n k;
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have X := ⋯.system.upPower n k;
+  ∃ b s,
+    Critical.Smith (↑d • LinearMap.id - (LinearMap.toMatrix' X).transpose.mulVecLin ∘ₗ X) s ∧
+      b = p (n - k) ∧
+        Critical.OneFree s ∧
+          ((Critical.unitCount s + if r = 1 ∧ n = 2 * k ∧ (Odd k ∨ k = 2) then 1 else 0) =
+              if 2 * k ≤ n then p (n - 2 * k) else 0) ∧
+            2 * b ≤ p n + Critical.unitCount s ∧
+              Nonempty
+                ((Critical.Standard.V H (Critical.fallingSum hk hn)).K ≃ₗ[ℤ]
+                  (Fin (p n + Critical.unitCount s - 2 * b) → ZMod d) ×
+                    ((i : Fin (b - Critical.unitCount s - 1)) → ZMod (d * Critical.finiteFactors s i)))
+Critical.Paper.zero_reduction {n ℓ : ℕ} [Fact (Nat.Prime ℓ)] (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n)
+  (hz : (Critical.reducePoly ℓ) (Critical.centered (Fintype.card H) n (w.poly (Fintype.card H))) = 0) :
+  Critical.modDim (Critical.Standard.V H w).K ℓ + 1 = Critical.Young.ranks (Nat.card (ConjClasses H)) n
+Critical.OnePrime.at_three : Critical.OnePrime.Fails (Localization.AtPrime Critical.OnePrime.three)
+Critical.Review.S4_three_orders :
+  Nat.card (Critical.Standard.V Unit Critical.Review.example4).K = 720 ∧
+    Nat.card (Critical.reportedGroup 5 12 1 ![5, 0]) = 8640 ∧
+      Nat.card (Critical.Standard.V Unit Critical.Review.example4).restrictedK = 17280

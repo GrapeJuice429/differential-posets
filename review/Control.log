@@ -1,0 +1,5 @@
+Expected kernel rejection for negative control: (kernel) declaration type mismatch, 'BadControl' has type
+  True
+but it is expected to have type
+  False
+PASS: positive control checked and negative control rejected

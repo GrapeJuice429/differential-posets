@@ -1,0 +1,329 @@
+TorsionRealization.Paper.literal_iff {G : Type} [AddCommGroup G] (b : G →+ G →+ TorsionRealization.QZ)
+  (H : AddSubgroup G) :
+  (∃ r p X x o f,
+      Infinite X ∧
+        (∀ (x_1 y : ↥(TorsionRealization.R (TorsionRealization.Direct.incidenceZ o 2))),
+            (b (f ((TorsionRealization.toG (TorsionRealization.upZ o 2) ⋯) x_1)))
+                (f ((TorsionRealization.toG (TorsionRealization.upZ o 2) ⋯) y)) =
+              TorsionRealization.qz (∑ i, ↑x_1 i * ↑y i)) ∧
+          ∀ (x_1 : ↥(TorsionRealization.R (TorsionRealization.Direct.incidenceZ o 2))),
+            f ((TorsionRealization.toG (TorsionRealization.upZ o 2) ⋯) x_1) ∈ H ↔
+              ∃ z, ∀ (i : Fin (p 2)), ↑(z i) = ↑x_1 i) ↔
+    Finite G ∧ (∀ (x y : G), (b x) y = (b y) x) ∧ Function.Bijective ⇑b ∧ ∀ (x : G), x ∈ H ↔ ∀ (y : ↥H), (b x) ↑y = 0
+TorsionRealization.realization_iff {G : Type} [AddCommGroup G] (b : G →+ G →+ TorsionRealization.QZ)
+  (H : AddSubgroup G) :
+  TorsionRealization.RealizesTriple b H ↔
+    Finite G ∧ (∀ (x y : G), (b x) y = (b y) x) ∧ Function.Bijective ⇑b ∧ ∀ (x : G), x ∈ H ↔ ∀ (y : ↥H), (b x) ↑y = 0
+TorsionRealization.Direct.simultaneous_direct {I : Type} {A : I → Type} [(i : I) → AddCommGroup (A i)] [Finite I]
+  [∀ (i : I), Finite (A i)] (Y : (i : I) → TorsionRealization.Marked (A i)) :
+  ∃ L,
+    0 < L ∧
+      ∀ (r : ℕ),
+        0 < r →
+          L ∣ r →
+            ∃ P V x x_1 S pin D p,
+              (∀ (i j : I),
+                  TorsionRealization.OneStar pin (D i) (D j) ∧
+                    (D i).C.transpose * (D i).C = (D j).C.transpose * (D j).C) ∧
+                ∀ (i : I), TorsionRealization.Direct.direct p (D i) (Y i)
+TorsionRealization.simultaneous_marked {I : Type} {A : I → Type} [(i : I) → AddCommGroup (A i)]
+  (X : (i : I) → TorsionRealization.Marked (A i)) [Finite I] [∀ (i : I), Finite (A i)] :
+  ∃ L, 0 < L ∧ ∀ (r : ℕ), 0 < r → L ∣ r → TorsionRealization.TogetherMarked r X
+TorsionRealization.up_torsion_iff (G : Type) [AddCommGroup G] :
+  (∃ r p X x o, Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ G)) ↔ Finite G
+TorsionRealization.gram_torsion_iff (G : Type) [AddCommGroup G] :
+  (∃ r p X x o, Nonempty (TorsionRealization.GramGroup o ≃+ G)) ↔ Finite G ∧ IsSquare (Nat.card G)
+TorsionRealization.Layout.occurs {P V : Type} [Fintype P] [Fintype V] {r : ℕ} {S : TorsionRealization.Stars r P V}
+  (A : TorsionRealization.Layout S) : TorsionRealization.Occurs r S.D A.C
+TorsionRealization.Prefix.occurs {P V B : Type} [Fintype P] [Fintype V] [Fintype B] {r : ℕ} {D : Matrix V P ℤ}
+  {C : Matrix B V ℤ} [DecidableEq P] [DecidableEq V] [DecidableEq B] (h : TorsionRealization.Prefix r D C) :
+  TorsionRealization.Occurs r D C
+TorsionRealization.Paper.infinite_order.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (o : Differential.Ordinary r p X) : Infinite X
+TorsionRealization.Core.Lines.presents {A V : Type} [AddCommGroup A] {r : ℕ} {S : Finset V} {a : V → A}
+  {F : Finset (Finset V)} (L : TorsionRealization.Core.Local r S a F) {t : ℕ} (ht : 0 < t)
+  (count : ∀ (b : A), b ≠ 0 → (TorsionRealization.hits fun v => a ↑v = b) = t) :
+  TorsionRealization.Core.Lines.Presents S a F
+TorsionRealization.Core.Lines.shifted {A : Type} [AddCommGroup A] [Fintype A] {k j : ℕ}
+  (e : ↥(TorsionRealization.Direct.Two A) ≃+ (Fin (2 * k) → ZMod 2)) (ha : 3 ≤ Fintype.card A)
+  (ht : Fintype.card A + 1 ≤ 3 ^ j) (O : Finset (TorsionRealization.Ternary j)) (h0 : 0 ∉ O)
+  (hO : O.card = 3 ^ j - Fintype.card A + 1) :
+  ∃ K x p,
+    have B := (p.affineSpread O h0).blocks;
+    Fintype.card K = TorsionRealization.Core.Lines.classes A ∧
+      TorsionRealization.Core.Local (TorsionRealization.Core.Lines.parameter A j) (TorsionRealization.Core.slots A O)
+          Prod.fst B ∧
+        (∀ d ∈ O, TorsionRealization.reps B (0, d) = TorsionRealization.Core.Lines.outsideCount A j) ∧
+          TorsionRealization.Core.Lines.Presents (TorsionRealization.Core.slots A O) Prod.fst B
+TorsionRealization.Core.Lines.star {A V : Type} [AddCommGroup A] {S : Finset V} {a : V → A} [Fintype A] {k j : ℕ}
+  (e : ↥(TorsionRealization.Direct.Two A) ≃+ (Fin (2 * k) → ZMod 2)) (ha : 3 ≤ Fintype.card A)
+  (ht : Fintype.card A + 1 ≤ 3 ^ j) (O : Finset (TorsionRealization.Ternary j)) (h0 : 0 ∉ O)
+  (hO : O.card = 3 ^ j - Fintype.card A + 1) (size : S.card = TorsionRealization.Core.Lines.parameter A j + 1)
+  (count : ∀ (b : A), b ≠ 0 → (TorsionRealization.hits fun v => a ↑v = b) = 3 ^ j) :
+  ∃ B,
+    TorsionRealization.Core.Local (TorsionRealization.Core.Lines.parameter A j) S a B ∧
+      B.card = (TorsionRealization.Core.full (TorsionRealization.affine j).rule).card ∧
+        (∀ v ∈ S, a v = 0 → TorsionRealization.reps B v = TorsionRealization.Core.Lines.outsideCount A j) ∧
+          (∀ v ∈ S, a v ≠ 0 → TorsionRealization.reps B v = 1 + TorsionRealization.Core.Lines.parameter A j / 2) ∧
+            TorsionRealization.Core.Lines.Presents S a B
+TorsionRealization.explicit_torsion (H : Type) [AddCommGroup H] [Finite H] [Nontrivial H] :
+  ∃ r, TorsionRealization.Realized r H ∧ r < 12 * Nat.card H ^ 2
+TorsionRealization.quadratic_torsion (H : Type) [AddCommGroup H] [Finite H] [Nontrivial H] :
+  ∃ r, TorsionRealization.Realized r H ∧ r ≤ 4 * Nat.card H ^ 2
+TorsionRealization.least_torsion_parameter :
+  IsLeast {r | ∃ p X x o, ¬Subsingleton (TorsionRealization.TorCok (TorsionRealization.upZ o 2))} 8
+TorsionRealization.small_marked_iff.{u_1} {G : Type u_1} [AddCommGroup G] {r : ℕ} (hr : 0 < r) (bound : r ≤ 12)
+  (Y : TorsionRealization.Marked G) :
+  (∃ p X x o, Nonempty (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) Y)) ↔
+    Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 0) Y) ∨
+        r = 8 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.squareCyclic 2 ⋯) Y) ∨
+          r = 12 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 1) Y) ∨
+            r = 12 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 3 ⋯ 0) Y)
+TorsionRealization.small_groups_iff.{u_1, u_3} {G : Type u_1} {T : Type u_3} [AddCommGroup G] [AddCommGroup T] {r : ℕ}
+  (hr : 0 < r) (bound : r ≤ 12) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ T) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+ G)) ↔
+    Subsingleton T ∧ Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 2 × ZMod 2) ∨
+        r = 8 ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 4) ∨
+          r = 12 ∧ Nonempty (T ≃+ ZMod 3) ∧ Nonempty (G ≃+ ZMod 3 × ZMod 3)
+TorsionRealization.Eight.sizes_eq :
+  TorsionRealization.Eight.sizes 0 = 1 ∧
+    TorsionRealization.Eight.sizes 1 = 8 ∧
+      TorsionRealization.Eight.sizes 2 = 44 ∧ TorsionRealization.Eight.sizes 3 = 216
+TorsionRealization.Eight.Chen.common_template :
+  (∃ L,
+      TorsionRealization.Eight.Chen.Copies TorsionRealization.Eight.directed L ∧
+        TorsionRealization.OnRanks TorsionRealization.Eight.sizes L ∧
+          Subsingleton (TorsionRealization.TorCok L.C) ∧
+            Subsingleton (TorsionRealization.TorCok (L.C * L.C.transpose))) ∧
+    TorsionRealization.Eight.Chen.WithTemplate TorsionRealization.Eight.Chen.allEight 24
+        (TorsionRealization.RankOne.plane 2 ⋯ 0) ∧
+      TorsionRealization.Eight.Chen.WithTemplate TorsionRealization.Eight.Chen.seven 21
+        (TorsionRealization.squareCyclic 2 ⋯)
+TorsionRealization.Checks.Threshold.same_schedule_actual :
+  TorsionRealization.Checks.Threshold.Occurrence TorsionRealization.Eight.directed 1 0 171 ∧
+    TorsionRealization.Checks.Threshold.Occurrence TorsionRealization.Eight.Chen.allEight 2 2 173 ∧
+      TorsionRealization.Checks.Threshold.Occurrence TorsionRealization.Eight.Chen.seven 2 1 172
+TorsionRealization.Eight.cyclic_case :
+  ∃ X x o,
+    Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+      Nonempty
+          (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.squareCyclic 2 ⋯)) ∧
+        TorsionRealization.pRank 2
+            (TorsionRealization.TorCok (TorsionRealization.criticalMatrix 8 (TorsionRealization.upZ o 2))) =
+          172
+TorsionRealization.Eight.split_case :
+  ∃ X x o,
+    Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+      Nonempty
+          (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.RankOne.plane 2 ⋯ 0)) ∧
+        TorsionRealization.pRank 2
+            (TorsionRealization.TorCok (TorsionRealization.criticalMatrix 8 (TorsionRealization.upZ o 2))) =
+          173
+TorsionRealization.small_groups_iff.{u_1, u_3} {G : Type u_1} {T : Type u_3} [AddCommGroup G] [AddCommGroup T] {r : ℕ}
+  (hr : 0 < r) (bound : r ≤ 12) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ T) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+ G)) ↔
+    Subsingleton T ∧ Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 2 × ZMod 2) ∨
+        r = 8 ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 4) ∨
+          r = 12 ∧ Nonempty (T ≃+ ZMod 3) ∧ Nonempty (G ≃+ ZMod 3 × ZMod 3)
+TorsionRealization.Checks.no_torsion.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (o : Differential.Ordinary r p X) (k : r ≤ 7 ∨ r = 9 ∨ r = 11) :
+  Subsingleton (TorsionRealization.TorCok (TorsionRealization.upZ o 2)) ∧
+    Subsingleton (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose))
+TorsionRealization.small_groups_iff.{u_1, u_3} {G : Type u_1} {T : Type u_3} [AddCommGroup G] [AddCommGroup T] {r : ℕ}
+  (hr : 0 < r) (bound : r ≤ 12) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ T) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+ G)) ↔
+    Subsingleton T ∧ Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 2 × ZMod 2) ∨
+        r = 8 ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 4) ∨
+          r = 12 ∧ Nonempty (T ≃+ ZMod 3) ∧ Nonempty (G ≃+ ZMod 3 × ZMod 3)
+TorsionRealization.small_marked_iff.{u_1} {G : Type u_1} [AddCommGroup G] {r : ℕ} (hr : 0 < r) (bound : r ≤ 12)
+  (Y : TorsionRealization.Marked G) :
+  (∃ p X x o, Nonempty (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) Y)) ↔
+    Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 0) Y) ∨
+        r = 8 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.squareCyclic 2 ⋯) Y) ∨
+          r = 12 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 1) Y) ∨
+            r = 12 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 3 ⋯ 0) Y)
+TorsionRealization.Checks.ten_actual.{u_1} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (o : Differential.Ordinary 10 p X) (e : TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) :
+  Nonempty (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.hyperbolic (ZMod 2)))
+TorsionRealization.Binary.Ten.hyperbolic :
+  ∃ X x o,
+    Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+      Nonempty
+        (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.RankOne.plane 2 ⋯ 0))
+TorsionRealization.least_odd_torsion_parameter : IsLeast {r | ∃ p X x o m x_1, Odd m ∧ x_1 ≠ 0 ∧ m • x_1 = 0} 12
+TorsionRealization.TwelveTernary.realize :
+  ∃ p X x o,
+    p 0 = 1 ∧
+      p 1 = 12 ∧
+        p 2 = 90 ∧
+          p 3 = 580 ∧
+            (∀ (n : ℕ), p (n + 4) = p (n + 2) + 12 * p (n + 3)) ∧
+              Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 3) ∧
+                Nonempty
+                  (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o)
+                    (TorsionRealization.RankOne.plane 3 ⋯ 0))
+TorsionRealization.binary_split_iff (r : ℕ) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+
+            ZMod 2 × ZMod 2)) ↔
+    8 ≤ r ∧ Even r
+TorsionRealization.binary_cyclic_iff (r : ℕ) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+ ZMod 4)) ↔
+    0 < r ∧ 8 ∣ r
+TorsionRealization.binary_torsion_iff (r : ℕ) : (∃ p X x o x_1, x_1 ≠ 0 ∧ 2 • x_1 = 0) ↔ 8 ≤ r ∧ Even r
+TorsionRealization.Checks.all_four_actual {r : ℕ} (k : 16 ≤ r) (h : 8 ∣ r) :
+  ∃ p,
+    ∀ (j : ZMod 4),
+      ∃ X x o,
+        Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+          TorsionRealization.RankOne.HasResidue (TorsionRealization.ordinaryMarked o) j
+TorsionRealization.binary_same_ranks.{u_1} {r : ℕ} (hr : 16 ≤ r) (hd : 8 ∣ r) :
+  ∃ p,
+    ∀ {G : Type u_1} [inst : AddCommGroup G] (Y : TorsionRealization.Marked G) (a : ↥Y.H ≃+ ZMod 2),
+      ∃ X x o,
+        Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+          Nonempty (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) Y)
+TorsionRealization.small_groups_iff.{u_1, u_3} {G : Type u_1} {T : Type u_3} [AddCommGroup G] [AddCommGroup T] {r : ℕ}
+  (hr : 0 < r) (bound : r ≤ 12) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ T) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+ G)) ↔
+    Subsingleton T ∧ Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 2 × ZMod 2) ∨
+        r = 8 ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 4) ∨
+          r = 12 ∧ Nonempty (T ≃+ ZMod 3) ∧ Nonempty (G ≃+ ZMod 3 × ZMod 3)
+TorsionRealization.small_marked_iff.{u_1} {G : Type u_1} [AddCommGroup G] {r : ℕ} (hr : 0 < r) (bound : r ≤ 12)
+  (Y : TorsionRealization.Marked G) :
+  (∃ p X x o, Nonempty (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) Y)) ↔
+    Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 0) Y) ∨
+        r = 8 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.squareCyclic 2 ⋯) Y) ∨
+          r = 12 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 1) Y) ∨
+            r = 12 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 3 ⋯ 0) Y)
+TorsionRealization.twelve_planes_distinct :
+  ¬Nonempty
+      (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 0) (TorsionRealization.RankOne.plane 2 ⋯ 1))
+TorsionRealization.TwelveBinary.first_plane :
+  ∃ X x o,
+    Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+      Nonempty
+        (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.RankOne.plane 2 ⋯ 0))
+TorsionRealization.TwelveBinary.second_plane :
+  ∃ X x o,
+    Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+      Nonempty
+        (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.RankOne.plane 2 ⋯ 1))
+TorsionRealization.Checks.twelve_actual.{u_1} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (o : Differential.Ordinary 12 p X) (e : TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 3) :
+  Nonempty (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.hyperbolic (ZMod 3)))
+TorsionRealization.Paper.displayed_modulus {I : Type} {A : I → Type} [(i : I) → AddCommGroup (A i)] {E : Type}
+  [AddCommGroup E] [Finite E] [Finite I] [∀ (i : I), Finite (A i)] (Y : (i : I) → TorsionRealization.Marked (A i))
+  {d h N k : ℕ} (hN : N = AddMonoid.exponent ((i : I) → ↥(Y i).H)) (hh : h = Nat.card (((i : I) → ↥(Y i).H) × E))
+  (hk : 0 < k) (dim : Nat.card ↥(AddSubgroup.torsionBy (((i : I) → ↥(Y i).H) × E) 2) = 2 ^ (2 * k))
+  (mass : N ^ 2 ∣ Nat.card E) (hd : 8 ≤ d) (dv : N ∣ d) :
+  ∃ B,
+    ∀ (r : ℕ),
+      B ≤ r →
+        (6 * h).lcm ((12 * d ^ 2).lcm (2 * d * N ^ 2)) ∣ r →
+          ∃ P V x x_1 S pin D p,
+            (∀ (i j : I),
+                (∀ (q : P), q ≠ pin → (D j).family q = (D i).family q) ∧
+                  (∃ σ,
+                      (∀ v ∉ S.star pin, σ v = v) ∧
+                        (D j).family pin = TorsionRealization.rename (⇑σ) ((D i).family pin)) ∧
+                    (D j).extra = (D i).extra ∧ (D i).C.transpose * (D i).C = (D j).C.transpose * (D j).C) ∧
+              ∀ (i : I), TorsionRealization.Direct.direct p (D i) (Y i)
+TorsionRealization.Round.Tour.hamilton {n : ℕ} [NeZero n] (j : ZMod n) (hn : Odd n) (hs : 3 ≤ n) :
+  TorsionRealization.Round.Tour.Hamilton (j + j) (j + 1 + (j + 1))
+TorsionRealization.Round.Tour.consecutive {n : ℕ} [NeZero n] (j : ZMod n) (hn : Odd n) (hs : 3 ≤ n) :
+  TorsionRealization.Round.Tour.Hamilton j (j + 1)
+TorsionRealization.Round.Tour.reserved {n : ℕ} [NeZero n] {A H : Type} [AddCommGroup A] [AddCommGroup H] {t : ℕ}
+  {π : A →+ H} (s : TorsionRealization.Round.Switch π t) (b : TorsionRealization.Round.Batches n t A)
+  (a : TorsionRealization.Round.NZ A) (hn : Odd n) :
+  ∃ j,
+    TorsionRealization.Round.Tour.Hamilton j (j + 1) ∧
+      ∀ (k : ZMod n), k = j ∨ k = j + 1 → b.read s.perm k = ↑a ∧ b.base k = ↑a
+TorsionRealization.Binary.four_one_star :
+  ∃ B,
+    ∀ (r : ℕ),
+      B ≤ r →
+        768 ∣ r →
+          ∃ P V x x_1 S pin D p,
+            (∀ (j : ZMod 4),
+                TorsionRealization.OnRanks p (D j) ∧
+                  TorsionRealization.RankOne.HasResidue (TorsionRealization.gramMarked (D j).C ⋯) j) ∧
+              ∀ (i j : ZMod 4),
+                i ≠ j →
+                  TorsionRealization.OneStar pin (D i) (D j) ∧
+                    (D i).C.transpose * (D i).C = (D j).C.transpose * (D j).C ∧
+                      (D i).family pin ≠ (D j).family pin ∧
+                        ∀ (f : (D i).Top ≃ (D j).Top) (g : V ≃ V), ∃ a b, (D j).C (f a) (g b) ≠ (D i).C a b
+TorsionRealization.TwelveBinary.second_plane_exact :
+  (TorsionRealization.TwelveBinary.ranks 0 = 1 ∧
+      TorsionRealization.TwelveBinary.ranks 1 = 12 ∧
+        TorsionRealization.TwelveBinary.ranks 2 = 90 ∧ TorsionRealization.TwelveBinary.ranks 3 = 600) ∧
+    ∃ L X x o a b c e,
+      (∀ (i : TorsionRealization.Graph.Line TorsionRealization.TwelveBinary.Point)
+          (j : TorsionRealization.TwelveBinary.Point),
+          TorsionRealization.upZ o 1 (b i) (a j) = (TorsionRealization.Graph.stars ⋯ ⋯).D i j) ∧
+        (∀ (i : L.Top) (j : TorsionRealization.Graph.Line TorsionRealization.TwelveBinary.Point),
+            TorsionRealization.upZ o 2 (c i) (b j) = L.C i j) ∧
+          (∀ (p q : TorsionRealization.TwelveBinary.Point),
+              TorsionRealization.Prefix.labels e (b (TorsionRealization.Graph.edge p q)) =
+                if TorsionRealization.TwelveBinary.active p q = true then 1 else 0) ∧
+            (∀ (p : TorsionRealization.TwelveBinary.Point),
+                TorsionRealization.Prefix.labels e (b (TorsionRealization.Graph.tip p)) = 0) ∧
+              (∀ (p : TorsionRealization.TwelveBinary.Point), TorsionRealization.TwelveBinary.Schedule p (L.family p)) ∧
+                (∀ (p : TorsionRealization.TwelveBinary.Point)
+                    (q : Finset (TorsionRealization.Graph.Line TorsionRealization.TwelveBinary.Point)),
+                    q ∈ TorsionRealization.TwelveBinary.quartets p ↔
+                      q.card = 4 ∧
+                        ∃ k,
+                          ∀ (i : TorsionRealization.Graph.Line TorsionRealization.TwelveBinary.Point),
+                            i ∈ q ↔
+                              i ∈ TorsionRealization.TwelveBinary.plan.S p ∧ TorsionRealization.upZ o 2 k (b i) = 1) ∧
+                  (∀ (p q : TorsionRealization.TwelveBinary.Point),
+                      TorsionRealization.TwelveBinary.active p q = true →
+                        TorsionRealization.reps (L.family p) (TorsionRealization.Graph.edge p q) =
+                            TorsionRealization.TwelveBinary.occurrences p q ∧
+                          L.extra (TorsionRealization.Graph.edge p q) = 0) ∧
+                    (∀ (p : TorsionRealization.TwelveBinary.Point),
+                        ∀ i ∈ TorsionRealization.Graph.fan p,
+                          i ∉ TorsionRealization.TwelveBinary.plan.S p →
+                            TorsionRealization.reps (L.family p) i ≤ 6 ∧ 0 < L.extra i) ∧
+                      TorsionRealization.Prefix.binaryWeight e = 54 ∧
+                        Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+                          Nonempty
+                            (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o)
+                              (TorsionRealization.RankOne.plane 2 ⋯ 1))
+TorsionRealization.Design.Cover.paper_x (d : ℕ) (hd : 3 ≤ d) :
+  ∃ N, 0 < N ∧ ∀ (x : ℕ), N ≤ x → 2 * d * (d - 1) ∣ x → TorsionRealization.Design.Cover.Requested d x
+TorsionRealization.Design.Cover.paper_u (d : ℕ) (hd : 8 ≤ d) :
+  ∃ U,
+    ∀ (u : ℕ),
+      U ≤ u →
+        6 * d ∣ u → 3 * ((d - 1) * u / 3) = (d - 1) * u ∧ TorsionRealization.Design.Cover.Requested d ((d - 1) * u / 3)
+TorsionRealization.Design.Cover.nonvacuous (d N : ℕ) (hd : 8 ≤ d) (hN : 0 < N) (M : ℕ) :
+  ∃ u, M < u ∧ 6 * d ∣ u ∧ N ^ 2 ∣ u ∧ TorsionRealization.Design.Cover.Requested d ((d - 1) * u / 3)
+TorsionRealization.Round.generator_budget {A : Type} [AddCommGroup A] [Fintype A] (J : AddSubgroup A) :
+  ∃ s, 0 ∉ s ∧ AddSubgroup.closure ↑s = J ∧ 2 ^ s.card ≤ Nat.card ↥J ∧ s.card ≤ Nat.log 2 (Fintype.card A)

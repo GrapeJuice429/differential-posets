@@ -1,0 +1,13 @@
+Combined imports 429 local modules and 139 direct external modules
+Combined external trusted base 4913 modules, trust level 0
+Combined raw=11194 safeUnique=11164 unsafe=0 partial=19 duplicateRows=11 externalDuplicateRows=0 distinctProofCopies=0 extraConstNames=2901
+Combined theorem 8571
+Combined definition 2310
+Combined opaque 0
+Combined inductive 92
+Combined constructor 99
+Combined recursor 92
+Combined quotient 0
+Combined axiom 0
+Combined kernel-checked=11164 redundantProofsChecked=11 reachableAxioms=#[propext, Quot.sound, Classical.choice] visited=71549
+PASS Combined

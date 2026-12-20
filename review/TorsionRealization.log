@@ -1,0 +1,13 @@
+TorsionRealization imports 301 local modules and 73 direct external modules
+TorsionRealization external trusted base 4296 modules, trust level 0
+TorsionRealization raw=7677 safeUnique=7663 unsafe=0 partial=6 duplicateRows=8 externalDuplicateRows=0 distinctProofCopies=0 extraConstNames=1846
+TorsionRealization theorem 5734
+TorsionRealization definition 1693
+TorsionRealization opaque 0
+TorsionRealization inductive 77
+TorsionRealization constructor 82
+TorsionRealization recursor 77
+TorsionRealization quotient 0
+TorsionRealization axiom 0
+TorsionRealization kernel-checked=7663 redundantProofsChecked=8 reachableAxioms=#[propext, Quot.sound, Classical.choice] visited=47599
+PASS TorsionRealization

@@ -1,0 +1,3 @@
+Both tours verified for 4095 centers over every even size from 4 to 128.
+Checked 66 explicit residual graphs by deleting the prescribed pairs.
+Checked 11520 modular dimensions by direct branching, including 2766 zero reductions, 4300 with degree above rank.

@@ -1,0 +1,13 @@
+CriticalGroups imports 134 local modules and 89 direct external modules
+CriticalGroups external trusted base 4909 modules, trust level 0
+CriticalGroups raw=3730 safeUnique=3714 unsafe=0 partial=13 duplicateRows=3 externalDuplicateRows=0 distinctProofCopies=0 extraConstNames=1094
+CriticalGroups theorem 3004
+CriticalGroups definition 654
+CriticalGroups opaque 0
+CriticalGroups inductive 18
+CriticalGroups constructor 20
+CriticalGroups recursor 18
+CriticalGroups quotient 0
+CriticalGroups axiom 0
+CriticalGroups kernel-checked=3714 redundantProofsChecked=3 reachableAxioms=#[propext, Quot.sound, Classical.choice] visited=61371
+PASS CriticalGroups
