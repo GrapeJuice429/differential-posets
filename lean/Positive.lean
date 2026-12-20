@@ -28,7 +28,7 @@ private lemma cross_succ {r : ℕ} (hr : 0 < r) (n : ℕ) :
 private lemma cross_sum {r : ℕ} (hr : 0 < r) (n : ℕ) :
     crossTerm r n = r * ∑ i ∈ range (n+1), kern r i := by
   induction n with
-  | zero => simp [crossTerm, kern, weight_zero, weight_one, Nat.factorial]
+  | zero => simp [crossTerm, kern, weight_zero, weight_one]
   | succ n ih => rw [cross_succ hr, ih, sum_range_succ _ (n+1), mul_add]
 
 private lemma square_step {r : ℕ} (hr : 0 < r) (n : ℕ) :

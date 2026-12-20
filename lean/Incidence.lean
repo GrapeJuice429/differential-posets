@@ -74,7 +74,8 @@ def pair (p : ℕ → ℕ) (n : ℕ) : Vectors p →ₗ[ℚ] Vectors p →ₗ[�
 
 lemma norm_ones (p : ℕ → ℕ) (n : ℕ) :
     pair p n (ones p n) (ones p n) = (p n : ℚ) := by
-  simp [pair, ones]
+  change (∑ i, ones p n n i * ones p n n i) = (p n : ℚ)
+  simp [ones]
 
 private lemma adjoint (A : Matrices p) (n : ℕ) (x y : Vectors p) :
     pair p (n+1) (up A x) y = pair p n x (down A y) := by

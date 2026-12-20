@@ -8,13 +8,34 @@ On 19 December 2026 three fresh AI reviewers were asked to look for counterexamp
 * **Critical groups, §§1, 5, 6 and 8.** The definition now specifies the domain of multiplication. The boundary formula now determines the exact first Smith entry by working modulo each prime power. The paper gives credit for the previously displayed lower matrix and the corrected conjecture. The proof for at least three colors includes the integral basis construction. A calculator printing failure on very large computed integers was fixed and tested without changing Python’s global settings.
 * **Torsion realization, exceptional points.** The proof specifies the disjoint cyclic matchings explicitly. The citations identify Chen’s previously known binary families and annihilator argument. The general proof still invokes the dense graph decomposition theorem for sufficiently large orders.
 
-## What is formally checked
+## Independent Lean review
 
-Follow [the main instructions](README.md#check-the-formal-proofs). Lean proves the rank-gap limit and both answers to Question 15 from the order-theoretic hypotheses. A clean build reproduced the axiom report for 25 selected theorems. Kernel replay checked 1,106 local declarations from 23 project modules. The replay omits five generated execution helpers and assumes the external dependencies. The [audit](lean/Audit.lean) and [replay code](lean/ReplayProofs.lean) state exactly what was checked.
+The [formalization guide](FORMALIZATION.md) gives the paper-to-theorem correspondence. Fresh AI reviewers compared the Lean statements with the manuscripts, tried to disprove them, built isolated copies of the sources, traversed their dependencies and replayed their declarations with the Lean kernel. The reviews used cached external libraries. Their independent harnesses checked the exit codes and diagnostics. These counts overlap because the torsion proof uses 27 modules also used by another paper.
 
-The companion manuscripts and the additional written results identified in the README rely on mathematical proofs. The tests below can expose errors in those proofs or implementations. Finite tests alone cannot settle their universal claims.
+| Scope | Isolated verification |
+| --- | --- |
+| Critical groups | All 134 modules, with 3,714 distinct logical declarations including 3,004 theorems. The reviewer compared all six numbered results, the worked examples and equations (1)–(4) with the manuscript. |
+| Tower argument of §9 alone | Replayed the 393 required project declarations, including 321 theorems from 28 modules, with the prior classification and the Young branching results excluded. The [dependency notes](FORMALIZATION.md#two-proofs-of-the-tower-result) explain the shared ingredients. |
+| Torsion realization | All 274 modules plus their 27 shared dependencies, with 7,663 distinct logical declarations including 5,734 theorems. The reviewer checked all sixteen numbered results, the actual cover matrices and pairings, the exact eventual modulus, the finite witnesses, and the upper bounds against arbitrary ordinary orders. |
 
-## Additional checks from the reviewers
+The isolated checks found only `propext`, `Classical.choice` and `Quot.sound`. The [combined replay](lean/replay.log) also covers the rank paper. During testing we found that some generated equation lemmas could collide across import branches and that a Lean panic could leave the process with a success code. The shared equations and reductions were made explicit. The [replay](lean/ReplayProofs.lean) now checks that every repeated declaration is a theorem with identical universe parameters, type and proof. It replays the repeated occurrences under fresh names and rejects different declarations whose private names collapse to the same name. The [driver](verify.py) checks both output streams for Lean diagnostics as well as checking the exit status, signatures and reference output.
+
+The mathematical review distinguished the prime-local lifting step in the critical-groups paper from the subsequent gap comparison. The latter uses splitting at the relevant primes. The revised manuscript states the integral hypothesis explicitly. [A formal counterexample](lean/CritOnePrime.lean) shows the need for care at a single prime. The critical-groups abstract also makes the nonempty word hypotheses explicit. In the torsion paper the cycle construction now specifies at least four core points, which the [reserved matchings](lean/BlocksTour.lean) guarantee. The formal torsion construction goes beyond a single arithmetic progression of unknown step by [proving the required graph cases](DESIGNS.md) with the paper's stated modulus. Independent test files also specialized the torsion construction to both signs of the order-four cyclic pairing, derived exact zero-or-one pair counts on a labeled graph and checked the modular dimension formula without natural subtraction. These were AI reviews of the proof terms and mathematical statements.
+
+## Numerical checks from the Lean review
+
+Run `.venv/bin/python verify.py --review` with [python-flint installed](README.md#reproduce-the-finite-calculations), or include them with `--all`. The counts are for one run. The different programs can exercise overlapping examples.
+
+| Script | Independent calculation |
+| --- | --- |
+| [audit_remainders.py](critical/audit_remainders.py) | Checked 2,235 Smith and order cases, 13,410 modular cases and 126 weighted specializations. Cases include overlong legal walks, zero polynomials modulo a prime, the exceptional unit count and the two groups of order 32. |
+| [audit_modulus.py](checks/audit_modulus.py) | Tested 54,932 modulus and sign cases, matching shifts, mixed-order allocations, 199,998 group sizes for the unpaired bounds and 99,997 binary parameters. |
+| [audit_six.py](checks/audit_six.py) | Checked 2,080,134 explicit block pairs on 166,020 active vertices across 33 cases, before the residual clique designs. |
+| [audit_families.py](checks/audit_families.py) | Independently rebuilt 15 examples at parameters 8, 12, 16 and 64 with the Python standard library. Checked the incidence equations, residual relations, both torsion groups and witness data. |
+| [audit_reduction.py](checks/audit_reduction.py) | Compared the forest reduction with direct Smith forms for 682 tests, 215 of them with no retained generators. Also tested small binary and ternary examples. |
+| [audit_spread.py](checks/audit_spread.py) | Verified all five rows at parameter 64 with common stars, actual slot swaps and both Smith forms. |
+
+## Earlier checks from the manuscript reviews
 
 The following scripts supplement the regular suite in `verify.py`. Run them from the repository root with assertions enabled. The counts below refer to the included scripts. A separate reviewer also applied the individual letters directly on all 66,194 boundary words.
 
@@ -26,7 +47,7 @@ The following scripts supplement the regular suite in `verify.py`. Run them from
 | [audit_words.py](critical/audit_words.py) | Builds down maps by deleting boxes. Checks 650 full Smith forms, 8,450 modular nullities, 180 comparisons for matched weights and 111 upper/lower matrix pairs. Enumerates all 66,194 balanced words for $2\le n=k\le9$ and checks the gcd on all 2,813 distinct normal forms. Tests decimal output past 4,300 digits. |
 | [audit_core.py](checks/audit_core.py) | Checks the midpoint rule and local relations for ten groups, including $C_2^4$, $C_3^3$ and $C_6^2$. |
 | [audit_ordinary.py](checks/audit_ordinary.py) | Uses a projective plane of order seven with 126 core points. Checks eight choices on ranks of sizes 1, 128, 8,384 and 401,826. For $T=C_4$ it obtains both $G=C_2\oplus C_8$ and $G=C_4^2$. |
-| [audit_exceptional.py](checks/audit_exceptional.py) | Checks deleted edges, degrees, divisibility and cyclic matchings at block sizes 8, 9, 10, 11, 12, 15 and 16, plus edge supply at exponents two through six. The asymptotic clique decompositions are supplied by the cited theorem. |
+| [audit_exceptional.py](checks/audit_exceptional.py) | Checks deleted edges, degrees, divisibility and cyclic matchings at block sizes 8, 9, 10, 11, 12, 15 and 16, plus edge supply at exponents two through six. The script stops before the asymptotic clique decompositions, which are proved in the Lean library. |
 | [audit_profiles.py](checks/audit_profiles.py) | Enumerates necessary local profiles at parameters 11 and 12 and checks the mixed-line bounds in (15). These are local constraints. The script does not enumerate every poset. |
 
 ### Running the supplementary checks

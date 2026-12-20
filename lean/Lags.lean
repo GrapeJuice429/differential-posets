@@ -53,8 +53,8 @@ theorem kernel_lag_three_bound {n : ℕ} (hn : 1 ≤ n) : 7/15 ≤ K (n+3) - K n
   | h n ih =>
     match n with
     | 0 => omega
-    | 1 => norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial]
-    | 2 => norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial]
+    | 1 => norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial_succ]
+    | 2 => norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial_succ]
     | m+3 =>
       have hm := ih (m+1) (by omega) (by omega)
       linarith only [hm, kernel_lag_three_growth (m+1)]
@@ -120,10 +120,10 @@ theorem lag_three_estimate (q : ℕ → ℚ) (hq : ∀ i, 0 ≤ q i) (n : ℕ) :
     exact mul_le_mul_of_nonneg_right (kernel_lag_three_bound (by omega)) (hq _)
   have hpre : (∑ i ∈ range 3, K i * q (n+3-i)) = q (n+3) + q (n+1) := by
     rw [sum_range_succ, sum_range_succ, sum_range_succ]
-    norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial]
+    norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial_succ]
     rw [show n+3-2 = n+1 by omega]
-  have hzero : K 0 = 1 := by norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial]
-  have hthree : K 3 = 2/3 := by norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial]
+  have hzero : K 0 = 1 := by norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial_succ]
+  have hthree : K 3 = 2/3 := by norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial_succ]
   rw [diff_conv_left, conv_split, hpre, sum_range_succ' _ n, conv, sum_range_succ' _ n]
   simp only [Nat.sub_zero, hzero, hthree]
   linarith only [hsum]
@@ -173,7 +173,7 @@ theorem strict_gap_two (n : ℕ) :
     have hpos : 0 < ∑ i ∈ range (n+1), K i := by
       rw [sum_range_succ']
       have h' : 0 ≤ ∑ i ∈ range n, K (i+1) := sum_nonneg fun i _ => unit_diff_nonneg _
-      have hz : K 0 = 1 := by norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial]
+      have hz : K 0 = 1 := by norm_num [diff_zero, diff_succ, kern, weight_zero, weight_one, weight_step, Nat.factorial_succ]
       linarith
     apply lt_of_mul_lt_mul_left _ (show (0:ℚ) ≤ (↑(n+1:ℕ):ℚ)+2 by positivity)
     linarith only [unit_diff_step (n+1), hpos]

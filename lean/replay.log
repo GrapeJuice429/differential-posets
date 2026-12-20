@@ -1,2 +1,9 @@
-Omitted 5 compiler-generated executable recursion helpers.
-Kernel replay passed for 1106 declarations from 23 project modules.
+Checked all 431 proof modules from the three paper roots.
+Replayed the tower classification separately with only its 393 local declarations.
+Verified dependencies of the class-function descent and the exact design modulus.
+Verified 165 audited names as local theorems.
+Matched and separately replayed 11 repeated theorem declarations.
+Excluded 19 unused compiler recursion helpers with logical counterparts.
+Checked the transitive dependencies of all local declarations (71579 names total).
+Axiom closure: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 11200 declarations, including 8602 theorems.

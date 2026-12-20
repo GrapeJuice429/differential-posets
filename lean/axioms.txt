@@ -1,47 +1,5 @@
-Differential.Ordinary.gap_floor.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
-  (P : Differential.Ordinary r p X) (n : ℕ) : p n + (n + 1) / 2 ≤ p (n + 1)
-Differential.Ordinary.rank_gap_limit.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
-  (P : Differential.Ordinary r p X) (b n : ℕ) : 2 * b + 1 ≤ n → p n + b < p (n + 1)
-Differential.Ordinary.difference_bound.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
-  (P : Differential.Ordinary r p X) {k : ℕ} (hk : k ≤ r) (n : ℕ) :
-  ↑(n / 2) ≤ Differential.iterDiff k (fun i => ↑(p i)) n
-Differential.Ordinary.positive_rth.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
-  (P : Differential.Ordinary r p X) {n : ℕ} (hn : 2 ≤ n) : 0 < Differential.iterDiff r (fun i => ↑(p i)) n
-Differential.Ordinary.difference_power.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
-  (P : Differential.Ordinary r p X) {k n t : ℕ} (hk : k ≤ r) (hn : 5 * (t + r) ^ 2 ≤ r * n) :
-  5 ^ t ≤ Differential.iterDiff k (fun i => ↑(p i)) n
-Differential.counterexample_one :
-  ∃ p,
-    Differential.Realized 1 p ∧
-      ∀ (j : ℕ), 112 ^ j ≤ p (12 * j) ∧ Differential.iterDiff 2 (fun n => ↑(p n)) (12 * j + 12) = -↑(p (12 * j))
-Differential.infinitely_many_drops :
-  ∃ p, Differential.Realized 1 p ∧ ∀ (N : ℕ), ∃ n, N ≤ n ∧ 2 * p (n + 1) > p (n + 2) + p n
-Differential.counterexample_two :
-  ∃ p,
-    Differential.Realized 2 p ∧
-      ∀ (j : ℕ), 201 ^ j ≤ p (7 * j) ∧ Differential.iterDiff 3 (fun n => ↑(p n)) (7 * j + 7) ≤ -↑(p (7 * j))
-Differential.all_higher_orders_one :
-  ∃ p,
-    Differential.Realized 1 p ∧
-      ∀ (q : ℚ),
-        1 < q →
-          q ^ 12 < 112 →
-            ∀ (k : ℕ),
-              2 ≤ k →
-                ∀ (B : ℚ) (N : ℕ),
-                  (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
-                    ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
-Differential.all_higher_orders_two :
-  ∃ p,
-    Differential.Realized 2 p ∧
-      ∀ (q : ℚ),
-        1 < q →
-          q ^ 7 < 201 →
-            ∀ (k : ℕ),
-              3 ≤ k →
-                ∀ (B : ℚ) (N : ℕ),
-                  (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
-                    ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
+Differential.factorization {r : ℕ} {W : Type} [AddCommGroup W] [Module ℚ W] (hr : 0 < r) (S : Differential.System r W) :
+  ∃ q, q 0 = 1 ∧ (∀ (n : ℕ), 0 ≤ q n) ∧ (fun n => ((S.B n) (S.F n)) (S.F n)) = Differential.conv (Differential.kern r) q
 Differential.rank_floor_bound {r : ℕ} {p : ℕ → ℕ} (hr : 0 < r) (hp : p 0 = 1)
   (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
   (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
@@ -104,6 +62,13 @@ Differential.rank_lags {p : ℕ → ℕ} (hp : p 0 = 1) (A : (n : ℕ) → Fin (
       ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 1 else 0)
   {d : ℕ} (hd : 2 ≤ d) (hne : d ≠ 3) (n : ℕ) :
   Differential.lag d (Differential.diff fun m => ↑(p m)) n ≤ Differential.diff (fun m => ↑(p m)) n
+Differential.rank_gap_lags {p : ℕ → ℕ} (hp : p 0 = 1) (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
+  (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
+  (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 1 else 0)
+  (hS :
+    ∀ (n : ℕ) (i j : Fin (p (n + 1))),
+      ∑ w, A (n + 1) w i * A (n + 1) w j = ∑ v, A n i v * A n j v + if i = j then 1 else 0)
+  {d : ℕ} (hd : 2 ≤ d) (hne : d ≠ 3) (n : ℕ) : p (n + 1) + p (n + d) ≤ p (n + d + 1) + p n
 Differential.rank_lag_three_estimate {p : ℕ → ℕ} (hp : p 0 = 1) (A : (n : ℕ) → Fin (p (n + 1)) → Fin (p n) → ℚ)
   (h01 : ∀ (n : ℕ) (i : Fin (p (n + 1))) (j : Fin (p n)), A n i j = 0 ∨ A n i j = 1)
   (h0 : ∀ (i j : Fin (p 0)), ∑ w, A 0 w i * A 0 w j = if i = j then 1 else 0)
@@ -167,6 +132,50 @@ Differential.oscillation_2 :
                         ∀ (B : ℚ) (N : ℕ),
                           (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
                             ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
+Differential.Ordinary.gap_floor.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) (n : ℕ) : p n + (n + 1) / 2 ≤ p (n + 1)
+Differential.Ordinary.rank_gap_limit.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) (b n : ℕ) : 2 * b + 1 ≤ n → p n + b < p (n + 1)
+Differential.Ordinary.difference_bound.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) {k : ℕ} (hk : k ≤ r) (n : ℕ) :
+  ↑(n / 2) ≤ Differential.iterDiff k (fun i => ↑(p i)) n
+Differential.Ordinary.positive_rth.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) {n : ℕ} (hn : 2 ≤ n) : 0 < Differential.iterDiff r (fun i => ↑(p i)) n
+Differential.Ordinary.difference_power.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (P : Differential.Ordinary r p X) {k n t : ℕ} (hk : k ≤ r) (hn : 5 * (t + r) ^ 2 ≤ r * n) :
+  5 ^ t ≤ Differential.iterDiff k (fun i => ↑(p i)) n
+Differential.counterexample_one :
+  ∃ p,
+    Differential.Realized 1 p ∧
+      ∀ (j : ℕ), 112 ^ j ≤ p (12 * j) ∧ Differential.iterDiff 2 (fun n => ↑(p n)) (12 * j + 12) = -↑(p (12 * j))
+Differential.infinitely_many_drops :
+  ∃ p, Differential.Realized 1 p ∧ ∀ (N : ℕ), ∃ n, N ≤ n ∧ 2 * p (n + 1) > p (n + 2) + p n
+Differential.counterexample_two :
+  ∃ p,
+    Differential.Realized 2 p ∧
+      ∀ (j : ℕ), 201 ^ j ≤ p (7 * j) ∧ Differential.iterDiff 3 (fun n => ↑(p n)) (7 * j + 7) ≤ -↑(p (7 * j))
+Differential.all_higher_orders_one :
+  ∃ p,
+    Differential.Realized 1 p ∧
+      ∀ (q : ℚ),
+        1 < q →
+          q ^ 12 < 112 →
+            ∀ (k : ℕ),
+              2 ≤ k →
+                ∀ (B : ℚ) (N : ℕ),
+                  (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
+                    ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
+Differential.all_higher_orders_two :
+  ∃ p,
+    Differential.Realized 2 p ∧
+      ∀ (q : ℚ),
+        1 < q →
+          q ^ 7 < 201 →
+            ∀ (k : ℕ),
+              3 ≤ k →
+                ∀ (B : ℚ) (N : ℕ),
+                  (∃ i, N ≤ i ∧ B * q ^ i < Differential.iterDiff k (fun n => ↑(p n)) i) ∧
+                    ∃ i, N ≤ i ∧ Differential.iterDiff k (fun n => ↑(p n)) i < -(B * q ^ i)
 'Differential.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Differential.rank_floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Differential.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -192,3 +201,987 @@ Differential.oscillation_2 :
 'Differential.counterexample_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Differential.all_higher_orders_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Differential.all_higher_orders_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Critical.Standard.faithful {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  ∃ d ρ,
+    ↑d = Polynomial.eval (↑(Fintype.card H) * ↑n) (w.poly (Fintype.card H)) ∧
+      Function.Injective ⇑ρ ∧
+        ∀ (g : Critical.Wreath H n), Critical.Virtual.character (Critical.Standard.V H w) g = (↑(ρ g)).trace
+Critical.Standard.dimension_eq {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Critical.Virtual.dimension (Critical.Standard.V H w) =
+    Polynomial.eval (↑(Fintype.card H) * ↑n) (w.poly (Fintype.card H))
+Critical.Standard.critical_group {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Nonempty
+    ((Critical.Standard.V H w).K ≃ₗ[ℤ]
+      Critical.criticalBlocks (Critical.Young.ranks (Nat.card (ConjClasses H))) (Fintype.card H) n
+        (w.poly (Fintype.card H)))
+Critical.Paper.eq1 (H : Type) [Group H] [Fintype H] {n : ℕ} (w : Critical.WordSum n) :
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have r := Fintype.card H;
+  have A := ↑r * ↑n;
+  have h := w.poly r - Polynomial.C (Polynomial.eval A (w.poly r));
+  Nonempty
+    ((Critical.Standard.V H w).K ≃ₗ[ℤ]
+      Critical.Block (Critical.Paper.paperP p r n 1 /ₘ (Polynomial.X - Polynomial.C A))
+          (h /ₘ (Polynomial.X - Polynomial.C A)) ×
+        ((i : Fin (Critical.maxGap p n - 1)) → Critical.Block (Critical.Paper.paperP p r n (↑i + 2)) h))
+Critical.Standard.full_cokernel {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Nonempty (Critical.Coker (Critical.Standard.V H w).laplacian ≃ₗ[ℤ] ℤ × (Critical.Standard.V H w).K)
+Critical.Standard.critical_is_torsion {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Nonempty
+    ((Critical.Standard.V H w).K ≃ₗ[ℤ] ↥(Submodule.torsion ℤ (Critical.Coker (Critical.Standard.V H w).laplacian)))
+Critical.Standard.order_formula {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Fintype.card H ^ n * n.factorial * Nat.card (Critical.Standard.V H w).K =
+    ∏ j ∈ Finset.range n,
+      (Polynomial.eval (↑(Fintype.card H) * ↑n) (w.poly (Fintype.card H)) -
+            Polynomial.eval (↑(Fintype.card H) * ↑j) (w.poly (Fintype.card H))).natAbs ^
+        Critical.gap (Critical.Young.ranks (Nat.card (ConjClasses H))) (n - j)
+Critical.Standard.depends_only {n : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) (B : Type) [Group B]
+  [Fintype B] (hr : Fintype.card H = Fintype.card B) (hc : Nat.card (ConjClasses H) = Nat.card (ConjClasses B)) :
+  Nonempty ((Critical.Standard.V H w).K ≃ₗ[ℤ] (Critical.Standard.V B w).K)
+Critical.DualTower.restricted_larger {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r n : ℕ} (T : Critical.DualTower i r) (w : Critical.WordSum n)
+  (hg : 1 < Fintype.card (G n)) : Nat.card (T.V w).K < Nat.card (T.V w).restrictedK
+Critical.Local.lift_at_prime (p : Ideal ℤ) [p.IsPrime] {A B : Type} [AddCommGroup A] [AddCommGroup B]
+  [Module (Localization.AtPrime p) A] [Module (Localization.AtPrime p) B] [Module.Free (Localization.AtPrime p) B]
+  [Module.Finite (Localization.AtPrime p) B] {U : A →ₗ[Localization.AtPrime p] B} {D : B →ₗ[Localization.AtPrime p] A}
+  {k : ℕ} {P : Fin k → Polynomial (Localization.AtPrime p)} (H : Critical.Local.Decomposes (D ∘ₗ U) P)
+  (hc : ∀ (i j : Fin k), i ≤ j → P j ∣ P i) (hu : ∃ L, L ∘ₗ U = LinearMap.id) (hd : Function.Surjective ⇑D) :
+  Critical.Local.Decomposes (U ∘ₗ D)
+    (Critical.Local.lifted (Module.finrank (Localization.AtPrime p) B - Module.finrank (Localization.AtPrime p) A) P)
+Critical.Local.lifted_chain {R : Type} [CommRing R] {b : ℕ} (g : ℕ) (P : Fin b → Polynomial R)
+  (h : ∀ (i j : Fin b), i ≤ j → P j ∣ P i) (i j : Fin (b + (g - b))) :
+  i ≤ j → Critical.Local.lifted g P j ∣ Critical.Local.lifted g P i
+Critical.System.cyclic_prime {r : ℕ} {M : ℕ → Type} [(n : ℕ) → AddCommGroup (M n)] [∀ (n : ℕ), Module.Free ℤ (M n)]
+  [∀ (n : ℕ), Module.Finite ℤ (M n)] (S : Critical.System M r) (h₀ : Critical.ranks M 0 = 1) {ℓ : ℕ} (hℓ : Nat.Prime ℓ)
+  (n : ℕ) {b : ℕ} (hb : ∀ i ≤ n, Critical.gap (Critical.ranks M) i ≤ b) :
+  ∃ v, Critical.CyclicAt (↑ℓ) (S.W n) (fun i => Critical.levelPoly (Critical.ranks M) r n ↑i) v
+Critical.System.gap_distance {M : ℕ → Type} [(n : ℕ) → AddCommGroup (M n)] [∀ (n : ℕ), Module.Free ℤ (M n)]
+  [∀ (n : ℕ), Module.Finite ℤ (M n)] {r m j : ℕ} (S : Critical.System M r) (h₀ : Critical.ranks M 0 = 1) (hj : 1 ≤ j)
+  (hm : j ≤ m) (hr : 1 < r * j) : Critical.gap (Critical.ranks M) (m - j) ≤ Critical.gap (Critical.ranks M) m
+Critical.OnePrime.at_three : Critical.OnePrime.Fails (Localization.AtPrime Critical.OnePrime.three)
+Critical.Young.ranks_generating_function (c n : ℕ) :
+  (PowerSeries.coeff n) (∏' (k : ℕ), (1 - PowerSeries.X ^ (k + 1))⁻¹ ^ c) = ↑(Critical.Young.ranks c n)
+Critical.Gaetz.standard_wreath_branching (H : Type) [Group H] [Fintype H] : Critical.Gaetz.WreathBranching H
+Critical.Young.bump_greatest {c n : ℕ} {A : Critical.DiagramsAt c n} {B : Critical.DiagramsAt c (n + 1)} {j : Fin c}
+  (h : Critical.Young.Edge (↑A) (↑B) j) (hne : B ≠ Critical.Young.bump A j) :
+  Critical.Young.rowLex (↑B j) (↑(Critical.Young.bump A j) j)
+Critical.Young.bump_lex {c n : ℕ} {A B : Critical.DiagramsAt c n} {j : Fin c}
+  (h : Critical.Young.rowLex (↑A j) (↑B j)) :
+  Critical.Young.rowLex (↑(Critical.Young.bump A j) j) (↑(Critical.Young.bump B j) j)
+Critical.Young.highest_color.{u_1} {c n : ℕ} (R : Type u_1) [Field R] (d : Fin c → ℕ) (j : Fin c) (hj : ↑(d j) ≠ 0)
+  {v : Critical.DiagramsAt c n → R} (hv : v ≠ 0) :
+  ∃ A,
+    v A ≠ 0 ∧
+      (∀ (B : Critical.DiagramsAt c n), v B ≠ 0 → (↑B j).cells.card ≤ (↑A j).cells.card) ∧
+        ((Critical.Young.matrix d n).map ⇑(Int.castRingHom R)).mulVec v (Critical.Young.bump A j) = ↑(d j) * v A ∧
+          ((Critical.Young.matrix d n).map ⇑(Int.castRingHom R)).mulVec v (Critical.Young.bump A j) ≠ 0
+Critical.Walk.eval_first_difference {n m r : ℕ} (p : Critical.Walk n m) (hr : 0 < r) (hp : 0 < p.downs) :
+  Polynomial.eval (↑r) (Critical.Walk.poly r p) - Polynomial.eval 0 (Critical.Walk.poly r p) =
+    ↑r * ↑(Critical.Walk.coefficients r p 1)
+Critical.DualTower.normal_action {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {n r : ℕ} (T : Critical.DualTower i r) (p : Critical.Walk n n) :
+  Critical.Walk.run T.system p =
+    ∑ k ∈ Finset.range (p.downs + 1),
+      ↑(Critical.Walk.coefficients r p k) •
+        if k ≤ n then ((Critical.Virtual.ind (Critical.inclusion i ⋯)) (Critical.Virtual.unit (G (n - k)))).mulBy else 0
+Critical.DualTower.below_bottom {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r n m : ℕ} (T : Critical.DualTower i r) (p : Critical.Walk n n) (hm : m < p.depth) :
+  (Polynomial.aeval (T.system.W m)) (Critical.Walk.poly r p) = 0
+Critical.Virtual.trivial_summand {A : Type} [Group A] [Fintype A] (x : Critical.Virtual A) (a : ℤ) :
+  (x + a • Critical.Virtual.unit A).laplacian = x.laplacian
+Critical.Standard.invariant_factors (H : Type) [Group H] [Fintype H] {n : ℕ} (w : Critical.WordSum n) :
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have r := Fintype.card H;
+  have A := Critical.Reading.matrices p r n (w.poly r);
+  (Finset.image A Finset.univ).card ≤ n + 1 ∧
+    (∀ (i : Critical.Reading.Index p n), (A i).size ≤ n ∧ (A i).matrix.det ≠ 0) ∧
+      ∃ t,
+        Relation.ReflTransGen (fun a b => Critical.Combine.Step b a) (Critical.Reading.flatten A) t ∧
+          Critical.DivChain (t ∘ ⇑(Tuple.sort t)) ∧
+            Nonempty ((Critical.Standard.V H w).K ≃ₗ[ℤ] Critical.Invariants (t ∘ ⇑(Tuple.sort t)))
+Critical.Standard.single_sizes (H : Type) [Group H] [Fintype H] {n : ℕ} (w : Critical.Walk n n) (hw : 0 < w.downs) :
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have r := Fintype.card H;
+  have A := Critical.Reading.matrices p r n ((Critical.WordSum.single w hw).poly r);
+  (A none).size ≤ w.downs - 1 ∧ ∀ (i : Fin (Critical.maxGap p n - 1)), (A (some i)).size ≤ w.downs
+Critical.quadratic_critical {b : ℤ} {p : ℕ → ℕ} {r n : ℕ} {F : Polynomial ℤ} (hp : p 0 = 1)
+  (h : Critical.centered r n F = Critical.quadratic (↑r * ↑n) b) (hab : ↑r * ↑n ≠ b) (hr : 0 < r) :
+  Nonempty
+    (Critical.criticalBlocks p r n F ≃ₗ[ℤ]
+      ZMod (Polynomial.eval b (Critical.shortPoly p r n)).natAbs ×
+        ((i : Fin (Critical.maxGap p n - 1)) →
+          ZMod (Critical.quadraticGcd (↑r * ↑n) b (Critical.levelPoly p r n (↑i + 1))) ×
+            ZMod (Critical.quadraticSecond (↑r * ↑n) b (Critical.levelPoly p r n (↑i + 1)))))
+Critical.Standard.modular_dimension {n ℓ : ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n)
+  [Fact (Nat.Prime ℓ)] :
+  Critical.modDim (Critical.Standard.V H w).K ℓ =
+    Critical.residueSum (Critical.Young.ranks (Nat.card (ConjClasses H))) (Fintype.card H) n
+        (Critical.centered (Fintype.card H) n (w.poly (Fintype.card H))) ℓ -
+      1
+Critical.Paper.exact_nullity {n ℓ : ℕ} [Fact (Nat.Prime ℓ)] (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n) :
+  Critical.modDim (Critical.Standard.V H w).K ℓ + 1 =
+    Critical.residueSum (Critical.Young.ranks (Nat.card (ConjClasses H))) (Fintype.card H) n
+      (Critical.centered (Fintype.card H) n (w.poly (Fintype.card H))) ℓ
+Critical.Paper.zero_reduction {n ℓ : ℕ} [Fact (Nat.Prime ℓ)] (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n)
+  (hz : (Critical.reducePoly ℓ) (Critical.centered (Fintype.card H) n (w.poly (Fintype.card H))) = 0) :
+  Critical.modDim (Critical.Standard.V H w).K ℓ + 1 = Critical.Young.ranks (Nat.card (ConjClasses H)) n
+Critical.Standard.unit_count {n b : ℕ} {s : Fin b → ℕ} (H : Type) [Group H] [Fintype H] (w : Critical.WordSum n)
+  (hs : Critical.Smith (Critical.Standard.V H w).laplacian s) :
+  Critical.unitCount s =
+    Critical.Young.ranks (Nat.card (ConjClasses H)) n -
+      sSup
+        {a |
+          ∃ p,
+            ∃ (x : Fact (Nat.Prime p)),
+              Critical.residueSum (Critical.Young.ranks (Nat.card (ConjClasses H))) (Fintype.card H) n
+                  (Critical.centered (Fintype.card H) n (w.poly (Fintype.card H))) p =
+                a}
+Critical.Standard.relevant_primes (H : Type) [Group H] [Fintype H] {n ℓ : ℕ} (w : Critical.WordSum n)
+  [Fact (Nat.Prime ℓ)] :
+  1 <
+      Critical.residueSum (Critical.Young.ranks (Nat.card (ConjClasses H))) (Fintype.card H) n
+        (Critical.centered (Fintype.card H) n (w.poly (Fintype.card H))) ℓ ↔
+    ℓ ∣ Nat.card (Critical.Standard.V H w).K
+Critical.DualTower.single_units {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r n b : ℕ} {s : Fin b → ℕ} (T : Critical.DualTower i r) (hr : 1 < r)
+  (p : Critical.Walk n n) (hp : 0 < p.downs) (hs : Critical.Smith (T.V (Critical.WordSum.single p hp)).laplacian s) :
+  Critical.unitCount s = Critical.below (Critical.Young.ranks (Nat.card (ConjClasses (G 1)))) n p.downs
+Critical.DualTower.interior_units {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r n b : ℕ} {s : Fin b → ℕ} (T : Critical.DualTower i r) (p : Critical.Walk n n)
+  (hp : 0 < p.downs) (hn : p.downs < n) (hs : Critical.Smith (T.V (Critical.WordSum.single p hp)).laplacian s) :
+  Critical.Young.ranks (Nat.card (ConjClasses (G 1))) (n - p.downs) ≤ Critical.unitCount s
+Critical.DualTower.boundary {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {n b : ℕ} {s : Fin b → ℕ} (T : Critical.DualTower i 1) (hn : 2 ≤ n)
+  (p : Critical.Walk n n) (hp : 0 < p.downs) (hk : p.downs = n)
+  (hs : Critical.Smith (T.V (Critical.WordSum.single p hp)).laplacian s) :
+  ∃ c,
+    c n = 1 ∧
+      Critical.Walk.poly 1 p = ∑ j ∈ Finset.range (n + 1), Polynomial.C ↑(c j) * Critical.falling 1 j ∧
+        ∃ (hb : 0 < b), s ⟨0, hb⟩ = Critical.boundaryGcd n c ∧ (Critical.unitCount s = 0 ↔ 1 < Critical.boundaryGcd n c)
+Critical.Paper.boundary_direct {n : ℕ} (hn : 2 ≤ n) (w : Critical.Walk n n) (hk : w.downs = n) :
+  ∃ b s,
+    ∃ (hb : 0 < b),
+      Critical.Smith (Critical.Standard.V Unit (Critical.WordSum.single w ⋯)).laplacian s ∧
+        s ⟨0, hb⟩ =
+          ((Finset.Ico 1 (n - 1)).gcd (Critical.Walk.coefficients 1 w)).gcd (Critical.Walk.coefficients 1 w (n - 1) + 1)
+Critical.falling_basis.{u_2} (R : Type u_2) [Ring R] (r : ℕ) :
+  ∃ B, ∀ (i : ℕ), B i = Polynomial.map (Int.castRingHom R) (Critical.falling r i)
+Critical.System.mixed_first {n b : ℕ} {s : Fin b → ℕ} {M : ℕ → Type} [(n : ℕ) → AddCommGroup (M n)]
+  [∀ (n : ℕ), Module.Free ℤ (M n)] [∀ (n : ℕ), Module.Finite ℤ (M n)] (S : Critical.System M 1)
+  (h₀ : Critical.ranks M 0 = 1) (h₁ : Critical.gap (Critical.ranks M) 1 = 0) (hn : 2 ≤ n)
+  (hs : Critical.Smith (Critical.criticalMatrix (S.W n) 1 n (Critical.Walk.poly 1 (Critical.mixedWord ⋯))) s) :
+  s ⟨0, ⋯⟩ = n ∧ Critical.unitCount s = 0
+Critical.System.interior_exact {n k b : ℕ} {s : Fin b → ℕ} {F : Polynomial ℤ} {c : ℕ → ℕ} {M : ℕ → Type}
+  [(n : ℕ) → AddCommGroup (M n)] [∀ (n : ℕ), Module.Free ℤ (M n)] [∀ (n : ℕ), Module.Finite ℤ (M n)]
+  (S : Critical.System M 1) (h₀ : Critical.ranks M 0 = 1) (hg : Critical.YoungGaps (Critical.ranks M)) (hk : 0 < k)
+  (hn : k < n) (hm : F.Monic) (hf : F.natDegree = k) (hc : c k = 1)
+  (he : F = ∑ i ∈ Finset.range (k + 1), Polynomial.C ↑(c i) * Critical.falling 1 i)
+  (hd : 1 < Critical.interiorGcd n k F c) (hs : Critical.Smith (Critical.criticalMatrix (S.W n) 1 n F) s) :
+  Critical.unitCount s = Critical.ranks M (n - k)
+Critical.Examples.one_group (p : Critical.WordSum 1) : Subsingleton (Critical.Standard.V Unit p).K
+Critical.Examples.two_matrix :
+  LinearMap.toMatrix' (Critical.Standard.V Unit (Critical.Examples.squareSum 1)).laplacian =
+    4 • 1 - 2 • Matrix.of fun x x => 1
+Critical.Examples.two_smith :
+  Critical.Smith (Critical.Standard.V Unit (Critical.Examples.squareSum 1)).laplacian ![2, 0]
+Critical.Examples.two_rising :
+  (∀ i ≤ 2, Critical.risingCoeff 2 i = [2, 4, 1].getD i 0) ∧
+    Polynomial.eval 2 (Critical.rising 1 2) = 12 ∧
+      Critical.interiorGcd 2 2 (Critical.rising 1 2) (Critical.risingCoeff 2) = 2 ∧
+        Critical.Smith (Critical.Standard.V Unit Critical.Examples.twoRising).laplacian ![5, 0]
+Critical.Standard.induced_permutation {n k b : ℕ} {s : Fin b → ℕ} (H : Type) [Group H] [Fintype H] (hk : 0 < k)
+  (hn : k ≤ n) (hd : 1 < Critical.inducedIndex (Fintype.card H) n k)
+  (ht : Critical.Smith (⋯.system.lowerMatrix n k) s) :
+  b = Critical.Young.ranks (Nat.card (ConjClasses H)) (n - k) ∧
+    Critical.OneFree s ∧
+      Critical.unitCount s =
+          Critical.below (Critical.Young.ranks (Nat.card (ConjClasses H))) n (2 * k) -
+            Critical.epsilon (Fintype.card H) n k ∧
+        2 * b ≤ Critical.Young.ranks (Nat.card (ConjClasses H)) n + Critical.unitCount s ∧
+          Nonempty
+            ((Critical.Standard.V H (Critical.fallingSum hk hn)).K ≃ₗ[ℤ]
+              Critical.inducedGroup (Critical.Young.ranks (Nat.card (ConjClasses H)) n)
+                (Critical.inducedIndex (Fintype.card H) n k) s)
+Critical.Paper.eq4 (H : Type) [Group H] [Fintype H] {n k : ℕ} (hk : 0 < k) (hn : k ≤ n)
+  (hd : 1 < Critical.inducedIndex (Fintype.card H) n k) :
+  have r := Fintype.card H;
+  have d := Critical.inducedIndex r n k;
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have X := ⋯.system.upPower n k;
+  ∃ b s,
+    Critical.Smith (↑d • LinearMap.id - (LinearMap.toMatrix' X).transpose.mulVecLin ∘ₗ X) s ∧
+      b = p (n - k) ∧
+        Critical.OneFree s ∧
+          ((Critical.unitCount s + if r = 1 ∧ n = 2 * k ∧ (Odd k ∨ k = 2) then 1 else 0) =
+              if 2 * k ≤ n then p (n - 2 * k) else 0) ∧
+            2 * b ≤ p n + Critical.unitCount s ∧
+              Nonempty
+                ((Critical.Standard.V H (Critical.fallingSum hk hn)).K ≃ₗ[ℤ]
+                  (Fin (p n + Critical.unitCount s - 2 * b) → ZMod d) ×
+                    ((i : Fin (b - Critical.unitCount s - 1)) → ZMod (d * Critical.finiteFactors s i)))
+Critical.System.lower_bottom {M : ℕ → Type} [(n : ℕ) → AddCommGroup (M n)] {r : ℕ} (S : Critical.System M r) (k : ℕ) :
+  S.lowerMatrix k k = 0
+Critical.System.lower_rank_one {M : ℕ → Type} [(n : ℕ) → AddCommGroup (M n)] {r : ℕ} (S : Critical.System M r)
+  [∀ (n : ℕ), Module.Free ℤ (M n)] [∀ (n : ℕ), Module.Finite ℤ (M n)] (h₀ : Critical.ranks M 0 = 1)
+  (h₁ : Critical.gap (Critical.ranks M) 1 = 0) (k : ℕ) : S.lowerMatrix (k + 1) k = 0
+Critical.rising_pair_coprime (k : ℕ) (hk : 4 ≤ k) (he : Even k) : (k ^ 2 + 1).Coprime (Critical.risingCoeff k (k - 2))
+Critical.Standard.reported_group (H : Type) [Group H] [Fintype H] {n k b : ℕ} {s : Fin b → ℕ} (hk : 0 < k) (hn : k ≤ n)
+  (hd : 1 < Critical.inducedIndex (Fintype.card H) n k) (ht : Critical.Smith (⋯.system.lowerMatrix n k) s) :
+  Nonempty
+    (Critical.reportedGroup (Critical.Young.ranks (Nat.card (ConjClasses H)) n)
+        (Critical.inducedIndex (Fintype.card H) n k)
+        (Critical.below (Critical.Young.ranks (Nat.card (ConjClasses H))) n (2 * k)) s ≃ₗ[ℤ]
+      (Fin (Critical.epsilon (Fintype.card H) n k) → ZMod (Critical.inducedIndex (Fintype.card H) n k)) ×
+        (Critical.Standard.V H (Critical.fallingSum hk hn)).K)
+Critical.Standard.reported_discrepancy (H : Type) [Group H] [Fintype H] {n k b : ℕ} {s : Fin b → ℕ} (hk : 0 < k)
+  (hn : k ≤ n) (hd : 1 < Critical.inducedIndex (Fintype.card H) n k)
+  (ht : Critical.Smith (⋯.system.lowerMatrix n k) s) :
+  have d := Critical.inducedIndex (Fintype.card H) n k;
+  have p := Critical.Young.ranks (Nat.card (ConjClasses H));
+  have B := Critical.reportedGroup (p n) d (Critical.below p n (2 * k)) s;
+  have G := (Critical.Standard.V H (Critical.fallingSum hk hn)).K;
+  Nat.card B = d ^ Critical.epsilon (Fintype.card H) n k * Nat.card G ∧
+    (Nat.card B ≠ Nat.card G ↔ Fintype.card H = 1 ∧ n = 2 * k ∧ (Odd k ∨ k = 2))
+Critical.Review.S4_three_orders :
+  Nat.card (Critical.Standard.V Unit Critical.Review.example4).K = 720 ∧
+    Nat.card (Critical.reportedGroup 5 12 1 ![5, 0]) = 8640 ∧
+      Nat.card (Critical.Standard.V Unit Critical.Review.example4).restrictedK = 17280
+Critical.Examples.three_group :
+  Nonempty ((Critical.Standard.V Unit Critical.Examples.lower).K ≃ₗ[ℤ] Critical.Examples.Three)
+Critical.Examples.six_group :
+  Nonempty ((Critical.Standard.V Unit Critical.Examples.upper).K ≃ₗ[ℤ] Critical.Examples.Six)
+Critical.Examples.seven_group :
+  Nonempty ((Critical.Standard.V Unit (Critical.Examples.squareSum 6)).K ≃ₗ[ℤ] Critical.Examples.Seven)
+Critical.Examples.lower_orders : Critical.Smith (⋯.system.lowerMatrix 6 3) Critical.Examples.lowerOrders
+Critical.Review.chosen_smith (A : Critical.Reading.Data) {k : ℕ} (hk : A.size = k) {d : Fin k → ℕ}
+  (hd : Critical.DivChain d) (he : Nonempty (A.group ≃ₗ[ℤ] Critical.Invariants d)) : Critical.Smith A.matrix.mulVecLin d
+Critical.Orbit.different_branching :
+  ¬∃ e,
+      ∀ (ψ : Critical.IrreducibleCharacter (Critical.Wreath (DihedralGroup 16) (0 + 1))),
+        Critical.branching (Critical.Gaetz.stdIncl (DihedralGroup 16) 0)
+            (Critical.Gaetz.trivialChar (Critical.Wreath (DihedralGroup 16) 0)) ψ =
+          Critical.branching (Critical.Gaetz.stdIncl Critical.Orbit.Hol 0)
+            (Critical.Gaetz.trivialChar (Critical.Wreath Critical.Orbit.Hol 0)) (e ψ)
+Critical.Orbit.square_examples :
+  Nonempty
+      ((Critical.Standard.V (DihedralGroup 16) (Critical.Examples.squareSum 1)).K ≃ₗ[ℤ] Critical.Examples.ThirtyTwo) ∧
+    Nonempty
+      ((Critical.Standard.V Critical.Orbit.Hol (Critical.Examples.squareSum 1)).K ≃ₗ[ℤ] Critical.Examples.ThirtyTwo)
+Critical.Young.weighted_smith {c : ℕ} {d e : Fin c → ℕ} (hc : 0 < c) (hd : ∀ (j : Fin c), 0 < d j)
+  (hp : Critical.Young.parameter d = Critical.Young.parameter e)
+  (hb : Critical.Young.content d = Critical.Young.content e) (n : ℕ) (Q : Polynomial ℤ) {b : ℕ} {s t : Fin b → ℕ}
+  (hs : Critical.Smith ((Polynomial.aeval (Critical.Young.W d n)) Q) s)
+  (ht : Critical.Smith ((Polynomial.aeval (Critical.Young.W e n)) Q) t) : s = t
+Critical.Paper.weighted {c : ℕ} (hc : 0 < c) (d e : Fin c → ℕ) (hd : ∀ (i : Fin c), 0 < d i)
+  (hr : ∑ i, d i ^ 2 = ∑ i, e i ^ 2) (hb : Finset.univ.gcd d = Finset.univ.gcd e) (Q : Polynomial ℤ) (n : ℕ) :
+  ∃ b s,
+    Critical.Smith ((Polynomial.aeval (Critical.Young.W d n)) Q) s ∧
+      Critical.Smith ((Polynomial.aeval (Critical.Young.W e n)) Q) s
+Critical.Young.rank_one_rational_smith {c : ℕ} (d : Fin c → ℕ) (hc : 2 ≤ c) (hd : ∀ (i : Fin c), 0 < d i) :
+  ∃ Q a b,
+    a ≠ b ∧
+      Q a = 1 ∧
+        Q b = Polynomial.X * (Polynomial.X - Polynomial.C ↑(Critical.Young.parameter d)) ∧
+          (∀ (i : Fin c), i ≠ a → i ≠ b → Q i = Polynomial.X) ∧
+            Nat.card { i // Q i = Polynomial.X } = c - 2 ∧
+              (∀ (i : Fin c), (Q i).Monic) ∧
+                (∀ (i j : Fin c), Q i ∣ Q j ∨ Q j ∣ Q i) ∧
+                  ∃ U V,
+                    ∀ (y : Fin c → Polynomial ℚ) (i : Fin c),
+                      U
+                          ((Critical.Pencil.rationalMatrix (Critical.Young.rankOneBasis c)
+                                (Critical.Young.W d 1)).mulVec
+                            y)
+                          i =
+                        Q i * V y i
+Critical.Young.rank_one_integral_unique {c : ℕ} (d : Fin c → ℕ) {J : Type} [Fintype J] {P : J → Polynomial ℤ}
+  (hc : 2 ≤ c) (hd : ∀ (i : Fin c), 0 < d i) (hP : ∀ (i j : J), P i ∣ P j ∨ P j ∣ P i)
+  (U V : (Fin c → Polynomial ℤ) ≃ₗ[Polynomial ℤ] J → Polynomial ℤ)
+  (hUV :
+    ∀ (y : Fin c → Polynomial ℤ) (j : J),
+      U ((Critical.pencil (Critical.Young.rankOneBasis c) (Critical.Young.W d 1)) y) j = P j * V y j) :
+  Fintype.card J = c ∧
+    ∃ a b,
+      a ≠ b ∧
+        ∀ (j : J),
+          P j = Critical.Pencil.rankOneFactor a b Polynomial.X (Polynomial.C ↑(Critical.Young.parameter d)) j ∨
+            P j = -Critical.Pencil.rankOneFactor a b Polynomial.X (Polynomial.C ↑(Critical.Young.parameter d)) j
+Critical.Young.single_rank_two_rational_smith (w : Fin 1 → ℕ) (hw : 0 < w 0) :
+  ∃ U V,
+    ∀ (y : Fin 2 → Polynomial ℚ),
+      U ((Critical.Pencil.rationalMatrix Critical.Young.dominoBasis (Critical.Young.W w 2)).mulVec y) 0 = V y 0 ∧
+        U ((Critical.Pencil.rationalMatrix Critical.Young.dominoBasis (Critical.Young.W w 2)).mulVec y) 1 =
+          Polynomial.X * (Polynomial.X - Polynomial.C (2 * ↑(w 0) ^ 2)) * V y 1
+Critical.Young.single_rank_two_integral_unique {J : Type} [Fintype J] {P : J → Polynomial ℤ} (w : Fin 1 → ℕ)
+  (hw : 0 < w 0) (hP : ∀ (i j : J), P i ∣ P j ∨ P j ∣ P i)
+  (U V : (Fin 2 → Polynomial ℤ) ≃ₗ[Polynomial ℤ] J → Polynomial ℤ)
+  (hUV :
+    ∀ (y : Fin 2 → Polynomial ℤ) (j : J),
+      U ((Critical.pencil Critical.Young.dominoBasis (Critical.Young.W w 2)) y) j = P j * V y j) :
+  Fintype.card J = 2 ∧
+    ∃ a b,
+      a ≠ b ∧
+        (P a = 1 ∨ P a = -1) ∧
+          (P b = Polynomial.X * (Polynomial.X - Polynomial.C (2 * ↑(w 0) ^ 2)) ∨
+            P b = -(Polynomial.X * (Polynomial.X - Polynomial.C (2 * ↑(w 0) ^ 2))))
+Critical.Pencil.smith_in_basis {M I : Type} [AddCommGroup M] [Fintype I] (b : Module.Basis I ℤ M) (T : Module.End ℤ M) :
+  Critical.PolynomialSmith T ↔
+    ∃ K x P,
+      (∀ (i j : K), P i ∣ P j ∨ P j ∣ P i) ∧
+        ∃ U V, ∀ (y : I → Polynomial ℤ) (j : K), U ((Critical.pencil b T) y) j = P j * V y j
+Critical.Young.polynomial_smith_iff {c : ℕ} (d : Fin c → ℕ) (hc : 0 < c) (hd : ∀ (j : Fin c), 0 < d j) :
+  (∀ (n : ℕ), Critical.PolynomialSmith (Critical.Young.W d n)) ↔
+    Critical.Young.content d = 1 ∧ (c ≠ 2 ∨ ∀ (j : Fin c), d j = 1)
+Critical.Standard.polynomial_smith (H : Type) [Group H] [Fintype H] (n : ℕ) : Critical.PolynomialSmith (⋯.system.W n)
+Critical.DualTower.classification {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (T : Critical.DualTower i r) :
+  Fintype.card (G 1) = r ∧ ∃ e, ∀ (n : ℕ) (x : G n), (e (n + 1)) ((i n) x) = (Critical.Gaetz.stdIncl (G 1) n) ((e n) x)
+Critical.Paper.tower {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)] (i : (n : ℕ) → G n →* G (n + 1))
+  {r : ℕ} (hr : 0 < r) (h0 : Fintype.card (G 0) = 1) (hi : ∀ (n : ℕ), Function.Injective ⇑(i n))
+  (base : Critical.Virtual.res (i 0) ∘ₗ Critical.Virtual.ind (i 0) = ↑r • LinearMap.id)
+  (step :
+    ∀ (n : ℕ),
+      Critical.Virtual.res (i (n + 1)) ∘ₗ Critical.Virtual.ind (i (n + 1)) -
+          Critical.Virtual.ind (i n) ∘ₗ Critical.Virtual.res (i n) =
+        ↑r • LinearMap.id) :
+  Fintype.card (G 1) = r ∧ ∃ e, ∀ (n : ℕ) (x : G n), (e (n + 1)) ((i n) x) = (Critical.Gaetz.stdIncl (G 1) n) ((e n) x)
+Critical.Gaetz.symmetric_subgroup {X : Type} [Fintype X] (H : Subgroup (Equiv.Perm X)) (hm : 2 ≤ Fintype.card X)
+  (h : ∀ (g : Equiv.Perm X), Critical.Gaetz.fixed H.subtype g = Nat.card { x // g x = x }) :
+  ∃ x, H = MulAction.stabilizer (Equiv.Perm X) x
+Critical.Gaetz.dual_normSq {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (ht : Critical.IsDualTower i r) (n : ℕ) {χ : G (n + 1) → ℂ}
+  (hχ : Critical.IsClassFunction χ) :
+  Critical.Gaetz.classNormSq (Critical.induce (i (n + 1)) χ) =
+    Critical.Gaetz.classNormSq (χ ∘ ⇑(i n)) + ↑r * Critical.Gaetz.classNormSq χ
+Critical.Gaetz.dual_no_fusion {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (ht : Critical.IsDualTower i r) (hr : 0 < r) {m n : ℕ} (h : m ≤ n)
+  (x y : G m) : IsConj ((Critical.Gaetz.embed i h) x) ((Critical.Gaetz.embed i h) y) ↔ IsConj x y
+Critical.Gaetz.dual_first_class_size {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (h0 : Fintype.card (G 0) = 1) (ht : Critical.IsDualTower i r) (hr : 0 < r)
+  {a : G 1} (ha : a ≠ 1) (n : ℕ) :
+  Nat.card { x // IsConj ((Critical.Gaetz.firstMap i n) a) x } = (n + 1) * Nat.card { y // IsConj a y }
+Critical.Gaetz.eventually_components {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (h0 : Fintype.card (G 0) = 1) (hi : ∀ (n : ℕ), Function.Injective ⇑(i n))
+  (ht : Critical.IsDualTower i r) (hr : 2 ≤ r) :
+  ∃ L, ∀ (n : ℕ), L ≤ n + 2 → ∀ (c : (Critical.Gaetz.suppGraph (i (n + 1)) r).ConnectedComponent), Nat.card ↑c.supp = r
+Critical.Gaetz.tower_regular_block {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (h0 : Fintype.card (G 0) = 1) (hi : ∀ (n : ℕ), Function.Injective ⇑(i n))
+  (ht : Critical.IsDualTower i r) (hr : 2 ≤ r) {n : ℕ}
+  (hb : ∀ (c : (Critical.Gaetz.suppGraph (i n) r).ConnectedComponent), Nat.card ↑c.supp = r)
+  (c : (Critical.Gaetz.suppGraph (i n) r).ConnectedComponent) :
+  ∃ t,
+    have f := Critical.Gaetz.conjugatedEmbedding (Critical.Gaetz.embed i ⋯) t;
+    Critical.Gaetz.RegularBlock f c.supp ∧
+      f.range = fixingSubgroup (G (n + 1)) c.suppᶜ ∧
+        ∀ (g : G (n + 1)),
+          (∀ (x : Critical.Gaetz.Cosets (i n)), g • x ∈ c.supp ↔ x ∈ c.supp) → ∃ a, ∀ x ∈ c.supp, g • x = f a • x
+Critical.Gaetz.eventually_fixed_wreath {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (h0 : Fintype.card (G 0) = 1) (hi : ∀ (n : ℕ), Function.Injective ⇑(i n))
+  (ht : Critical.IsDualTower i r) (hr : 2 ≤ r) :
+  ∃ L,
+    ∀ (n : ℕ),
+      L ≤ n + 1 →
+        ∃ e,
+          ∀ (x : G (n + 1)),
+            Critical.Gaetz.fixed (i n) x = Nat.card { p // (Critical.Gaetz.coordinatePerm (e x)) p = p }
+Critical.Descent.deficit_sum {H : Type} [Group H] [Fintype H] {m : ℕ} (J : Subgroup (Critical.Wreath H (m + 1)))
+  (hn : Nat.card { w // Critical.Descent.supportCount ↑w = Fintype.card H } = m * (Fintype.card H - 1)) :
+  ∑ j, Critical.Descent.deficit J j = Fintype.card H - 1
+Critical.Descent.descend_pivot {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (h0 : Fintype.card (G 0) = 1) (hi : ∀ (n : ℕ), Function.Injective ⇑(i n))
+  (ht : Critical.IsDualTower i r) {n : ℕ} (e : G (n + 2) ≃* Critical.Wreath (G 1) (n + 2))
+  (he : Critical.Descent.models i e) (hj : ∃ j, ∀ (x : G (n + 1)), Critical.Descent.fixes (e ((i (n + 1)) x)) j) :
+  ∃ b d,
+    Critical.Descent.models i d ∧
+      ∀ (x : G (n + 1)), (MulAut.conj b) (e ((i (n + 1)) x)) = (Critical.Gaetz.stdIncl (G 1) (n + 1)) (d x)
+Critical.DualTower.multiplicity_free_iff {G : ℕ → Type} [(n : ℕ) → Group (G n)] [(n : ℕ) → Fintype (G n)]
+  {i : (n : ℕ) → G n →* G (n + 1)} {r : ℕ} (T : Critical.DualTower i r) :
+  Critical.MultiplicityFree i ↔ ∀ (x y : G 1), x * y = y * x
+'Critical.Standard.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.dimension_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.critical_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Paper.eq1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.full_cokernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.critical_is_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.order_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.depends_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.DualTower.restricted_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Local.lift_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Local.lifted_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.System.cyclic_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.System.gap_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.OnePrime.at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.ranks_generating_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Gaetz.standard_wreath_branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.bump_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.bump_lex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.highest_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Walk.eval_first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.DualTower.normal_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.DualTower.below_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Virtual.trivial_summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.invariant_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.single_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.quadratic_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.modular_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Paper.exact_nullity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Paper.zero_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.unit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.relevant_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.DualTower.single_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.DualTower.interior_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.DualTower.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Paper.boundary_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.falling_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.System.mixed_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.System.interior_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Examples.one_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Examples.two_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Examples.two_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Examples.two_rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.induced_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Paper.eq4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.System.lower_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.System.lower_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.rising_pair_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.reported_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.reported_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Review.S4_three_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Examples.three_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Examples.six_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Examples.seven_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Examples.lower_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Review.chosen_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Orbit.different_branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Orbit.square_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.weighted_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Paper.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.rank_one_rational_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.rank_one_integral_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.single_rank_two_rational_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.single_rank_two_integral_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Pencil.smith_in_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Young.polynomial_smith_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Standard.polynomial_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.DualTower.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Paper.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Gaetz.symmetric_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Gaetz.dual_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Gaetz.dual_no_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Gaetz.dual_first_class_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Gaetz.eventually_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Gaetz.tower_regular_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Gaetz.eventually_fixed_wreath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Descent.deficit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.Descent.descend_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.DualTower.multiplicity_free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorsionRealization.up_torsion_iff (G : Type) [AddCommGroup G] :
+  (∃ r p X x o, Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ G)) ↔ Finite G
+TorsionRealization.gram_torsion_iff (G : Type) [AddCommGroup G] :
+  (∃ r p X x o, Nonempty (TorsionRealization.GramGroup o ≃+ G)) ↔ Finite G ∧ IsSquare (Nat.card G)
+TorsionRealization.realization_iff {G : Type} [AddCommGroup G] (b : G →+ G →+ TorsionRealization.QZ)
+  (H : AddSubgroup G) :
+  TorsionRealization.RealizesTriple b H ↔
+    Finite G ∧ (∀ (x y : G), (b x) y = (b y) x) ∧ Function.Bijective ⇑b ∧ ∀ (x : G), x ∈ H ↔ ∀ (y : ↥H), (b x) ↑y = 0
+TorsionRealization.Paper.literal_iff {G : Type} [AddCommGroup G] (b : G →+ G →+ TorsionRealization.QZ)
+  (H : AddSubgroup G) :
+  (∃ r p X x o f,
+      Infinite X ∧
+        (∀ (x_1 y : ↥(TorsionRealization.R (TorsionRealization.Direct.incidenceZ o 2))),
+            (b (f ((TorsionRealization.toG (TorsionRealization.upZ o 2) ⋯) x_1)))
+                (f ((TorsionRealization.toG (TorsionRealization.upZ o 2) ⋯) y)) =
+              TorsionRealization.qz (∑ i, ↑x_1 i * ↑y i)) ∧
+          ∀ (x_1 : ↥(TorsionRealization.R (TorsionRealization.Direct.incidenceZ o 2))),
+            f ((TorsionRealization.toG (TorsionRealization.upZ o 2) ⋯) x_1) ∈ H ↔
+              ∃ z, ∀ (i : Fin (p 2)), ↑(z i) = ↑x_1 i) ↔
+    Finite G ∧ (∀ (x y : G), (b x) y = (b y) x) ∧ Function.Bijective ⇑b ∧ ∀ (x : G), x ∈ H ↔ ∀ (y : ↥H), (b x) ↑y = 0
+TorsionRealization.simultaneous_marked {I : Type} {A : I → Type} [(i : I) → AddCommGroup (A i)]
+  (X : (i : I) → TorsionRealization.Marked (A i)) [Finite I] [∀ (i : I), Finite (A i)] :
+  ∃ L, 0 < L ∧ ∀ (r : ℕ), 0 < r → L ∣ r → TorsionRealization.TogetherMarked r X
+TorsionRealization.Direct.simultaneous_direct {I : Type} {A : I → Type} [(i : I) → AddCommGroup (A i)] [Finite I]
+  [∀ (i : I), Finite (A i)] (Y : (i : I) → TorsionRealization.Marked (A i)) :
+  ∃ L,
+    0 < L ∧
+      ∀ (r : ℕ),
+        0 < r →
+          L ∣ r →
+            ∃ P V x x_1 S pin D p,
+              (∀ (i j : I),
+                  TorsionRealization.OneStar pin (D i) (D j) ∧
+                    (D i).C.transpose * (D i).C = (D j).C.transpose * (D j).C) ∧
+                ∀ (i : I), TorsionRealization.Direct.direct p (D i) (Y i)
+TorsionRealization.simultaneous_modulus {I : Type} {A : I → Type} [(i : I) → AddCommGroup (A i)]
+  (X : (i : I) → TorsionRealization.Marked (A i)) [Finite I] [∀ (i : I), Finite (A i)] (E : Type) [AddCommGroup E]
+  [Fintype E] {k d : ℕ} (hk : 0 < k)
+  (two : ↥(TorsionRealization.Direct.Two (TorsionRealization.Marks X × E)) ≃+ TorsionRealization.Direct.Bits (2 * k))
+  (mass : AddMonoid.exponent (TorsionRealization.Marks X) ^ 2 ∣ Fintype.card E) (hd : 8 ≤ d)
+  (div : AddMonoid.exponent (TorsionRealization.Marks X) ∣ d) :
+  ∃ B,
+    ∀ (r : ℕ),
+      B ≤ r →
+        TorsionRealization.Wiring.modulus (Nat.card (TorsionRealization.Marks X × E)) d
+              (AddMonoid.exponent (TorsionRealization.Marks X)) ∣
+            r →
+          TorsionRealization.TogetherMarked r X
+TorsionRealization.Paper.displayed_modulus {I : Type} {A : I → Type} [(i : I) → AddCommGroup (A i)] {E : Type}
+  [AddCommGroup E] [Finite E] [Finite I] [∀ (i : I), Finite (A i)] (Y : (i : I) → TorsionRealization.Marked (A i))
+  {d h N k : ℕ} (hN : N = AddMonoid.exponent ((i : I) → ↥(Y i).H)) (hh : h = Nat.card (((i : I) → ↥(Y i).H) × E))
+  (hk : 0 < k) (dim : Nat.card ↥(AddSubgroup.torsionBy (((i : I) → ↥(Y i).H) × E) 2) = 2 ^ (2 * k))
+  (mass : N ^ 2 ∣ Nat.card E) (hd : 8 ≤ d) (dv : N ∣ d) :
+  ∃ B,
+    ∀ (r : ℕ),
+      B ≤ r →
+        (6 * h).lcm ((12 * d ^ 2).lcm (2 * d * N ^ 2)) ∣ r →
+          ∃ P V x x_1 S pin D p,
+            (∀ (i j : I),
+                (∀ (q : P), q ≠ pin → (D j).family q = (D i).family q) ∧
+                  (∃ σ,
+                      (∀ v ∉ S.star pin, σ v = v) ∧
+                        (D j).family pin = TorsionRealization.rename (⇑σ) ((D i).family pin)) ∧
+                    (D j).extra = (D i).extra ∧ (D i).C.transpose * (D i).C = (D j).C.transpose * (D j).C) ∧
+              ∀ (i : I), TorsionRealization.Direct.direct p (D i) (Y i)
+TorsionRealization.Direct.genuine_switch {P V : Type} [Fintype P] [Fintype V] {r : ℕ}
+  {S : TorsionRealization.Stars r P V} {p : P} {L M : TorsionRealization.Layout S} {A B : Type} [AddCommGroup A]
+  [AddCommGroup B] {Y : TorsionRealization.Marked A} {Z : TorsionRealization.Marked B}
+  (h : TorsionRealization.OneStar p L M) (a : TorsionRealization.Isometry (TorsionRealization.gramMarked L.C ⋯) Y)
+  (b : TorsionRealization.Isometry (TorsionRealization.gramMarked M.C ⋯) Z)
+  (d : ¬Nonempty (TorsionRealization.Isometry Y Z)) :
+  L.family p ≠ M.family p ∧ ∀ (f : L.Top ≃ M.Top) (g : V ≃ V), ∃ i j, M.C (f i) (g j) ≠ L.C i j
+TorsionRealization.explicit_torsion (H : Type) [AddCommGroup H] [Finite H] [Nontrivial H] :
+  ∃ r, TorsionRealization.Realized r H ∧ r < 12 * Nat.card H ^ 2
+TorsionRealization.quadratic_torsion (H : Type) [AddCommGroup H] [Finite H] [Nontrivial H] :
+  ∃ r, TorsionRealization.Realized r H ∧ r ≤ 4 * Nat.card H ^ 2
+TorsionRealization.Direct.both_bounds (A : Type) [AddCommGroup A] [Finite A] [Nontrivial A] :
+  (∃ r, TorsionRealization.Direct.attains r A ∧ r < 12 * Nat.card A ^ 2) ∧
+    ∃ r, TorsionRealization.Direct.attains r A ∧ r ≤ 4 * Nat.card A ^ 2
+TorsionRealization.Core.Lines.star {A V : Type} [AddCommGroup A] {S : Finset V} {a : V → A} [Fintype A] {k j : ℕ}
+  (e : ↥(TorsionRealization.Direct.Two A) ≃+ (Fin (2 * k) → ZMod 2)) (ha : 3 ≤ Fintype.card A)
+  (ht : Fintype.card A + 1 ≤ 3 ^ j) (O : Finset (TorsionRealization.Ternary j)) (h0 : 0 ∉ O)
+  (hO : O.card = 3 ^ j - Fintype.card A + 1) (size : S.card = TorsionRealization.Core.Lines.parameter A j + 1)
+  (count : ∀ (b : A), b ≠ 0 → (TorsionRealization.hits fun v => a ↑v = b) = 3 ^ j) :
+  ∃ B,
+    TorsionRealization.Core.Local (TorsionRealization.Core.Lines.parameter A j) S a B ∧
+      B.card = (TorsionRealization.Core.full (TorsionRealization.affine j).rule).card ∧
+        (∀ v ∈ S, a v = 0 → TorsionRealization.reps B v = TorsionRealization.Core.Lines.outsideCount A j) ∧
+          (∀ v ∈ S, a v ≠ 0 → TorsionRealization.reps B v = 1 + TorsionRealization.Core.Lines.parameter A j / 2) ∧
+            TorsionRealization.Core.Lines.Presents S a B
+TorsionRealization.Core.Lines.gap {A : Type} [AddCommGroup A] [Fintype A] {j k : ℕ}
+  (e : ↥(TorsionRealization.Direct.Two A) ≃+ (Fin (2 * k) → ZMod 2)) (ht : Fintype.card A + 1 ≤ 3 ^ j) :
+  TorsionRealization.Core.Lines.outsideCount A j < 1 + TorsionRealization.Core.Lines.parameter A j / 2 ∧
+    2 * (1 + TorsionRealization.Core.Lines.parameter A j / 2 - TorsionRealization.Core.Lines.outsideCount A j) =
+      3 ^ j * (1 + TorsionRealization.Core.Lines.involutions A / 3) - Fintype.card A
+TorsionRealization.Core.Lines.glue_admissible {A : Type} [AddCommGroup A] [Fintype A] {k t : ℕ}
+  (e : ↥(TorsionRealization.Direct.Two A) ≃+ (Fin (2 * k) → ZMod 2)) (ha : 3 ≤ Fintype.card A) (ht : Fintype.card A < t)
+  (odd : Odd t) (ok : 3 ∣ Fintype.card A → t % 6 = 1 ∨ t % 6 = 3) :
+  TorsionRealization.Core.Lines.Glued A (Fintype.card A * (t - 1)) t
+TorsionRealization.Round.generator_budget {A : Type} [AddCommGroup A] [Fintype A] (J : AddSubgroup A) :
+  ∃ s, 0 ∉ s ∧ AddSubgroup.closure ↑s = J ∧ 2 ^ s.card ≤ Nat.card ↥J ∧ s.card ≤ Nat.log 2 (Fintype.card A)
+TorsionRealization.Round.sparse_switch {A H : Type} [AddCommGroup A] [AddCommGroup H] {t : ℕ} (π : A →+ H) [Fintype A]
+  (h : 3 ≤ Fintype.card A) (ht : Nat.log 2 (Fintype.card A) + 2 ≤ t) :
+  ∃ s,
+    (∀ (i : Fin t), Nat.log 2 (Fintype.card A) + 2 ≤ ↑i → s.perm i = Equiv.refl (TorsionRealization.Round.NZ A)) ∧
+      ∀ (i : Fin t), s.perm i = Equiv.refl (TorsionRealization.Round.NZ A) ∨ ∃ a b, a ≠ b ∧ s.perm i = Equiv.swap a b
+TorsionRealization.Round.Tour.midpoint {n : ℕ} [NeZero n] (j : ZMod n) (hn : Odd n)
+  (p q : TorsionRealization.Round.Point n) (hne : p ≠ q) :
+  TorsionRealization.Round.color p q = j + j ↔
+    p = none ∧ q = some j ∨
+      q = none ∧ p = some j ∨
+        ∃ k, 1 ≤ k ∧ k ≤ n / 2 ∧ (p = some (j - ↑k) ∧ q = some (j + ↑k) ∨ q = some (j - ↑k) ∧ p = some (j + ↑k))
+TorsionRealization.Round.Tour.hamilton {n : ℕ} [NeZero n] (j : ZMod n) (hn : Odd n) (hs : 3 ≤ n) :
+  TorsionRealization.Round.Tour.Hamilton (j + j) (j + 1 + (j + 1))
+TorsionRealization.Round.Tour.reserved {n : ℕ} [NeZero n] {A H : Type} [AddCommGroup A] [AddCommGroup H] {t : ℕ}
+  {π : A →+ H} (s : TorsionRealization.Round.Switch π t) (b : TorsionRealization.Round.Batches n t A)
+  (a : TorsionRealization.Round.NZ A) (hn : Odd n) :
+  ∃ j,
+    TorsionRealization.Round.Tour.Hamilton j (j + 1) ∧
+      ∀ (k : ZMod n), k = j ∨ k = j + 1 → b.read s.perm k = ↑a ∧ b.base k = ↑a
+TorsionRealization.Paper.shifted_glue_parameters (A : Type) [AddCommGroup A] [Fintype A] {h k : ℕ}
+  (hA : Fintype.card A = h) (large : 3 ≤ h) (e : ↥(TorsionRealization.Direct.Two A) ≃+ (Fin (2 * k) → ZMod 2)) :
+  have t := if Even h then h + 1 else if 3 ∣ h then h + 4 else h + 2;
+  TorsionRealization.Core.Lines.Glued A (h * (t - 1)) t ∧
+    (Even h → h * (t - 1) = h ^ 2) ∧ (Odd h → h * (t - 1) ≤ h * (h + 3))
+TorsionRealization.Paper.odd_parameter (H : Type) [AddCommGroup H] [Finite H] [Nontrivial H] {h : ℕ}
+  (eq : h = Nat.card H) (odd : Odd h) :
+  TorsionRealization.Direct.attains (h * if 3 ∣ h then h + 3 else h + 1) H ∧
+    (h * if 3 ∣ h then h + 3 else h + 1) ≤ h * (h + 3)
+TorsionRealization.Ambient.row_dual.{u_1, u_2} {B : Type u_1} {V : Type u_2} [Fintype B] [Fintype V]
+  (C : Matrix B V ℤ) :
+  TorsionRealization.Ambient.dual (TorsionRealization.Ambient.rowLattice C) = ↑(TorsionRealization.R C)
+TorsionRealization.gramForm_toG.{u_1, u_2} {B : Type u_1} {V : Type u_2} [Fintype V] [Fintype B] (C : Matrix B V ℤ)
+  (hC : Function.Injective ⇑C.mulVecLin) (x y : ↥(TorsionRealization.R C)) :
+  ((TorsionRealization.gramForm C hC) ((TorsionRealization.toG C hC) x)) ((TorsionRealization.toG C hC) y) =
+    ((TorsionRealization.latticeForm C) x) y
+TorsionRealization.toG_mem_mark.{u_1, u_2} {B : Type u_1} {V : Type u_2} [Fintype V] (C : Matrix B V ℤ) [Fintype B]
+  (hC : Function.Injective ⇑C.mulVecLin) (x : ↥(TorsionRealization.R C)) :
+  (TorsionRealization.toG C hC) x ∈ (TorsionRealization.markMap C hC).range ↔ x ∈ (TorsionRealization.intLift C).range
+TorsionRealization.Lifts.exists_numerator.{u_1, u_2} {ι : Type u_1} {G : Type u_2} [AddCommGroup G]
+  {X : TorsionRealization.Marked G} {d : ι → ℕ} (P : TorsionRealization.Lifts X d) (hd : ∀ (i : ι), 1 < d i) :
+  ∃ M, M.IsSymm ∧ P.HasNumerator M
+TorsionRealization.Lifts.relation.{u_1, u_2} {ι : Type u_1} {G : Type u_2} [AddCommGroup G]
+  {X : TorsionRealization.Marked G} {d : ι → ℕ} (P : TorsionRealization.Lifts X d) {M : Matrix ι ι ℤ}
+  (hd : ∀ (i : ι), 1 < d i) (hM : P.HasNumerator M) (i : ι) :
+  ↑(d i) • P.y i = P.E (TorsionRealization.Lifts.rowClass d M i)
+TorsionRealization.Lifts.present_kernel.{u_1, u_2} {ι : Type u_1} {G : Type u_2} [AddCommGroup G]
+  {X : TorsionRealization.Marked G} {d : ι → ℕ} (P : TorsionRealization.Lifts X d) {M : Matrix ι ι ℤ}
+  (hd : ∀ (i : ι), 1 < d i) (hM : P.HasNumerator M) [Fintype ι] (x : TorsionRealization.CyclicProd d × (ι → ℤ)) :
+  P.present x = 0 ↔
+    ∃ k, (∀ (i : ι), x.2 i = ↑(d i) * k i) ∧ x.1 + ∑ i, k i • TorsionRealization.Lifts.rowClass d M i = 0
+TorsionRealization.outer_decomposition_shapes {ι : Type} [DecidableEq ι] [Fintype ι] (M : Matrix ι ι ℤ) (hs : M.IsSymm)
+  (N c : ℕ) (hN : 0 < N) (hc : Odd c) :
+  ∃ S x w coeff,
+    (∀ (s : S), TorsionRealization.SpecialShape (w s)) ∧
+      (∀ (s : S), coeff s = 2 ∨ coeff s = c) ∧ ∀ (i j : ι), ∑ s, ↑(coeff s) * w s i * w s j ≡ M i j [ZMOD ↑N ^ 2]
+TorsionRealization.isometry_of_numerator.{u_1, u_2, u_3, u_4} {ι : Type u_1} {B : Type u_2} {V : Type u_3}
+  {G : Type u_4} [AddCommGroup G] {d : ι → ℕ} [Fintype V] [Fintype ι] {X : TorsionRealization.Marked G}
+  (P : TorsionRealization.Lifts X d) (hd : ∀ (i : ι), 1 < d i) {M : Matrix ι ι ℤ} (hM : P.HasNumerator M) [Fintype B]
+  [DecidableEq V] (C : Matrix B V ℤ) (hC : Function.Injective ⇑C.mulVecLin)
+  (u : TorsionRealization.Cok C.transpose ≃+ ↥X.H) (w : V → ι → ℤ) (N : ℕ) (hN : ∀ (i : ι), d i ∣ N)
+  (hw : ∀ (v : V) (i : ι), ↑(w v i) = P.coords (u (TorsionRealization.cls C v)) i)
+  (hc : ∀ (i j : ι), ∑ v, w v i * w v j ≡ M i j [ZMOD ↑N ^ 2]) :
+  ∃ f, ∀ (z : TorsionRealization.Cok C.transpose), f.toAddEquiv ((TorsionRealization.markMap C hC) z) = ↑(u z)
+TorsionRealization.ordinary_parity.{u_2} {r : ℕ} {p : ℕ → ℕ} {X : Type u_2} [PartialOrder X]
+  (o : Differential.Ordinary r p X)
+  (short : ∀ (v : Fin (p (1 + 1))), ((TorsionRealization.Small.ofPrefix ⋯).line v).card ≤ 2) {d : ℕ} (hd : 4 ∣ d)
+  (f : TorsionRealization.Cok (TorsionRealization.upZ o 2).transpose →+ ZMod d) (w : Fin (p 2) → ℤ)
+  (hw : ∀ (v : Fin (p 2)), ↑(w v) = f (TorsionRealization.cls (TorsionRealization.upZ o 2) v)) :
+  2 • ∑ v, TorsionRealization.cls (TorsionRealization.upZ o 2) v = 0 ∧ Even (∑ v, w v) ∧ Even (∑ v, w v * w v)
+TorsionRealization.cyclic_three_covers.{u_1} {r d : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (o : Differential.Ordinary r p X) (hd : 0 < d) (hd4 : 4 ∣ d) (e : TorsionRealization.GramGroup o ≃+ ZMod (d ^ 2)) :
+  ∃ x a, o.height x = 2 ∧ ∀ (i : Fin 3), o.height (a i) = 1 ∧ a i ⋖ x
+TorsionRealization.Special.construction : TorsionRealization.Special.Construction
+TorsionRealization.Design.all_large_copies {I : Type} [Fintype I] {d : ℕ} {R : I → I → Prop} (hd : 3 ≤ d)
+  (hp : 0 < Fintype.card I) (hw : d * (d - 1) ∣ Fintype.card I)
+  (hr : TorsionRealization.Design.Residue.Admissible d R) :
+  ∃ N, ∀ (n : ℕ), N ≤ n → Fintype.card I ∣ n → TorsionRealization.Design.FullCovered d n R
+TorsionRealization.Design.Cover.explicit_copies {I : Type} [Fintype I] {d : ℕ} (hd : 3 ≤ d) (hp : 0 < Fintype.card I)
+  (hw : d * (d - 1) ∣ Fintype.card I) (R : I → I → Prop) (ir : ∀ (x y : I), R x y → x ≠ y)
+  (sy : ∀ (x y : I), R x y → R y x) (deg : ∀ (x : I), d - 1 ∣ (Finset.filter (R x) Finset.univ).card)
+  (count : d * (d - 1) ∣ ∑ x, (Finset.filter (R x) Finset.univ).card) :
+  ∃ K,
+    ∀ k ≥ K,
+      ∃ F,
+        (∀ b ∈ F, b.card = d) ∧
+          ∀ (x y : TorsionRealization.Design.Cover.Ground k I),
+            x ≠ y → {b ∈ F | x ∈ b ∧ y ∈ b}.card = if TorsionRealization.Design.Cover.forbidden R x y then 0 else 1
+TorsionRealization.Design.six_all_large (d : ℕ) (hd : 3 ≤ d) :
+  ∃ N, ∀ (x : ℕ), N ≤ x → 2 * d * (d - 1) ∣ x → TorsionRealization.Design.SixInput d x
+TorsionRealization.Design.Cover.paper_x (d : ℕ) (hd : 3 ≤ d) :
+  ∃ N, 0 < N ∧ ∀ (x : ℕ), N ≤ x → 2 * d * (d - 1) ∣ x → TorsionRealization.Design.Cover.Requested d x
+TorsionRealization.Design.Cover.paper_u (d : ℕ) (hd : 8 ≤ d) :
+  ∃ U,
+    ∀ (u : ℕ),
+      U ≤ u →
+        6 * d ∣ u → 3 * ((d - 1) * u / 3) = (d - 1) * u ∧ TorsionRealization.Design.Cover.Requested d ((d - 1) * u / 3)
+TorsionRealization.Design.Cover.nonvacuous (d N : ℕ) (hd : 8 ≤ d) (hN : 0 < N) (M : ℕ) :
+  ∃ u, M < u ∧ 6 * d ∣ u ∧ N ^ 2 ∣ u ∧ TorsionRealization.Design.Cover.Requested d ((d - 1) * u / 3)
+TorsionRealization.marked_iff_square_order.{u_1} (G : Type u_1) [AddCommGroup G] [Finite G] :
+  Nonempty (TorsionRealization.Marked G) ↔ IsSquare (Nat.card G)
+TorsionRealization.elementary_family (p k : ℕ) [Fact (Nat.Prime p)] :
+  ∃ L,
+    0 < L ∧
+      p ∣ L ∧
+        ∀ (r : ℕ),
+          0 < r →
+            L ∣ r →
+              ∃ a q d,
+                (Function.Injective fun s => (q s).critical p) ∧
+                  ∀ (s : Fin (k + 1)),
+                    TorsionRealization.SameSmith (q s).o d ∧
+                      Nonempty
+                          (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked (q s).o)
+                            (TorsionRealization.elementary p k ↑s)) ∧
+                        Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ (q s).o 2) ≃+ (Fin k → ZMod p)) ∧
+                          Nonempty (TorsionRealization.GramGroup (q s).o ≃+ TorsionRealization.ElementaryG p k ↑s) ∧
+                            Module.finrank (ZMod p)
+                                  ↥(TorsionRealization.modKernel p (TorsionRealization.upZ (q s).o 2)) =
+                                k ∧
+                              TorsionRealization.kernelDotRank p (TorsionRealization.upZ (q s).o 2) = ↑s ∧
+                                (q s).critical p = a 3 - a 2 - 1 + (2 * k - ↑s)
+TorsionRealization.Direct.direct_critical {r : ℕ} {a : ℕ → ℕ} {X : Type} [PartialOrder X]
+  (o : Differential.Ordinary r a X) (p : ℕ) [Fact (Nat.Prime p)] (hp : p ∣ r) :
+  Nonempty
+      ((Fin (a 3) → ℤ) ⧸ LinearMap.range (TorsionRealization.Direct.Kmat o).mulVecLin ≃+
+        (Fin 1 → ℤ) × TorsionRealization.Direct.torsion (TorsionRealization.Direct.Kmat o)) ∧
+    TorsionRealization.Direct.dimension p (TorsionRealization.Direct.torsion (TorsionRealization.Direct.Kmat o)) + a 2 +
+        1 =
+      a 3 +
+        TorsionRealization.Direct.dimension p
+          (TorsionRealization.Direct.torsion
+            (TorsionRealization.Direct.incidenceZ o 2 * (TorsionRealization.Direct.incidenceZ o 2).transpose))
+TorsionRealization.Direct.actual_family (p k : ℕ) [Fact (Nat.Prime p)] :
+  ∃ L,
+    0 < L ∧
+      p ∣ L ∧
+        ∀ (r : ℕ),
+          0 < r →
+            L ∣ r →
+              ∃ a q d,
+                (∀ (n : ℕ) (i : Fin (a n)), 0 < d n i) ∧
+                  (Function.Injective fun s =>
+                      TorsionRealization.Direct.dimension p
+                        (TorsionRealization.Direct.torsion (TorsionRealization.Direct.Kmat (q s).o))) ∧
+                    ∀ (s : Fin (k + 1)),
+                      (∀ (n : ℕ),
+                          TorsionRealization.Direct.forwardSmith (TorsionRealization.Direct.incidenceZ (q s).o n)
+                            (d n)) ∧
+                        Nonempty
+                            (TorsionRealization.Direct.torsion (TorsionRealization.Direct.incidenceZ (q s).o 2) ≃+
+                              (Fin k → ZMod p)) ∧
+                          Nonempty
+                              (TorsionRealization.Direct.torsion
+                                  (TorsionRealization.Direct.incidenceZ (q s).o 2 *
+                                    (TorsionRealization.Direct.incidenceZ (q s).o 2).transpose) ≃+
+                                (Fin ↑s → ZMod (p ^ 2)) × (Fin (2 * k - 2 * ↑s) → ZMod p)) ∧
+                            Module.finrank (ZMod p)
+                                  ↥(LinearMap.ker
+                                      ((TorsionRealization.Direct.incidenceZ (q s).o 2).map
+                                          ⇑(Int.castRingHom (ZMod p))).mulVecLin) =
+                                k ∧
+                              Module.finrank (ZMod p)
+                                    ↥(LinearMap.range
+                                        (TorsionRealization.kernelDot p
+                                          (TorsionRealization.Direct.incidenceZ (q s).o 2))) =
+                                  ↑s ∧
+                                TorsionRealization.Direct.dimension p
+                                          (TorsionRealization.Direct.torsion (TorsionRealization.Direct.Kmat (q s).o)) +
+                                        a 2 +
+                                      1 +
+                                    ↑s =
+                                  a 3 + 2 * k
+TorsionRealization.Table64.five_examples :
+  ∃ L,
+    TorsionRealization.Table64.Base L ∧
+      TorsionRealization.Table64.Sizes L ∧
+        TorsionRealization.Table64.Row L (AddMonoidHom.id TorsionRealization.Table64.A) 0 0 ∧
+          TorsionRealization.Table64.Row L (AddMonoidHom.fst (ZMod 4) (ZMod 2)) (0, 1) 0 ∧
+            TorsionRealization.Table64.Row L TorsionRealization.Table64.reduce (2, 0) 0 ∧
+              TorsionRealization.Table64.Row L (AddMonoidHom.snd (ZMod 4) (ZMod 2)) (1, 0) 0 ∧
+                TorsionRealization.Table64.Row L 0 (1, 0) (0, 1)
+TorsionRealization.Compression.Forest.reduced {B V : Type} [Fintype B] [Fintype V] {C : Matrix B V ℤ} [DecidableEq V]
+  (hC : Function.Injective ⇑C.mulVecLin) :
+  ∃ S,
+    TorsionRealization.Compression.Data C (TorsionRealization.Compression.Forest.projection C) S ∧
+      Nonempty (TorsionRealization.TorCok C ≃+ TorsionRealization.Cok S.transpose) ∧
+        Nonempty
+            (TorsionRealization.TorCok (C * C.transpose) ≃+
+              TorsionRealization.Cok
+                (Matrix.fromBlocks S.transpose
+                  (-(TorsionRealization.Compression.Forest.projection C *
+                      (TorsionRealization.Compression.Forest.projection C).transpose))
+                  0 S)) ∧
+          Nat.card (TorsionRealization.TorCok (C * C.transpose)) = S.det.natAbs ^ 2
+TorsionRealization.least_torsion_parameter :
+  IsLeast {r | ∃ p X x o, ¬Subsingleton (TorsionRealization.TorCok (TorsionRealization.upZ o 2))} 8
+TorsionRealization.ordinary_classification_below_twelve.{u_1} {r : ℕ} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (o : Differential.Ordinary r p X) (hr : r < 12) :
+  Subsingleton (TorsionRealization.TorCok (TorsionRealization.upZ o 2)) ∧
+      Subsingleton (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose)) ∨
+    (r = 8 ∨ r = 10) ∧
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+        (Nonempty
+            (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o)
+              (TorsionRealization.RankOne.plane 2 ⋯ 0)) ∨
+          r = 8 ∧
+            Nonempty
+              (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.squareCyclic 2 ⋯)))
+TorsionRealization.Eight.Chen.common_template :
+  (∃ L,
+      TorsionRealization.Eight.Chen.Copies TorsionRealization.Eight.directed L ∧
+        TorsionRealization.OnRanks TorsionRealization.Eight.sizes L ∧
+          Subsingleton (TorsionRealization.TorCok L.C) ∧
+            Subsingleton (TorsionRealization.TorCok (L.C * L.C.transpose))) ∧
+    TorsionRealization.Eight.Chen.WithTemplate TorsionRealization.Eight.Chen.allEight 24
+        (TorsionRealization.RankOne.plane 2 ⋯ 0) ∧
+      TorsionRealization.Eight.Chen.WithTemplate TorsionRealization.Eight.Chen.seven 21
+        (TorsionRealization.squareCyclic 2 ⋯)
+TorsionRealization.Checks.Threshold.same_schedule_actual :
+  TorsionRealization.Checks.Threshold.Occurrence TorsionRealization.Eight.directed 1 0 171 ∧
+    TorsionRealization.Checks.Threshold.Occurrence TorsionRealization.Eight.Chen.allEight 2 2 173 ∧
+      TorsionRealization.Checks.Threshold.Occurrence TorsionRealization.Eight.Chen.seven 2 1 172
+TorsionRealization.least_odd_torsion_parameter : IsLeast {r | ∃ p X x o m x_1, Odd m ∧ x_1 ≠ 0 ∧ m • x_1 = 0} 12
+TorsionRealization.binary_split_iff (r : ℕ) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+
+            ZMod 2 × ZMod 2)) ↔
+    8 ≤ r ∧ Even r
+TorsionRealization.binary_cyclic_iff (r : ℕ) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+ ZMod 4)) ↔
+    0 < r ∧ 8 ∣ r
+TorsionRealization.binary_torsion_iff (r : ℕ) : (∃ p X x o x_1, x_1 ≠ 0 ∧ 2 • x_1 = 0) ↔ 8 ≤ r ∧ Even r
+TorsionRealization.binary_same_ranks.{u_1} {r : ℕ} (hr : 16 ≤ r) (hd : 8 ∣ r) :
+  ∃ p,
+    ∀ {G : Type u_1} [inst : AddCommGroup G] (Y : TorsionRealization.Marked G) (a : ↥Y.H ≃+ ZMod 2),
+      ∃ X x o,
+        Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+          Nonempty (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) Y)
+TorsionRealization.Binary.four_one_star :
+  ∃ B,
+    ∀ (r : ℕ),
+      B ≤ r →
+        768 ∣ r →
+          ∃ P V x x_1 S pin D p,
+            (∀ (j : ZMod 4),
+                TorsionRealization.OnRanks p (D j) ∧
+                  TorsionRealization.RankOne.HasResidue (TorsionRealization.gramMarked (D j).C ⋯) j) ∧
+              ∀ (i j : ZMod 4),
+                i ≠ j →
+                  TorsionRealization.OneStar pin (D i) (D j) ∧
+                    (D i).C.transpose * (D i).C = (D j).C.transpose * (D j).C ∧
+                      (D i).family pin ≠ (D j).family pin ∧
+                        ∀ (f : (D i).Top ≃ (D j).Top) (g : V ≃ V), ∃ a b, (D j).C (f a) (g b) ≠ (D i).C a b
+TorsionRealization.ordinary_classification_twelve.{u_1} {p : ℕ → ℕ} {X : Type u_1} [PartialOrder X]
+  (o : Differential.Ordinary 12 p X) :
+  Subsingleton (TorsionRealization.TorCok (TorsionRealization.upZ o 2)) ∧
+      Subsingleton (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose)) ∨
+    Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+        (Nonempty
+            (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o)
+              (TorsionRealization.RankOne.plane 2 ⋯ 0)) ∨
+          Nonempty
+            (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o)
+              (TorsionRealization.RankOne.plane 2 ⋯ 1))) ∨
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 3) ∧
+        Nonempty
+          (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.RankOne.plane 3 ⋯ 0))
+TorsionRealization.TwelveBinary.first_plane :
+  ∃ X x o,
+    Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+      Nonempty
+        (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) (TorsionRealization.RankOne.plane 2 ⋯ 0))
+TorsionRealization.TwelveBinary.second_plane_exact :
+  (TorsionRealization.TwelveBinary.ranks 0 = 1 ∧
+      TorsionRealization.TwelveBinary.ranks 1 = 12 ∧
+        TorsionRealization.TwelveBinary.ranks 2 = 90 ∧ TorsionRealization.TwelveBinary.ranks 3 = 600) ∧
+    ∃ L X x o a b c e,
+      (∀ (i : TorsionRealization.Graph.Line TorsionRealization.TwelveBinary.Point)
+          (j : TorsionRealization.TwelveBinary.Point),
+          TorsionRealization.upZ o 1 (b i) (a j) = (TorsionRealization.Graph.stars ⋯ ⋯).D i j) ∧
+        (∀ (i : L.Top) (j : TorsionRealization.Graph.Line TorsionRealization.TwelveBinary.Point),
+            TorsionRealization.upZ o 2 (c i) (b j) = L.C i j) ∧
+          (∀ (p q : TorsionRealization.TwelveBinary.Point),
+              TorsionRealization.Prefix.labels e (b (TorsionRealization.Graph.edge p q)) =
+                if TorsionRealization.TwelveBinary.active p q = true then 1 else 0) ∧
+            (∀ (p : TorsionRealization.TwelveBinary.Point),
+                TorsionRealization.Prefix.labels e (b (TorsionRealization.Graph.tip p)) = 0) ∧
+              (∀ (p : TorsionRealization.TwelveBinary.Point), TorsionRealization.TwelveBinary.Schedule p (L.family p)) ∧
+                (∀ (p : TorsionRealization.TwelveBinary.Point)
+                    (q : Finset (TorsionRealization.Graph.Line TorsionRealization.TwelveBinary.Point)),
+                    q ∈ TorsionRealization.TwelveBinary.quartets p ↔
+                      q.card = 4 ∧
+                        ∃ k,
+                          ∀ (i : TorsionRealization.Graph.Line TorsionRealization.TwelveBinary.Point),
+                            i ∈ q ↔
+                              i ∈ TorsionRealization.TwelveBinary.plan.S p ∧ TorsionRealization.upZ o 2 k (b i) = 1) ∧
+                  (∀ (p q : TorsionRealization.TwelveBinary.Point),
+                      TorsionRealization.TwelveBinary.active p q = true →
+                        TorsionRealization.reps (L.family p) (TorsionRealization.Graph.edge p q) =
+                            TorsionRealization.TwelveBinary.occurrences p q ∧
+                          L.extra (TorsionRealization.Graph.edge p q) = 0) ∧
+                    (∀ (p : TorsionRealization.TwelveBinary.Point),
+                        ∀ i ∈ TorsionRealization.Graph.fan p,
+                          i ∉ TorsionRealization.TwelveBinary.plan.S p →
+                            TorsionRealization.reps (L.family p) i ≤ 6 ∧ 0 < L.extra i) ∧
+                      TorsionRealization.Prefix.binaryWeight e = 54 ∧
+                        Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 2) ∧
+                          Nonempty
+                            (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o)
+                              (TorsionRealization.RankOne.plane 2 ⋯ 1))
+TorsionRealization.twelve_planes_distinct :
+  ¬Nonempty
+      (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 0) (TorsionRealization.RankOne.plane 2 ⋯ 1))
+TorsionRealization.TwelveTernary.realize :
+  ∃ p X x o,
+    p 0 = 1 ∧
+      p 1 = 12 ∧
+        p 2 = 90 ∧
+          p 3 = 580 ∧
+            (∀ (n : ℕ), p (n + 4) = p (n + 2) + 12 * p (n + 3)) ∧
+              Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ ZMod 3) ∧
+                Nonempty
+                  (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o)
+                    (TorsionRealization.RankOne.plane 3 ⋯ 0))
+TorsionRealization.small_groups_iff.{u_1, u_3} {G : Type u_1} {T : Type u_3} [AddCommGroup G] [AddCommGroup T] {r : ℕ}
+  (hr : 0 < r) (bound : r ≤ 12) :
+  (∃ p X x o,
+      Nonempty (TorsionRealization.TorCok (TorsionRealization.upZ o 2) ≃+ T) ∧
+        Nonempty
+          (TorsionRealization.TorCok (TorsionRealization.upZ o 2 * (TorsionRealization.upZ o 2).transpose) ≃+ G)) ↔
+    Subsingleton T ∧ Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 2 × ZMod 2) ∨
+        r = 8 ∧ Nonempty (T ≃+ ZMod 2) ∧ Nonempty (G ≃+ ZMod 4) ∨
+          r = 12 ∧ Nonempty (T ≃+ ZMod 3) ∧ Nonempty (G ≃+ ZMod 3 × ZMod 3)
+TorsionRealization.small_marked_iff.{u_1} {G : Type u_1} [AddCommGroup G] {r : ℕ} (hr : 0 < r) (bound : r ≤ 12)
+  (Y : TorsionRealization.Marked G) :
+  (∃ p X x o, Nonempty (TorsionRealization.Isometry (TorsionRealization.ordinaryMarked o) Y)) ↔
+    Subsingleton G ∨
+      (r = 8 ∨ r = 10 ∨ r = 12) ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 0) Y) ∨
+        r = 8 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.squareCyclic 2 ⋯) Y) ∨
+          r = 12 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 2 ⋯ 1) Y) ∨
+            r = 12 ∧ Nonempty (TorsionRealization.Isometry (TorsionRealization.RankOne.plane 3 ⋯ 0) Y)
+'TorsionRealization.up_torsion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.gram_torsion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.realization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Paper.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.simultaneous_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Direct.simultaneous_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.simultaneous_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Paper.displayed_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Direct.genuine_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.explicit_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.quadratic_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Direct.both_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Core.Lines.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Core.Lines.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Core.Lines.glue_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Round.generator_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Round.sparse_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Round.Tour.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Round.Tour.hamilton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Round.Tour.reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Paper.shifted_glue_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Paper.odd_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Ambient.row_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.gramForm_toG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.toG_mem_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Lifts.exists_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Lifts.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Lifts.present_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.outer_decomposition_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.isometry_of_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.ordinary_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.cyclic_three_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Special.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Design.all_large_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Design.Cover.explicit_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Design.six_all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Design.Cover.paper_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Design.Cover.paper_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Design.Cover.nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.marked_iff_square_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.elementary_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Direct.direct_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Direct.actual_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Table64.five_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Compression.Forest.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.least_torsion_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.ordinary_classification_below_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Eight.Chen.common_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Checks.Threshold.same_schedule_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.least_odd_torsion_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.binary_split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.binary_cyclic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.binary_torsion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.binary_same_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.Binary.four_one_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.ordinary_classification_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.TwelveBinary.first_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.TwelveBinary.second_plane_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.twelve_planes_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.TwelveTernary.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.small_groups_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRealization.small_marked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

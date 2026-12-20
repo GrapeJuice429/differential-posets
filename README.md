@@ -2,9 +2,11 @@
 
 **Do the gaps between consecutive rank sizes tend to infinity?** Yes. In every ordinary $r$-differential poset, the gap at rank $n$ is at least $\lfloor n/2\rfloor$. The gaps can still fall infinitely often. The first paper proves both statements, and the Lean files verify them from the poset axioms.
 
-[Rank differences](papers/Rank-differences.pdf) · [Critical groups](papers/Critical-groups.pdf) · [Torsion realization](papers/Torsion-realization.pdf) · [Prior work](LITERATURE.md) · [Review and extra tests](REVIEW.md)
+[Rank differences](papers/Rank-differences.pdf) · [Critical groups](papers/Critical-groups.pdf) · [Torsion realization](papers/Torsion-realization.pdf) · [Lean proof guide](FORMALIZATION.md) · [Prior work](LITERATURE.md) · [Review and extra tests](REVIEW.md)
 
 These AI-assisted research drafts were prepared on 16–19 December 2026. They have undergone adversarial AI review and computational checks. Independent human peer review remains outstanding. The search through 19 December 2026 found no earlier public resolution of the general rank-gap question. It cannot establish priority.
+
+**Lean verification.** The [proof guide](FORMALIZATION.md) links all 22 numbered results of the two companion papers to their declarations. The three [Lean libraries](lean/) also include the main rank results, the correction for the induced representation, the marked torsion classification through parameter 12 and the [clique decompositions](DESIGNS.md) for the simultaneous construction. The [worked application](FORMALIZATION.md#worked-application-of-the-modulus) gives all four binary pairings by changing a single star. [Build and replay](#check-the-formal-proofs) all 431 modules with the pinned toolchain.
 
 ## Start here
 
@@ -66,7 +68,7 @@ The first command should print `C_120^5 + C_240 + C_109440`. The notation denote
 
 ## Reproduce the finite calculations
 
-Run without Python's optimization option so that assertions are active. The eight [additional reviewer checks](REVIEW.md#running-the-supplementary-checks) have separate commands and optional dependencies.
+Run without Python's optimization option so that assertions are active. The [six numerical audits](REVIEW.md#numerical-checks-from-the-lean-review) from the Lean review run with `--review` or `--all`. Eight [earlier reviewer checks](REVIEW.md#running-the-supplementary-checks) have separate commands and optional dependencies.
 
 ```sh
 python3 verify.py
@@ -80,10 +82,10 @@ For direct integer Smith forms, install python-flint in a virtual environment. A
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install python-flint==0.9.0
-.venv/bin/python verify.py --flint
+.venv/bin/python verify.py --flint --review
 ```
 
-The FLINT tests build the actual branching matrices and compare 2,447 full Smith forms and 12,235 modular nullities. They also compute direct Smith forms for the three parameter-eight examples and two parameter-twelve examples. The large examples at parameter 64 use smaller exact presentations after eliminating relations. The argument for arbitrarily large parameters uses a graph decomposition theorem cited in the paper. To export the explicit small-rank examples as lists of lower covers, use `python3 checks/verify.py --export examples`.
+The FLINT tests build the actual branching matrices and compare 2,447 full Smith forms and 12,235 modular nullities. They also compute direct Smith forms for the three parameter-eight examples and two parameter-twelve examples. The large examples at parameter 64 use smaller exact presentations after eliminating relations. The manuscript invokes a dense graph decomposition theorem for large parameters. The [Lean proof](DESIGNS.md) derives the special cases it needs. To export the explicit small-rank examples as lists of lower covers, use `python3 checks/verify.py --export examples`.
 
 ## Check the formal proofs
 
@@ -98,9 +100,28 @@ lake env lean --run ReplayProofs.lean
 cd ..
 ```
 
-From the repository root, `python3 verify.py --lean` runs the standard checks, builds the proof, checks the axiom report and replays the compiled declarations. Use `.venv/bin/python verify.py --all` for the full suite including Lean, the exhaustive finite search and FLINT. The audit checks 25 statements and reports only `propext`, `Classical.choice` and `Quot.sound` for the listed theorems. The main statements and the reference report are in [axioms.txt](lean/axioms.txt).
+After fetching the dependencies, the root verifier compares the results with the reference files. Choose either command.
 
-[ReplayProofs.lean](lean/ReplayProofs.lean) opens a fresh environment containing the external dependencies. It reads the project's compiled modules as data, rejects local axioms and proof placeholders, and sends the logical declarations through the Lean kernel again with trust level zero. Five compiler-generated copies of recursive functions used for execution are omitted. Their logical definitions are checked. This uses the same Lean kernel as the original build and assumes the external libraries. The expected result is in [replay.log](lean/replay.log).
+```sh
+python3 verify.py --lean
+.venv/bin/python verify.py --all
+```
+
+The first command runs the standard checks, builds all three libraries, checks the statements and their axioms, then replays the proofs. The second adds the exhaustive finite search, FLINT and the six numerical audits. It requires the virtual environment above. On machines with limited memory, try setting `LEAN_NUM_THREADS=4` before building.
+
+| Paper | Import | Selected statements in the [audit](lean/Audit.lean) |
+| --- | --- | ---: |
+| Rank differences | [RankDifferences](lean/RankDifferences.lean) | 25 |
+| [Critical groups](FORMALIZATION.md#critical-groups-of-balanced-words) | [CriticalGroups](lean/CriticalGroups.lean) | 78 |
+| [Torsion realization](FORMALIZATION.md#a-realization-theorem-for-torsion-in-differential-posets) | [TorsionRealization](lean/TorsionRealization.lean) | 62 |
+
+[axioms.txt](lean/axioms.txt) records the 165 selected signatures and their axiom reports. [ReplayProofs.lean](lean/ReplayProofs.lean) separately checks **all 431 proof modules**. It reads the compiled declarations as data and uses Lean's kernel at trust level zero in a fresh environment containing the external dependencies. It rejects local axioms, placeholders, missing sources, conflicting declarations and unexpected transitive axioms. The [reference run](lean/replay.log) checks 11,200 distinct logical declarations, including 8,602 theorems. The axiom closure consists of `propext`, `Classical.choice` and `Quot.sound`.
+
+The replay also submits all 11 repeated equation theorems to the kernel under fresh names. It omits 19 compiler-generated recursion helpers after checking that each has a logical counterpart and that no logical declaration references any of them. It uses the same Lean kernel as the build and trusts Lean and the external library imports. The [independent reviews](REVIEW.md) also checked how the statements match the papers.
+
+The critical-groups library adapts seven modules from [Ali Uyar's proof of Gaetz's conjecture](https://aliuyar.dev/math/gaetz-dual-towers-lean4/) under [Apache 2.0](lean/TowerUyar-LICENSE.txt). See the [source and dependency notes](FORMALIZATION.md#two-proofs-of-the-tower-result) and [upstream notice](lean/TowerUyar-NOTICE.txt). The verifier also replays §9 in isolation with only its 393 local declarations, excluding the earlier classification theorem.
+
+### Coverage of the rank paper
 
 The order-theoretic statements are in [Ordinary.lean](lean/Ordinary.lean). Start with `Ordinary.rank_gap_limit`, `Ordinary.positive_rth` and `infinitely_many_drops`. These prove the three answers directly in terms of partially ordered sets and their rank sizes. The file verifies both the passage to incidence matrices and the construction of the orders for the counterexamples. Each rank has $p_n$ vertices, indexed by integers from zero through $p_n-1$. The bottom rank is a singleton. A matrix entry of one means the row vertex covers the column vertex. The diagonal part of the matrix identity says that each vertex has $r$ more upper covers than lower covers. The off-diagonal part says that two distinct vertices have equally many common upper and common lower covers. The negative examples also supply a predecessor for every vertex above rank zero. Taking the transitive closure therefore gives a graded poset with a least element. The positive bounds hold even without the predecessor hypothesis.
 
@@ -115,7 +136,7 @@ The order-theoretic statements are in [Ordinary.lean](lean/Ordinary.lean). Start
 | Infinite extensions and negative differences | [Splice.lean](lean/Splice.lean), [Chain.lean](lean/Chain.lean), [Negative.lean](lean/Negative.lean), [Third.lean](lean/Third.lean) |
 | Exponential oscillation, equation (14) for rational bases | [Oscillation.lean](lean/Oscillation.lean) |
 
-The generating-series interpretation, sharper asymptotics, exact periodic signs, square-rank constructions, thread comparisons and integral Smith implications are written proofs. The critical-group and torsion manuscripts are also written proofs, supported by finite tests. Only the statements listed in the Lean files have been formally checked.
+In the rank paper the generating-series interpretation, sharper asymptotics, exact periodic signs, square-rank constructions, thread comparisons and integral Smith implications remain written proofs. The [companion proof guide](FORMALIZATION.md) describes the scope of the other two formalizations.
 
 ## Rebuild the papers
 

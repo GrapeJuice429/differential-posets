@@ -1,6 +1,6 @@
 name = "rank_differences"
 version = "1.0.0"
-defaultTargets = ["RankDifferences"]
+defaultTargets = ["RankDifferences", "CriticalGroups", "TorsionRealization"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,95 @@ rev = "v4.24.0"
 [[lean_lib]]
 name = "RankDifferences"
 roots = ["Defs", "System", "Positive", "Factorization", "Incidence", "Main", "Growth", "Integral", "Lags", "Masks", "MarkedQ", "MarkedR", "Splice", "Chain", "Block", "Negative", "MarkedQ2", "MarkedR2", "Block2", "Third", "Oscillation", "Ordinary", "RankDifferences"]
+
+[[lean_lib]]
+name = "CriticalGroups"
+roots = [
+  "CritAdapt", "CritAdaptIntegral", "CritBlocks", "CritBoundary", "CritBounds",
+  "CritCancellation", "CritCompanion", "CritCorrections", "CritCounter", "CritCritical",
+  "CritDetailed", "CritDiagonal", "CritDivide", "CritDivisor", "CritDomain", "CritExamples",
+  "CritExamplesBase", "CritExamplesCubic", "CritExamplesInduced", "CritExamplesSquare",
+  "CritFactorList", "CritFallingBasis", "CritFiniteFactors", "CritFurther", "CritGaps",
+  "CritInduced", "CritInducedGroup", "CritIntegral", "CritLift", "CritLocal", "CritLocalAdapt",
+  "CritLocalCyclic", "CritLocalLift", "CritLocalTheorem", "CritLowerZero", "CritMain",
+  "CritModBlocks", "CritOnePrime", "CritOrder", "CritPaper", "CritPolynomials", "CritPowerUnits",
+  "CritPowers", "CritPrimitive", "CritQuadratic", "CritReading", "CritReduction", "CritResultant",
+  "CritReviewExamples", "CritSmall", "CritSort", "CritSplitProduct", "CritSystem", "CritTower",
+  "CritUnique", "CritUnits", "CriticalGroups", "TowerAction", "TowerBoundary", "TowerBounded",
+  "TowerBranch", "TowerCoordinateSupport", "TowerCorners", "TowerCounts", "TowerCritical",
+  "TowerDeficit", "TowerDepth", "TowerDifferential", "TowerDual", "TowerFalling", "TowerFirstRow",
+  "TowerFixedBlock", "TowerFixedClasses", "TowerFixedFusion", "TowerFixedNorm",
+  "TowerFixedSupport", "TowerFixedTransport", "TowerFixedWreath", "TowerFourier",
+  "TowerGapGrowth", "TowerGaps", "TowerGraphEstimates", "TowerGroupSmith", "TowerLabels",
+  "TowerLinear", "TowerLowRanks", "TowerMaschke", "TowerModels", "TowerMultiplicity",
+  "TowerNoFusion", "TowerNonabelian", "TowerNormal", "TowerObstruction", "TowerOrbit",
+  "TowerOrbitExamples", "TowerPencil", "TowerPivot", "TowerPivotMany", "TowerPowers",
+  "TowerRational", "TowerRationalCore", "TowerRationalIntegral", "TowerRegular", "TowerRep",
+  "TowerRestricted", "TowerRing", "TowerRising", "TowerRows", "TowerSegmentCriteria",
+  "TowerSegments", "TowerSeries", "TowerShapes", "TowerShortLift", "TowerSmithBasis",
+  "TowerSpectrum", "TowerSplit", "TowerStandardStep", "TowerStrings", "TowerStructure",
+  "TowerSymmetric", "TowerTranspose", "TowerUyarCharacters", "TowerUyarColors", "TowerUyarDefs",
+  "TowerUyarGraph", "TowerUyarMackey", "TowerUyarTableaux", "TowerUyarWreath", "TowerWalk",
+  "TowerWeightedSmith", "TowerWeights", "TowerWordAction", "TowerWords", "TowerYoungSmith",
+]
+
+[[lean_lib]]
+name = "TorsionRealization"
+roots = [
+  "BinaryBase", "BinaryChoice", "BinaryCirculant", "BinaryCost", "BinaryCounts", "BinaryFamilies",
+  "BinaryLabels", "BinaryLocal", "BinaryMatching", "BinaryMixed", "BinaryOccurs", "BinaryPlan",
+  "BinaryRegular", "BinaryRound", "BinaryScheme", "BinarySpecial", "BinaryTheorem",
+  "BlocksAssembly", "BlocksBound", "BlocksChart", "BlocksCoreCounts", "BlocksCoreRelations",
+  "BlocksCoreTrim", "BlocksCount", "BlocksEdges", "BlocksExplicit", "BlocksExtension",
+  "BlocksFactors", "BlocksGenerators", "BlocksGlue", "BlocksHalfLatin", "BlocksLocal",
+  "BlocksMidpoint", "BlocksMove", "BlocksPalette", "BlocksPartition", "BlocksPrefix",
+  "BlocksRealize", "BlocksRelations", "BlocksRename", "BlocksSelect", "BlocksShared",
+  "BlocksSimultaneous", "BlocksSizes", "BlocksSkolem", "BlocksSteiner", "BlocksSums",
+  "BlocksSwitch", "BlocksSynchronization", "BlocksTour", "Compression", "CompressionLattice",
+  "DesignAbsorption", "DesignAdmissible", "DesignBatches", "DesignBridge", "DesignCliques",
+  "DesignDefs", "DesignDegrees", "DesignDouble", "DesignEdges", "DesignExpansion",
+  "DesignFieldCore", "DesignFieldDevelop", "DesignFieldEdges", "DesignFieldEmbed",
+  "DesignFieldMoment", "DesignFieldPairs", "DesignFieldPrime", "DesignFieldRemove",
+  "DesignFieldTemplate", "DesignFieldVariance", "DesignFullDefs", "DesignFullField",
+  "DesignFullFieldGrid", "DesignFullScale", "DesignGDD", "DesignGDDCode", "DesignGDDMaster",
+  "DesignGDDOccurrences", "DesignGDDSeed", "DesignGDDSquare", "DesignGDDTools", "DesignGrid",
+  "DesignHoles", "DesignIngredients", "DesignInput", "DesignInterpolate",
+  "DesignInterpolateAdjacent", "DesignInterpolateGlue", "DesignInterpolateRim",
+  "DesignProgression", "DesignRails", "DesignResidueAxis", "DesignResidueDefs",
+  "DesignResidueJoin", "DesignResidueSeed", "DesignResidueSwitch", "DesignResidueTile",
+  "DesignRooted", "DesignScale", "DesignSix", "DesignSixAll", "DesignSixCounts", "DesignSixCover",
+  "DesignSixDefs", "DesignSixGraft", "DesignSixNegative", "DesignSixPositive", "DesignSixRows",
+  "DesignStep", "DesignTools", "DesignTransformer", "EightActual", "EightSchedule",
+  "EightTemplate", "ExampleBinaryTwelve", "ExampleEight", "ExampleTen", "ExampleTernary",
+  "ExampleTernaryGroup", "ExampleTernaryIncidence", "ExampleTernaryLabels",
+  "ExampleTernaryPrefix", "ExampleTernaryTable", "ExampleTernaryTriangles", "ExampleTwelveExact",
+  "MarkedActual", "MarkedAuxiliary", "MarkedCarries", "MarkedCritical", "MarkedDesign",
+  "MarkedDirect", "MarkedDistinct", "MarkedElementary", "MarkedForward", "MarkedFour",
+  "MarkedIdentity", "MarkedInput", "MarkedLongLine", "MarkedPadding", "MarkedParity",
+  "MarkedRealization", "MarkedSimultaneous", "MarkedSmith", "MarkedTests", "SmallAllocation",
+  "SmallAnnihilation", "SmallBinary", "SmallBinaryPairing", "SmallBinaryTwelve",
+  "SmallBinaryUnique", "SmallClassification", "SmallCongruence", "SmallConsequences",
+  "SmallContacts", "SmallCounting", "SmallDirections", "SmallEight", "SmallEleven", "SmallExact",
+  "SmallFour", "SmallGeometry", "SmallGlobal", "SmallGroup", "SmallLarge", "SmallMinimal",
+  "SmallMixedLines", "SmallNeighbors", "SmallNineClique", "SmallNineData", "SmallNineMatching",
+  "SmallNoEleven", "SmallNorm", "SmallOdd", "SmallOpposite", "SmallOrderFour", "SmallOrdinary",
+  "SmallPairContacts", "SmallPairs", "SmallPressure", "SmallPressureEquality", "SmallPure",
+  "SmallRich", "SmallSaturation", "SmallSignedBudget", "SmallTernary", "SmallTernaryBounds",
+  "SmallTripleScore", "SmallTwelve", "SmallTwoLarge", "SmallValence", "SpecialDefs",
+  "SpecialLocal", "SpecialLocalBlend", "SpecialLocalFrame", "SpecialLocalGrid",
+  "SpecialLocalMatch", "SpecialLocalPlan", "SpecialLocalSide", "SpreadBlocks", "SpreadBose",
+  "SpreadExample", "SpreadFlexible", "SpreadGeneral", "SpreadGeneralCounts", "SpreadGeneralLines",
+  "SpreadGeneralPack", "SpreadHyperbolic", "SpreadLocal", "SpreadMidpoint", "SpreadNetwork",
+  "SpreadOddBounds", "SpreadParity", "SpreadPartition", "SpreadQuotient", "SpreadShifts",
+  "SpreadSizes", "SpreadSlots", "SpreadTable", "SpreadTotals", "SpreadTwists", "SupplyDefs",
+  "SupplyMatching", "TorsionAmbient", "TorsionBinaryClasses", "TorsionCoordinates",
+  "TorsionCritical", "TorsionCyclic", "TorsionDefs", "TorsionDescent", "TorsionDot",
+  "TorsionDual", "TorsionEigen", "TorsionElementary", "TorsionEncoding", "TorsionFamily",
+  "TorsionForest", "TorsionForestMatrix", "TorsionIntegral", "TorsionLattice", "TorsionModular",
+  "TorsionOuter", "TorsionPairing", "TorsionPaper", "TorsionPlanes", "TorsionPresentation",
+  "TorsionProjections", "TorsionRankOne", "TorsionRanks", "TorsionRealization", "TorsionReduced",
+  "TorsionReindex", "TorsionRelabel", "TorsionSquare", "TorsionSums", "TorsionTransfer",
+  "WiringCapacity", "WiringCommon", "WiringCounts", "WiringDegrees", "WiringGram", "WiringGroups",
+  "WiringIntersections", "WiringLabels", "WiringMove", "WiringNetwork", "WiringParameters",
+  "WiringRange", "WiringResidues", "WiringStars", "WiringSums", "WiringSupply", "WiringSync",
+]
